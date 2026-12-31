@@ -619,7 +619,7 @@ function speakUnit(i){if(i>=queue.length){stop();return}
 var u=queue[i];mark(u.el);nowEl.textContent=u.text.slice(0,60);var cs=chunks(u.text),ci=0,my=++token;
 (function next(){if(my!==token)return;if(ci>=cs.length){qi=i+1;speakUnit(qi);return}
 var utt=new SpeechSynthesisUtterance(cs[ci++]);var v=voice();if(v){utt.voice=v;utt.lang=v.lang}
-var spanish=v&&/^es/i.test(v.lang);utt.rate=spanish?1.02:0.98;utt.pitch=spanish?0.9:0.92;utt.volume=1;
+var spanish=v&&/^es/i.test(v.lang);utt.rate=1;utt.pitch=1;utt.volume=1;
 utt.onend=function(){if(my===token)next()};utt.onerror=function(e){if(e.error==='interrupted'||e.error==='canceled')return;if(my===token)next()};
 synth.speak(utt)})()}
 function start(units,btn){stop();if(!units.length)return;queue=units;qi=0;playing=true;paused=false;activeBtn=btn||null;

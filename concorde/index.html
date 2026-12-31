@@ -397,7 +397,7 @@ var PH=[{n:'Cruise',a:0,v:0,c:'Cruise: nose and visor fully up. The visor took t
  {n:'Taxi and takeoff',a:5,v:1,c:'Taxi and takeoff: visor down inside the nose, nose drooped 5 degrees. Enough for the pilots to see the runway ahead while rolling.'},
  {n:'Landing',a:12.5,v:1,c:'Landing: nose drooped the full 12.5 degrees. Concorde came in with its own nose pointed about 10 degrees up, so without the droop the pilots would have seen nothing but sky.'}];
 var chips=$('#nose-chips'),cap=$('#nose-cap');
-function set(p){nose.setAttribute('transform','rotate('+p.a+' '+hx+' '+hy+')');vis.setAttribute('transform',p.v?'translate(0 26) scale(1 0.2)':'');vis.setAttribute('opacity',p.v?'0':'1');
+function set(p){nose.setAttribute('transform','rotate('+(-p.a)+' '+hx+' '+hy+')');vis.setAttribute('transform',p.v?'translate(0 26) scale(1 0.2)':'');vis.setAttribute('opacity',p.v?'0':'1');
  sight.setAttribute('y2',92+Math.tan(p.a*Math.PI/180)*(hx+40));lab.textContent='Nose '+p.a+' degrees'+(p.v?', visor down':', visor up');cap.textContent=p.c;
  $$('.chip',chips).forEach(function(b){b.setAttribute('aria-pressed',b.textContent===p.n?'true':'false')})}
 PH.forEach(function(p){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.n;b.addEventListener('click',function(){set(p)});li.appendChild(b);chips.appendChild(li)});
@@ -412,15 +412,15 @@ var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Top-down silho
 el('rect',{x:0,y:0,width:W,height:H,fill:'var(--surface-raised)'},svg);
 var sc=2.0; /* px per foot */
 var A=[
- {n:'Douglas A-4B Skyhawk',k:'Military attack jet, 1950s. Two are at the Intrepid.',len:40.3,span:27.5,spd:'673 mph (Mach 0.88)',crew:'1 pilot',col:'var(--teal)',shape:'jet'},
- {n:'Lockheed A-12',k:'CIA spy plane, 1960s. The one at the Intrepid is the only A-12 on public display outside the western United States. It cruised faster and higher than Concorde but carried one person.',len:101.6,span:55.6,spd:'2,455 mph (Mach 3.2)',crew:'1 pilot',col:'var(--ink)',shape:'a12'},
+ {n:'Douglas A-4B Skyhawk',k:'Military attack jet, 1950s. One is on the Intrepid\u2019s flight deck.',len:40.3,span:27.5,spd:'673 mph (Mach 0.88)',crew:'1 pilot',col:'var(--teal)',shape:'jet'},
+ {n:'Lockheed A-12',k:'CIA spy plane, 1960s, on the Intrepid\u2019s flight deck. It cruised faster and higher than Concorde and carried one person.',len:101.6,span:55.6,spd:'2,455 mph (Mach 3.2)',crew:'1 pilot',col:'var(--ink)',shape:'a12'},
  {n:'Concorde',k:'Supersonic airliner, 1976 to 2003. Longer than a 747, narrower than a regional jet.',len:203.8,span:83.8,spd:'1,350 mph (Mach 2)',crew:'3 flight crew, 6 cabin crew, about 100 passengers',col:'var(--spark)',shape:'conc'},
  {n:'Boeing 747-100',k:'The jumbo jet that entered service in 1970, six years before Concorde, and still flies as a freighter. Not at the Intrepid.',len:231.8,span:195.7,spd:'About 560 mph (Mach 0.85)',crew:'3 flight crew, about 400 passengers',col:'var(--line-strong)',shape:'b747'}];
 function shape(a,x0,cy){var L=a.len*sc,S=a.span*sc;var d='';
  if(a.shape==='conc'){d='M'+x0+' '+cy+' L'+(x0+L*0.42)+' '+(cy-6)+' L'+(x0+L*0.97)+' '+(cy-S/2)+' L'+(x0+L)+' '+(cy-S/2)+' L'+(x0+L*0.985)+' '+(cy-6)+' L'+(x0+L*0.985)+' '+(cy+6)+' L'+(x0+L)+' '+(cy+S/2)+' L'+(x0+L*0.97)+' '+(cy+S/2)+' L'+(x0+L*0.42)+' '+(cy+6)+' Z'}
  else if(a.shape==='a12'){d='M'+x0+' '+cy+' L'+(x0+L*0.3)+' '+(cy-10)+' L'+(x0+L*0.62)+' '+(cy-12)+' L'+(x0+L*0.98)+' '+(cy-S/2)+' L'+(x0+L)+' '+(cy-S/2)+' L'+(x0+L)+' '+(cy+S/2)+' L'+(x0+L*0.98)+' '+(cy+S/2)+' L'+(x0+L*0.62)+' '+(cy+12)+' L'+(x0+L*0.3)+' '+(cy+10)+' Z'}
  else if(a.shape==='jet'){d='M'+x0+' '+cy+' L'+(x0+L*0.4)+' '+(cy-5)+' L'+(x0+L*0.9)+' '+(cy-S/2)+' L'+(x0+L)+' '+(cy-S/2)+' L'+(x0+L*0.85)+' '+(cy-5)+' L'+(x0+L)+' '+(cy-4)+' L'+(x0+L)+' '+(cy+4)+' L'+(x0+L*0.85)+' '+(cy+5)+' L'+(x0+L)+' '+(cy+S/2)+' L'+(x0+L*0.9)+' '+(cy+S/2)+' L'+(x0+L*0.4)+' '+(cy+5)+' Z'}
- else {var f=12;d='M'+x0+' '+cy+' Q'+(x0+30)+' '+(cy-f)+' '+(x0+60)+' '+(cy-f)+' L'+(x0+L*0.88)+' '+(cy-f)+' L'+(x0+L*0.97)+' '+(cy-S/2*0.78)+' L'+(x0+L)+' '+(cy-S/2*0.78)+' L'+(x0+L*0.96)+' '+(cy-f)+' L'+(x0+L)+' '+(cy-f)+' L'+(x0+L)+' '+(cy+f)+' L'+(x0+L*0.96)+' '+(cy+f)+' L'+(x0+L)+' '+(cy+S/2*0.78)+' L'+(x0+L*0.97)+' '+(cy+S/2*0.78)+' L'+(x0+L*0.88)+' '+(cy+f)+' L'+(x0+60)+' '+(cy+f)+' Q'+(x0+30)+' '+(cy+f)+' '+x0+' '+cy+' Z';
+ else {var f=12;d='M'+x0+' '+cy+' Q'+(x0+30)+' '+(cy-f)+' '+(x0+60)+' '+(cy-f)+' L'+(x0+L*0.88)+' '+(cy-f)+' L'+(x0+L*0.97)+' '+(cy-S/2*0.37)+' L'+(x0+L)+' '+(cy-S/2*0.37)+' L'+(x0+L*0.96)+' '+(cy-f)+' L'+(x0+L)+' '+(cy-f)+' L'+(x0+L)+' '+(cy+f)+' L'+(x0+L*0.96)+' '+(cy+f)+' L'+(x0+L)+' '+(cy+S/2*0.37)+' L'+(x0+L*0.97)+' '+(cy+S/2*0.37)+' L'+(x0+L*0.88)+' '+(cy+f)+' L'+(x0+60)+' '+(cy+f)+' Q'+(x0+30)+' '+(cy+f)+' '+x0+' '+cy+' Z';
   /* 747 wings */
   d+=' M'+(x0+L*0.36)+' '+(cy-f)+' L'+(x0+L*0.74)+' '+(cy-S/2)+' L'+(x0+L*0.80)+' '+(cy-S/2)+' L'+(x0+L*0.60)+' '+(cy-f)+' Z M'+(x0+L*0.36)+' '+(cy+f)+' L'+(x0+L*0.74)+' '+(cy+S/2)+' L'+(x0+L*0.80)+' '+(cy+S/2)+' L'+(x0+L*0.60)+' '+(cy+f)+' Z'}
  return d}
@@ -457,8 +457,8 @@ var elapsed=0,running=false,last=null,raf=null;
 var RATE=0.25; /* hours of flight per real second: 15 minutes per second */
 function draw(){marks.forEach(function(m){var f=Math.min(1,elapsed/m.p.t);m.g.setAttribute('transform','translate('+(x0+(x1-x0)*f)+' '+m.p.y+')');m.done.textContent=f>=1?'Landed '+fmt(m.p.t):''});clock.textContent=fmt(elapsed)}
 function fmt(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){hh++;mm=0}return hh+' h '+(mm<10?'0':'')+mm+' min'}
-function tick(ts){if(!running)return;if(last===null)last=ts;elapsed+=(ts-last)/1000*RATE;last=ts;if(elapsed>=7.2){elapsed=7.2;running=false;go.textContent='Start';go.setAttribute('aria-pressed','false')}draw();if(running)raf=requestAnimationFrame(tick)}
-go.addEventListener('click',function(){if(running){running=false;go.textContent='Start';go.setAttribute('aria-pressed','false');return}if(elapsed>=7.2)elapsed=0;running=true;last=null;go.textContent='Pause';go.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)});
+function tick(ts){if(!running)return;if(last===null)last=ts;elapsed+=(ts-last)/1000*RATE;last=ts;if(elapsed>=7.0){elapsed=7.0;running=false;go.textContent='Start';go.setAttribute('aria-pressed','false')}draw();if(running)raf=requestAnimationFrame(tick)}
+go.addEventListener('click',function(){if(running){running=false;go.textContent='Start';go.setAttribute('aria-pressed','false');return}if(elapsed>=7.0)elapsed=0;running=true;last=null;go.textContent='Pause';go.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)});
 reset.addEventListener('click',function(){running=false;elapsed=0;last=null;go.textContent='Start';go.setAttribute('aria-pressed','false');draw()});
 draw();
 })();

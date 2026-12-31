@@ -195,7 +195,7 @@ body{font-size:17px;line-height:29px}
 @media (max-width:600px){.yi-player .yi-now{display:none}.yi-player select{max-width:120px}}
 @media (prefers-reduced-motion: reduce){.yi-reading,.yi-say{transition:none}}
 </style></head><body>
-<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="https://www.brainmodulationlab.org/young-investigators">Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul><button type="button" class="yi-theme yi-listen" id="listen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="listenLabel">Listen</span></button><button type="button" class="yi-theme" id="theme" aria-pressed="false"><span class="yi-theme-dot"></span>Theme</button></div></nav>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="https://www.brainmodulationlab.org/young-investigators">Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul><button type="button" class="yi-theme" id="theme" aria-pressed="false"><span class="yi-theme-dot"></span>Theme</button></div></nav>
 <main class="wrap"><header class="yi-header">
 <span class="yi-header-eyebrow">Flight and engineering</span>
 <h1 class="yi-header-title">Why did the fastest airliner stop flying?</h1>
@@ -493,81 +493,3 @@ render();
 })();
 })();
 </script>
-<div class="yi-player" id="player" data-on="0" role="region" aria-label="Read aloud controls"><button type="button" id="plPause">Pause</button><button type="button" id="plStop">Stop</button><label class="yi-now" id="plNow" aria-live="polite"></label><select id="plVoice" aria-label="Voice"></select></div>
-<script>
-(function(){
-if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
-var synth=window.speechSynthesis;
-var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-var ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
-var listenBtn=$('#listen'),label=$('#listenLabel'),player=$('#player'),pauseBtn=$('#plPause'),stopBtn=$('#plStop'),nowEl=$('#plNow'),voiceSel=$('#plVoice');
-listenBtn.hidden=false;
-/* which parts of the page are read: the header, then every section's heading and prose; benches, the quiz and the sources stay silent */
-function clean(el){var c=el.cloneNode(true);$$('sup, .yi-term-def, [aria-hidden="true"]',c).forEach(function(n){n.remove()});return c.textContent.replace(/\s+/g,' ').trim()}
-function unitsFor(section){var out=[];if(!section){var h=$('.yi-header-title'),l=$('.yi-header-lead');if(h)out.push({el:h,text:clean(h)});if(l)out.push({el:l,text:clean(l)});return out}
-var h=$('h1.sec',section);if(h)out.push({el:h,text:clean(h)});
-$$('.prose > p, .prose > ul > li, .prose > ol > li, .prose details[open] > p, .prose details[open] > ul > li, .prose dl > dt',section).forEach(function(n){
-if(n.closest('.yi-bench')||n.closest('.yi-sources'))return;
-if(n.tagName==='DT'){var dd=n.nextElementSibling;out.push({el:n,text:clean(n)+'. '+(dd?clean(dd):'')});return}
-var tx=clean(n);if(tx)out.push({el:n,text:tx})});
-return out}
-function sections(){return $$('main section[id]').filter(function(s){return s.id!=='quiz'&&s.id!=='glossary'&&!s.classList.contains('yi-bench')&&!s.classList.contains('yi-sources')})}
-/* voices: a Spanish language voice reads the English text with a Cuban or Latin American accent; English voices are offered too */
-var voices=[];var PREF=['en-GB','en-IE','en-AU','en-US','en'];
-function loadVoices(){voices=synth.getVoices().filter(function(v){return /^en/i.test(v.lang)});
-var NOV2=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|bells|bubbles|cellos|wobble|zarvox|trinoids|whisper|organ|jester|boing|bahh|good news|bad news|superstar|albert|fred|junior|ralph|kathy/i;voices.sort(function(a,b){var ea=/gb/i.test(a.lang)?0:1,eb=/gb/i.test(b.lang)?0:1;if(ea!==eb)return ea-eb;var na=NOV2.test(a.name)?1:0,nb=NOV2.test(b.name)?1:0;if(na!==nb)return na-nb;return a.name.localeCompare(b.name)});
-voiceSel.innerHTML='';voices.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=(/gb/i.test(v.lang)?'British: ':'English: ')+v.name.replace(/\(.*?\)/g,'').trim();voiceSel.appendChild(o)});
-var saved=null;try{if(localStorage.getItem('yi-voice-v')!=='3'){localStorage.removeItem('yi-voice');localStorage.setItem('yi-voice-v','3')}saved=localStorage.getItem('yi-voice')}catch(e){}
-var idx=-1;if(saved){idx=voices.findIndex(function(v){return v.name===saved})}
-var NOVELTY=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|bells|bubbles|cellos|wobble|zarvox|trinoids|whisper|organ|jester|boing|bahh|good news|bad news|superstar|albert|fred|junior|ralph|kathy|diego|jorge|carlos|juan|enrique|male|hombre/i;
-var BEST=[/^Daniel \(Enhanced\)/,/^Kate \(Enhanced\)/,/^Serena \(Premium\)/,/^Serena/,/^Daniel/,/^Kate/,/^Google UK English Female/,/^Google UK English Male/,/^Microsoft Sonia/,/^Microsoft Ryan/,/^Microsoft Libby/,/^Ava/,/^Samantha/];if(idx<0){for(var k=0;k<BEST.length&&idx<0;k++){idx=voices.findIndex(function(v){return BEST[k].test(v.name)&&/^en/i.test(v.lang)})}}
-if(idx<0){for(var k=0;k<PREF.length&&idx<0;k++){idx=voices.findIndex(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(PREF[k].toLowerCase())===0&&!NOVELTY.test(v.name)})}}
-if(idx<0){idx=voices.findIndex(function(v){return /^en/i.test(v.lang)})}
-if(idx<0)idx=0;voiceSel.value=idx}
-loadVoices();if(synth.onvoiceschanged!==undefined)synth.addEventListener('voiceschanged',loadVoices);
-voiceSel.addEventListener('change',function(){var v=voices[voiceSel.value];try{localStorage.setItem('yi-voice',v?v.name:'')}catch(e){}if(playing)restartCurrent()});
-function voice(){return voices[voiceSel.value]||null}
-/* playback: one utterance per sentence group, the paragraph being read is highlighted */
-var queue=[],qi=0,playing=false,paused=false,current=null,activeBtn=null,token=0;
-
-/* numbers are spelled out in English words before they reach the voice */
-var ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
-function w99(n){return n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'')}
-function w999(n){return n<100?w99(n):ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+w99(n%100):'')}
-function words(n){if(n===0)return 'zero';var parts=[],units=[[1e9,'billion'],[1e6,'million'],[1e3,'thousand']];units.forEach(function(u){if(n>=u[0]){parts.push(w999(Math.floor(n/u[0]))+' '+u[1]);n=n%u[0]}});if(n)parts.push(w999(n));return parts.join(' ')}
-function year(n){if(n>=2000&&n<2010)return 'two thousand'+(n%100?' '+ONES[n%100]:'');var a=Math.floor(n/100),b=n%100;return w99(a)+' '+(b===0?'hundred':(b<10?'oh '+ONES[b]:w99(b)))}
-function ordinal(n){var w=words(n);return w.replace(/one$/,'first').replace(/two$/,'second').replace(/three$/,'third').replace(/five$/,'fifth').replace(/eight$/,'eighth').replace(/nine$/,'ninth').replace(/twelve$/,'twelfth').replace(/ty$/,'tieth').replace(/(four|six|seven|ten|eleven|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|hundred|thousand|million)$/,'$1th')}
-function spell(text){
-text=text.replace(/\$\s?([\d,]+(?:\.\d+)?)(?:\s+(billion|million|thousand))?/g,function(m,n,u){var v=parseFloat(n.replace(/,/g,''));return (v%1?decimal(n):words(v))+(u?' '+u:'')+' dollars'});
-text=text.replace(/([\d,]+(?:\.\d+)?)\s*%/g,function(m,n){var v=parseFloat(n.replace(/,/g,''));return (v%1?decimal(n):words(v))+' percent'});
-text=text.replace(/\b(1[0-9]|20)(\d0)s\b/g,function(m,a,b){return w99(parseInt(a))+' '+w99(parseInt(b)).replace(/y$/,'ies')});
-text=text.replace(/\b(\d+)(st|nd|rd|th)\b/g,function(m,n){return ordinal(parseInt(n))});
-text=text.replace(/\b(1[0-9]\d\d|20\d\d)\b/g,function(m,n){return year(parseInt(n))});
-text=text.replace(/\b\d{1,3}(?:,\d{3})+\b/g,function(m){return words(parseInt(m.replace(/,/g,'')))});
-text=text.replace(/\b\d+\.\d+\b/g,function(m){return decimal(m)});
-text=text.replace(/\b\d+\b/g,function(m){return words(parseInt(m))});
-return text}
-function decimal(n){var p=n.replace(/,/g,'').split('.');return words(parseInt(p[0]))+' point '+p[1].split('').map(function(d){return ONES[parseInt(d)]}).join(' ')}
-function chunks(text){text=spell(text);var parts=text.match(/[^.!?;:]+[.!?;:]+["'”’)]?\s*|[^.!?;:]+$/g)||[text];var out=[],buf='';parts.forEach(function(s){if((buf+s).length>190&&buf){out.push(buf.trim());buf=''}buf+=s});if(buf.trim())out.push(buf.trim());return out}
-function mark(el){if(current)current.classList.remove('yi-reading');current=el;if(el){el.classList.add('yi-reading');var r=el.getBoundingClientRect();if(r.top<80||r.bottom>window.innerHeight-90)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
-function speakUnit(i){if(i>=queue.length){stop();return}
-var u=queue[i];mark(u.el);nowEl.textContent=u.text.slice(0,60);var cs=chunks(u.text),ci=0,my=++token;
-(function next(){if(my!==token)return;if(ci>=cs.length){qi=i+1;speakUnit(qi);return}
-var utt=new SpeechSynthesisUtterance(cs[ci++]);var v=voice();if(v){utt.voice=v;utt.lang=v.lang}
-var spanish=v&&/^es/i.test(v.lang);utt.rate=1;utt.pitch=1;utt.volume=1;
-utt.onend=function(){if(my===token)next()};utt.onerror=function(e){if(e.error==='interrupted'||e.error==='canceled')return;if(my===token)next()};
-synth.speak(utt)})()}
-function start(units,btn){stop();if(!units.length)return;queue=units;qi=0;playing=true;paused=false;activeBtn=btn||null;
-if(activeBtn)activeBtn.setAttribute('aria-pressed','true');listenBtn.setAttribute('aria-pressed','true');label.textContent='Stop';player.setAttribute('data-on','1');pauseBtn.textContent='Pause';speakUnit(0)}
-function restartCurrent(){var i=qi;token++;synth.cancel();setTimeout(function(){speakUnit(i)},60)}
-function stop(){token++;synth.cancel();playing=false;paused=false;mark(null);$$('.yi-say[aria-pressed="true"]').forEach(function(b){b.setAttribute('aria-pressed','false')});listenBtn.setAttribute('aria-pressed','false');label.textContent='Listen';player.setAttribute('data-on','0');nowEl.textContent=''}
-pauseBtn.addEventListener('click',function(){if(!playing)return;if(paused){synth.resume();paused=false;pauseBtn.textContent='Pause'}else{synth.pause();paused=true;pauseBtn.textContent='Resume'}});
-stopBtn.addEventListener('click',stop);
-listenBtn.addEventListener('click',function(){if(playing){stop();return}var units=unitsFor(null);sections().forEach(function(s){units=units.concat(unitsFor(s))});start(units,null)});
-sections().forEach(function(s){var h=$('h1.sec',s);if(!h)return;var b=document.createElement('button');b.type='button';b.className='yi-say';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Read this section aloud');b.title='Read this section aloud';b.innerHTML=ICON;
-b.addEventListener('click',function(){if(playing&&activeBtn===b){stop();return}start(unitsFor(s),b)});h.appendChild(b)});
-window.addEventListener('pagehide',function(){synth.cancel()});
-document.addEventListener('visibilitychange',function(){if(document.hidden&&playing&&!paused){synth.pause();paused=true;pauseBtn.textContent='Resume'}});
-})();
-</script>
-</body></html>

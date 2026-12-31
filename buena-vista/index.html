@@ -580,11 +580,13 @@ function sections(){return $$('main section[id]').filter(function(s){return s.id
 /* voices: a Spanish language voice reads the English text with a Cuban or Latin American accent; English voices are offered too */
 var voices=[];var PREF=['es-CU','es-US','es-MX','es-419','es-DO','es-PR','es-CO','es-AR','es-ES','es'];
 function loadVoices(){voices=synth.getVoices().filter(function(v){return /^(es|en)/i.test(v.lang)});
-voices.sort(function(a,b){var ea=/^es/i.test(a.lang)?0:1,eb=/^es/i.test(b.lang)?0:1;if(ea!==eb)return ea-eb;return a.name.localeCompare(b.name)});
+var NOV2=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|bells|bubbles|cellos|wobble|zarvox|trinoids|whisper|organ|jester|boing|bahh|good news|bad news|superstar|albert|fred|junior|ralph|kathy/i;voices.sort(function(a,b){var ea=/^es/i.test(a.lang)?0:1,eb=/^es/i.test(b.lang)?0:1;if(ea!==eb)return ea-eb;var na=NOV2.test(a.name)?1:0,nb=NOV2.test(b.name)?1:0;if(na!==nb)return na-nb;return a.name.localeCompare(b.name)});
 voiceSel.innerHTML='';voices.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=(/^es/i.test(v.lang)?'Spanish: ':'English: ')+v.name.replace(/\(.*?\)/g,'').trim();voiceSel.appendChild(o)});
 var saved=null;try{saved=localStorage.getItem('yi-voice')}catch(e){}
 var idx=-1;if(saved){idx=voices.findIndex(function(v){return v.name===saved})}
-if(idx<0){for(var k=0;k<PREF.length&&idx<0;k++){idx=voices.findIndex(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(PREF[k].toLowerCase())===0&&!/male|hombre|diego|jorge|carlos|juan/i.test(v.name)})}}
+var NICE=['Paulina','Mónica','Monica','Angélica','Angelica','Marisol','Soledad','Juana','Isabela','Francisca','Ximena','Luciana','Google español de Estados Unidos','Google español','Microsoft Dalia','Microsoft Sabina','Microsoft Elvira'];var NOVELTY=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|bells|bubbles|cellos|wobble|zarvox|trinoids|whisper|organ|jester|boing|bahh|good news|bad news|superstar|albert|fred|junior|ralph|kathy|diego|jorge|carlos|juan|enrique|male|hombre/i;
+if(idx<0){for(var k=0;k<NICE.length&&idx<0;k++){idx=voices.findIndex(function(v){return v.name.indexOf(NICE[k])===0&&/^es/i.test(v.lang)})}}
+if(idx<0){for(var k=0;k<PREF.length&&idx<0;k++){idx=voices.findIndex(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(PREF[k].toLowerCase())===0&&!NOVELTY.test(v.name)})}}
 if(idx<0){idx=voices.findIndex(function(v){return /^es/i.test(v.lang)})}
 if(idx<0)idx=0;voiceSel.value=idx}
 loadVoices();if(synth.onvoiceschanged!==undefined)synth.addEventListener('voiceschanged',loadVoices);

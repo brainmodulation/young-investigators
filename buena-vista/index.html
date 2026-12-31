@@ -81,7 +81,6 @@ body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 2
 .yi-more-body p:last-child { margin-bottom: 0; }
 .yi-bench { background: var(--surface-sunken); border-radius: var(--radius-lg); padding: var(--space-5); margin: var(--space-6) 0; }
 .yi-bench-title { font-family: var(--font-display); margin: 0 0 var(--space-3); font-size: 19px; line-height: 26px; font-weight: 700; display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
-.yi-bench.look .yi-bench-title::before { content: "Look"; }
 .yi-bench-title::before { content: "Try it"; font-size: 13px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--spark); color: var(--on-spark); }
 .yi-bench-cap { margin: var(--space-3) 0 0; color: var(--ink-muted); font-size: 14px; line-height: 20px; font-weight: 500; }
 .yi-bench input[type="range"] { accent-color: var(--spark); width: 100%; }
@@ -172,6 +171,7 @@ table.tb th,table.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid
 table.tb th{font-family:var(--font-display);font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+.yi-bench.look .yi-bench-title::before{content:"Look"}
 .yi-bench-note{margin:12px 0 0;color:var(--ink-muted);font-size:14px;line-height:20px;font-weight:500}
 .crew li{line-height:23px}
 body{font-size:17px;line-height:29px}
@@ -246,7 +246,7 @@ body{font-size:17px;line-height:29px}
 
 <section id="leaving" aria-labelledby="leaving-h"><h1 class="sec" id="leaving-h">Who left and who stayed</h1><div class="prose">
 <p>Cubans have been leaving in waves since 1959, and each wave tells you what was happening at home. The first to go, about 200,000 in the early years, were the wealthy and the professional classes, whose property was taken and who expected to return soon. Among them were more than 14,000 children sent alone by their parents in an operation called Peter Pan, out of fear that the state would take over their upbringing. From 1965 to 1973 the two governments ran an airlift, the Freedom Flights, that brought 265,297 Cubans to the United States. In 1980, when Castro briefly opened the port of Mariel, 125,000 people crossed to Florida in a few weeks on boats sent by relatives. In 1994, after the protest on the Malecón described below, about 33,000 took to the sea on rafts and inner tubes and were held at Guantánamo. And since 2021 more than a million people, roughly a tenth of the population, have left, the largest exodus of all.<sup><a href="#src-6" aria-label="Source 6">6</a></sup></p>
-<section class="yi-bench" aria-label="The waves of emigration"><h3 class="yi-bench look-title">The waves</h3><p>People who left Cuba, by wave. The 1994 bar counts the rafters held at Guantánamo; many more left by other routes.</p><div class="ladder" id="waves"></div></section>
+<section class="yi-bench look" aria-label="The waves of emigration"><h3 class="yi-bench-title">The waves</h3><p>People who left Cuba, by wave. The 1994 bar counts the rafters held at Guantánamo; many more left by other routes.</p><div class="ladder" id="waves"></div></section>
 <figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Mariel_Refugees.jpg" onerror="this.parentNode.classList.add('missing')" alt="A crowded boat full of Cuban refugees during the Mariel boatlift in 1980."><figcaption>A boat crowded with Cubans during the Mariel boatlift, 1980. Photo: US Coast Guard, via Wikimedia Commons (public domain).</figcaption></figure>
 <p>Most settled in Miami, which they turned into a Spanish speaking city, and their children and grandchildren shaped American politics toward Cuba. The exiles who lost homes and relatives in 1959 wanted the Castros punished; the people who stayed, including most of the musicians in this story, lived inside the system, took what it offered, and kept quiet about the rest. Compay Segundo, asked about politics in 1996, said that the new man was good and that the 1930s had been the truly bad times.<sup><a href="#src-3" aria-label="Source 3">3</a></sup></p>
 </div></section>
@@ -331,7 +331,7 @@ body{font-size:17px;line-height:29px}
 <div class="vidbox"><h3>"Dos Gardenias"</h3><p>Ibrahim Ferrer's recording of the bolero from the album, from World Circuit Records. About 3 minutes.</p><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/fugRvM6s5fc" title="Buena Vista Social Club, Dos Gardenias" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
 </div></section>
 
-<section id="quiz" aria-labelledby="quiz-h"><h1 class="sec" id="quiz-h">Check what you learned</h1><div class="prose"><div class="qwrap" id="quiz"></div></div></section>
+<section id="quiz" aria-labelledby="quiz-h"><h1 class="sec" id="quiz-h">Check what you learned</h1><div class="prose"><div class="qwrap" id="quizbox"></div></div></section>
 
 <section id="glossary" aria-labelledby="glossary-h"><h1 class="sec" id="glossary-h">Words to know</h1><div class="prose"><dl class="gloss">
 <dt>Blockade</dt><dd>Using ships, planes or threats to stop goods from reaching a country. The United States has not called its 2026 campaign a blockade; news organizations and the Cuban government do.</dd>
@@ -521,7 +521,7 @@ var Q=[
  {q:'What was the Special Period?',o:['The years when the album was a hit','The economic collapse of the 1990s after Soviet aid ended','The thirteen days of the missile crisis','The 2026 fuel blockade'],a:1,e:'When the Soviet Union dissolved in 1991, Cuba lost more than 80 percent of its trade. The economy shrank by 35 percent, blackouts lasted up to 16 hours, and the album was recorded in the middle of it.'},
  {q:'What set off the 2026 fuel blockade?',o:['A hurricane','The United States intervention in Venezuela, which cut off Cuba\u2019s oil, followed by an order threatening tariffs on any country that supplied it','A Cuban attack on Guant\u00e1namo','The collapse of the Russian oil industry'],a:1,e:'After Maduro\u2019s capture on January 3, 2026, Venezuelan oil stopped. On January 29 Trump signed an order authorizing tariffs on countries that sold Cuba oil, Mexico halted shipments, and tankers were turned back.'},
  {q:'What do the two governments say about the December 28 strike?',o:['Both say it was a mistake','The United States says the warehouses held attack drones that threatened it; Cuba says the drone claim is invented and the strike was a crime','Both say it was aimed at Russia','Neither has commented'],a:1,e:'Trump and Hegseth said the buildings were used to build and test attack drones. D\u00edaz-Canel said Cuba has no weapons aimed at the United States and called the claim fabricated. Analysts quoted by major newspapers were skeptical of the threat.'}];
-var host=$('#quiz'),i=0,score=0;
+var host=$('#quizbox'),i=0,score=0;
 function render(){host.innerHTML='';
  if(i>=Q.length){var d=document.createElement('div');d.className='yi-quiz';d.innerHTML='<span class="yi-quiz-label">Quiz finished</span><h3 class="yi-quiz-question">You got '+score+' of '+Q.length+'.</h3><p class="yi-quiz-explain">'+(score>=Q.length-1?'You followed the story well. Put on the album and listen for the clave.':'Open the panels marked Go further and try again. The answers are all on the page.')+'</p><div class="yi-quiz-actions"><button class="yi-btn yi-btn-secondary" type="button" id="qa">Try again</button></div>';host.appendChild(d);$('#qa').addEventListener('click',function(){i=0;score=0;render()});return}
  var q=Q[i];var d=document.createElement('div');d.className='yi-quiz';

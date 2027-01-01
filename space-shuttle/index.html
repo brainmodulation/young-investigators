@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>What was the space shuttle, and why were two of them lost?</title>
 <meta name="description" content="An explainer for readers 12 and older about NASA's space shuttle program and the loss of Challenger in 1986 and Columbia in 2003, with NASA photographs, footage, interactive demos, a quiz and sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +171,7 @@ table.tb th,table.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid
 table.tb th{font-family:var(--font-display);font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style></head><body>
-<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="https://www.brainmodulationlab.org/young-investigators">Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul><button type="button" class="yi-theme" id="theme" aria-pressed="false"><span class="yi-theme-dot"></span>Theme</button></div></nav>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="https://www.brainmodulationlab.org/young-investigators">Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
 <main class="wrap"><header class="yi-header">
 <span class="yi-header-eyebrow">Space and engineering</span>
 <h1 class="yi-header-title">What was the space shuttle, and why were two of them lost?</h1>
@@ -335,11 +335,6 @@ table.tb th{font-family:var(--font-display);font-size:14px}
 <script>
 (function(){
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-/* theme */
-(function(){var b=$('#theme'),root=document.documentElement;function cur(){var t=root.getAttribute('data-theme');if(t)return t;return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
-function set(t){root.setAttribute('data-theme',t);b.setAttribute('aria-pressed',t==='dark'?'true':'false');try{localStorage.setItem('yi-theme',t)}catch(e){}}
-try{var s=localStorage.getItem('yi-theme');if(s)set(s);else b.setAttribute('aria-pressed',cur()==='dark'?'true':'false')}catch(e){}
-b.addEventListener('click',function(){set(cur()==='dark'?'light':'dark')})})();
 /* open all */
 (function(){var b=$('#openall');b.addEventListener('click',function(){var open=b.getAttribute('data-open')!=='1';$$('details.yi-more').forEach(function(d){d.open=open});b.setAttribute('data-open',open?'1':'0');b.textContent=open?'Close every panel':'Open every panel'})})();
 /* key terms */

@@ -177,6 +177,20 @@ table.tb th{font-family:var(--font-display);font-size:14px}
 body{font-size:17px;line-height:29px}
 .prose p b{font-weight:700}
 
+
+.q30{display:flex;flex-direction:column;gap:var(--space-5)}
+.q30-card{max-width:none;transition:border-color .2s}
+.q30-card.is-wrong{border:2px solid var(--danger);background:var(--danger-soft)}
+.q30-card.is-unanswered{border:2px dashed var(--spark)}
+.q30-card.is-right{border-color:var(--teal)}
+.yi-quiz-option.is-selected{border-color:var(--spark);background:var(--spark-soft)}
+.yi-quiz-option.is-selected .yi-quiz-key{background:var(--spark);color:var(--on-spark)}
+.yi-quiz-option[disabled]{opacity:.85}
+.q30-bar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-5);padding:var(--space-3) var(--space-4);background:var(--surface-raised);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.q30-count{font-family:var(--font-display);font-weight:700;color:var(--ink-muted)}
+.q30-msg{margin-top:var(--space-4);font-size:17px;line-height:26px}
+.q30-msg b{font-weight:900}
+.yi-quiz-explain{margin:0;color:var(--ink-muted);font-size:15px;line-height:22px}
 </style></head><body>
 <nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="https://www.brainmodulationlab.org/young-investigators">Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
 <main class="wrap"><header class="yi-header">
@@ -332,7 +346,7 @@ body{font-size:17px;line-height:29px}
 <div class="vidbox"><h3>"Dos Gardenias"</h3><p>Ibrahim Ferrer's recording of the bolero from the album, from World Circuit Records. About 3 minutes.</p><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/fugRvM6s5fc" title="Buena Vista Social Club, Dos Gardenias" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
 </div></section>
 
-<section id="quiz" aria-labelledby="quiz-h"><h1 class="sec" id="quiz-h">Check what you learned</h1><div class="prose"><div class="qwrap" id="quizbox"></div></div></section>
+<section id="quiz" aria-labelledby="quiz-h"><h1 class="sec" id="quiz-h">Thirty questions</h1><div class="prose"><div class="qwrap" id="quizbox"></div></div></section>
 
 <section id="glossary" aria-labelledby="glossary-h"><h1 class="sec" id="glossary-h">Words to know</h1><div class="prose"><dl class="gloss">
 <dt>Blockade</dt><dd>Using ships, planes or threats to stop goods from reaching a country. The United States has not called its 2026 campaign a blockade; news organizations and the Cuban government do.</dd>
@@ -509,31 +523,71 @@ timeline('mc',[
 /* ---------- quiz ---------- */
 (function(){
 var Q=[
- {q:'What was the Buenavista Social Club before it was a band?',o:['A recording studio','A members\u2019 club for Black workers in Havana where bands played dances','A theater on Broadway','A radio station'],a:1,e:'It was one of the Black social clubs of Havana, founded in 1932 in the Marianao district, and bands played there through the 1940s. It closed in 1962 when the revolution abolished such clubs.'},
- {q:'Why were the Cuban musicians recorded in 1996 instead of the planned album?',o:['The studio flooded','Musicians from Mali could not get visas','Ry Cooder changed his mind','The Cuban government forbade the first plan'],a:1,e:'Nick Gold and Ry Cooder had planned to pair Malian and Cuban musicians. When the Malians\u2019 visas did not arrive, they recorded an album of Cuban son with local players instead.'},
- {q:'How long did the recording take?',o:['Six hours','Six days','Six weeks','Six months'],a:1,e:'Six days at EGREM Studios in Havana, in March 1996. The album came out in September 1997.'},
- {q:'What happened on January 1, 1959?',o:['Castro landed on the Granma','Batista fled Cuba','The United States invaded at the Bay of Pigs','Cuba became independent from Spain'],a:1,e:'Batista flew to the Dominican Republic at two in the morning after Santa Clara fell. Castro entered Havana on January 8.'},
- {q:'How did the Cuban Missile Crisis end?',o:['The United States invaded Cuba','Khrushchev removed the missiles in exchange for a promise not to invade Cuba and the secret removal of American missiles from Turkey','Castro expelled the Soviet troops','The United Nations took over the missile sites'],a:1,e:'On October 28, 1962, Khrushchev agreed to dismantle the missiles. The United States publicly pledged not to invade Cuba and privately agreed to remove its missiles from Turkey. Castro was not consulted.'},
- {q:'What was the Special Period?',o:['The years when the album was a hit','The economic collapse of the 1990s after Soviet aid ended','The thirteen days of the missile crisis','The 2026 fuel blockade'],a:1,e:'When the Soviet Union dissolved in 1991, Cuba lost more than 80 percent of its trade. The economy shrank by 35 percent, blackouts lasted up to 16 hours, and the album was recorded in the middle of it.'},
- {q:'What set off the 2026 fuel blockade?',o:['A hurricane','The United States intervention in Venezuela, which cut off Cuba\u2019s oil, followed by an order threatening tariffs on any country that supplied it','A Cuban attack on Guant\u00e1namo','The collapse of the Russian oil industry'],a:1,e:'After Maduro\u2019s capture on January 3, 2026, Venezuelan oil stopped. On January 29 Trump signed an order authorizing tariffs on countries that sold Cuba oil, Mexico halted shipments, and tankers were turned back.'},
- {q:'What do the two governments say about the December 28 strike?',o:['Both say it was a mistake','The United States says the warehouses held attack drones that threatened it; Cuba says the drone claim is invented and the strike was a crime','Both say it was aimed at Russia','Neither has commented'],a:1,e:'Trump and Hegseth said the buildings were used to build and test attack drones. D\u00edaz-Canel said Cuba has no weapons aimed at the United States and called the claim fabricated. Analysts quoted by major newspapers were skeptical of the threat.'}];
-var host=$('#quizbox'),i=0,score=0;
-function render(){host.innerHTML='';
- if(i>=Q.length){var d=document.createElement('div');d.className='yi-quiz';d.innerHTML='<span class="yi-quiz-label">Quiz finished</span><h3 class="yi-quiz-question">You got '+score+' of '+Q.length+'.</h3><p class="yi-quiz-explain">'+(score>=Q.length-1?'You followed the story well. Put on the album and listen for the clave.':'Open the panels marked Go further and try again. The answers are all on the page.')+'</p><div class="yi-quiz-actions"><button class="yi-btn yi-btn-secondary" type="button" id="qa">Try again</button></div>';host.appendChild(d);$('#qa').addEventListener('click',function(){i=0;score=0;render()});return}
- var q=Q[i];var d=document.createElement('div');d.className='yi-quiz';
- var lab=document.createElement('span');lab.className='yi-quiz-label';lab.textContent='Question '+(i+1)+' of '+Q.length;d.appendChild(lab);
- var h=document.createElement('h3');h.className='yi-quiz-question';h.textContent=q.q;d.appendChild(h);
- var ul=document.createElement('ul');ul.className='yi-quiz-options';d.appendChild(ul);
- var res=document.createElement('p');res.className='yi-quiz-result';res.setAttribute('aria-live','polite');d.appendChild(res);
- var act=document.createElement('div');act.className='yi-quiz-actions';d.appendChild(act);
- q.o.forEach(function(t,k){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='yi-quiz-option';b.innerHTML='<span class="yi-quiz-key">'+'ABCD'[k]+'</span><span></span>';b.lastChild.textContent=t;
-  b.addEventListener('click',function(){var bs=$$('.yi-quiz-option',ul);bs.forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add('is-correct')});var ok=k===q.a;if(ok)score++;else b.classList.add('is-wrong');
-   res.innerHTML='<span class="yi-quiz-verdict '+(ok?'is-correct':'is-wrong')+'">'+(ok?'That is right.':'Not quite.')+'</span><span class="yi-quiz-explain">'+q.e+'</span>';
-   var nb=document.createElement('button');nb.type='button';nb.className='yi-btn yi-btn-primary';nb.textContent=i===Q.length-1?'See score':'Next question';nb.addEventListener('click',function(){i++;render();host.scrollIntoView({block:'nearest'})});act.appendChild(nb);nb.focus()});
+ {q:'Where in Havana was the original Buenavista Social Club?',o:['Old Havana, by the harbor','Marianao, on the west side','Vedado, by the Malec\u00f3n','Regla, across the bay'],a:1,e:'It was founded in 1932 in Buenavista, in the Marianao district, and moved in 1939 to Avenida 31 in Almendares.'},
+ {q:'What kind of club was it?',o:['A musicians\u2019 union','A casino for tourists','A members\u2019 club for Black workers, one of the sociedades de color','A private club for sugar planters'],a:2,e:'Cuban clubs were segregated. Buenavista was one of the Black societies that grew out of the cabildos of the 1800s.'},
+ {q:'Who wrote the danz\u00f3n called "Buena Vista Social Club" in 1938?',o:['Compay Segundo','Israel L\u00f3pez, known as Cachao','Arsenio Rodr\u00edguez','Beny Mor\u00e9'],a:1,e:'Cachao wrote it for the club. His nephew Cacha\u00edto played bass on every track of the 1997 album.'},
+ {q:'What is the clave?',o:['A Cuban guitar with three pairs of strings','A slow romantic song','A five hit rhythm, and the two wooden sticks that play it','A dance hall orchestra'],a:2,e:'The clave underlies son and most Cuban dance music. Three hits fall in one bar and two in the next.'},
+ {q:'Which style came from the countryside of eastern Cuba and is the ancestor of salsa?',o:['Son','Danz\u00f3n','Bolero','Nueva trova'],a:0,e:'Son joined Spanish guitar and song with African rhythm and call and response singing.'},
+ {q:'What did the Platt Amendment of 1901 give the United States?',o:['Ownership of Cuba\u2019s sugar mills','The right to intervene in Cuba and a lease on Guant\u00e1namo Bay','Control of Havana\u2019s casinos','A Cuban seat in Congress'],a:1,e:'Cuba had to accept it to become a republic in 1902. The naval base at Guant\u00e1namo dates from the 1903 lease.'},
+ {q:'How did Fulgencio Batista take power in March 1952?',o:['He won the election','He inherited it from his father','He led a coup three months before an election he was losing','The United States appointed him'],a:2,e:'He cancelled the election, suspended the constitution and governed with the army, the police and the American mafia.'},
+ {q:'In the 1950s, how did the number of doctors per person in Havana compare with Oriente province in the east?',o:['About the same','Havana had one doctor for 227 people; Oriente had one for 2,423','Oriente had more doctors because of the sugar mills','Neither had any doctors'],a:1,e:'The averages for Cuba looked prosperous, but the countryside was poor, and that gap is the key to what followed.'},
+ {q:'What happened on July 26, 1953?',o:['Batista fled Cuba','Fidel Castro led an attack on the Moncada barracks in Santiago','The Granma landed','The missile crisis began'],a:1,e:'The attack failed and many captured rebels were tortured and executed. Castro\u2019s movement took the date as its name.'},
+ {q:'What were Castro\u2019s words at the end of his trial speech?',o:['"Homeland or death"','"History will absolve me"','"We do not want war"','"Politics? This new guy is good"'],a:1,e:'He was sentenced to 15 years and freed in an amnesty after less than two.'},
+ {q:'How many men sailed on the Granma in November 1956, and about how many survived the first encounters?',o:['82 sailed; no more than 20 survived','12 sailed; all survived','200 sailed; about 100 survived','82 sailed; all 82 reached the mountains'],a:0,e:'They landed late and in the wrong place, in a mangrove swamp. The survivors reached the Sierra Maestra.'},
+ {q:'Who took Santa Clara in the last days of December 1958?',o:['Ra\u00fal Castro','Herbert Matthews','Che Guevara\u2019s column','The Dominican army'],a:2,e:'They derailed an armored train the army had sent. Batista flew out of Cuba at two in the morning on January 1, 1959.'},
+ {q:'Why did the Buenavista Social Club close?',o:['Termites','The building burned down','The revolution closed nightclubs and in 1962 abolished the separate Black social clubs','Its members all emigrated'],a:2,e:'The new government set out to build what it called a classless and colorblind society, and abolished the sociedades de color in 1962.'},
+ {q:'Which happened first?',o:['The Bay of Pigs invasion','Cuba nationalized every American business on the island','The Cuban Missile Crisis','Fidel Castro died'],a:1,e:'The nationalizations came in August 1960. The Bay of Pigs was April 1961 and the missile crisis October 1962.'},
+ {q:'What did the Bay of Pigs brigade expect that did not happen?',o:['That Cubans would rise up to join them and American air cover would arrive','That the Soviet army would help them','That Batista would return with them','That Castro would surrender without a fight'],a:0,e:'About 1,400 CIA trained exiles landed on April 17, 1961, and surrendered within three days.'},
+ {q:'How did the missile crisis end on October 28, 1962?',o:['The United States invaded Cuba','Khrushchev agreed to remove the missiles; the United States pledged not to invade Cuba and secretly agreed to remove its missiles from Turkey','Castro expelled the Soviet troops','The missiles were fired'],a:1,e:'Castro was not consulted and was furious. The American promise protected his government for decades.'},
+ {q:'What did the revolution give most Cubans?',o:['Free elections','Free schooling and free health care','Private cars and houses','The right to travel freely'],a:1,e:'Literacy and infant survival rates came close to those of rich countries, which is why many poor Cubans stayed loyal to it.'},
+ {q:'Why did son fall out of fashion after the 1960s?',o:['It was banned by law','Radios were outlawed','The state favored nueva trova and young Cubans turned to bands like Los Van Van, while salsa grew in New York','Nobody remembered the words'],a:2,e:'Musicians who had been stars in the 1940s drifted into retirement. Ibrahim Ferrer ended up shining shoes.'},
+ {q:'What was the Mariel boatlift of 1980?',o:['A Soviet supply convoy','A fishing competition','About 125,000 Cubans leaving for Florida in a few weeks after Castro opened the port','The return of the Bay of Pigs prisoners'],a:2,e:'Relatives in Florida sent boats. It was one of several waves of emigration since 1959.'},
+ {q:'What caused the Special Period?',o:['Hurricane Melissa','The Soviet Union ceased to exist in 1991 and its subsidies stopped','The Broadway musical','The 2026 fuel blockade'],a:1,e:'Imports and exports fell by more than 80 percent, the economy shrank by 35 percent, and blackouts lasted up to 16 hours a day.'},
+ {q:'What did the government buy 1.2 million of from China during the Special Period?',o:['Tractors','Bicycles','Pianos','Televisions'],a:1,e:'Buses ran so rarely that people waited three hours for one.'},
+ {q:'Why were the Malian musicians not at the 1996 sessions?',o:['Their plane crashed','They refused to come','They did not receive their visas','They had already recorded in London'],a:2,e:'Nick Gold and Ry Cooder changed plans and recorded an album of Cuban son with local musicians instead.'},
+ {q:'Who found Ibrahim Ferrer and brought him to the studio?',o:['Wim Wenders','Juan de Marcos Gonz\u00e1lez','Omara Portuondo','Fidel Castro'],a:1,e:'De Marcos found him on his daily walk. Ferrer was 69, semi retired and reluctant.'},
+ {q:'How long did the recording of the album take?',o:['Six hours','Six days','Six weeks','Six months'],a:1,e:'At EGREM Studios in Havana, in March 1996, in the fifth year of the Special Period.'},
+ {q:'Who wrote "Chan Chan", the song that opens the album?',o:['Ry Cooder','Ibrahim Ferrer','Compay Segundo','Cachao'],a:2,e:'Eliades Ochoa sings the lead. Cooder called it the group\u2019s calling card.'},
+ {q:'Why was Ry Cooder fined 25,000 dollars?',o:['For speeding in Havana','For working in Cuba in violation of the United States embargo','For not paying the musicians','For filming without a permit'],a:1,e:'The embargo also meant the Cuban musicians could be paid only their travel costs when they toured the United States.'},
+ {q:'What did Raúl Castro and Barack Obama announce on December 17, 2014?',o:['A joint space program','That their countries would restore relations after 54 years','The end of the embargo','A new missile agreement'],a:1,e:'Embassies reopened in 2015 and Obama visited Havana in March 2016. Most of the opening was later reversed.'},
+ {q:'What did crowds sing on July 11, 2021?',o:['"Chan Chan"','"Patria y Vida", a reply to the slogan "homeland or death"','The national anthem of the United States','"Dos Gardenias"'],a:1,e:'The protests began in San Antonio de los Ba\u00f1os and spread to at least 50 cities. Hundreds were arrested and sentences ran from four to 30 years.'},
+ {q:'What set off the fuel blockade of 2026?',o:['A hurricane destroyed the refineries','The United States intervention in Venezuela cut off Cuba\u2019s oil, and an order in January threatened tariffs on any country that supplied it','Cuba stopped buying oil','Russia stopped all shipments'],a:1,e:'Mexico halted its shipments and tankers were turned back. On May 14 the energy ministry said the country had run out of oil and diesel.'},
+ {q:'What do the two governments say about the airstrike of December 28, 2026?',o:['Both call it an accident','The United States says the warehouses held attack drones; Cuba says the drone claim is invented and the strike was a crime','Both say it was aimed at Russia','Neither has commented'],a:1,e:'Analysts quoted by major newspapers doubted the drones were a threat to American cities, and legal experts said the strike was likely unlawful. What happens next is unknown.'}];
+var host=$('#quizbox');if(!host)return;
+var picks=new Array(Q.length).fill(-1),locked=new Array(Q.length).fill(false),attempts=0,cards=[];
+host.innerHTML='';
+var intro=document.createElement('p');intro.innerHTML='Thirty questions, in the order of the page. Answer all of them, then press <b>Score</b>. Questions you got wrong are marked so you can change them and score again, until every answer is right.';host.appendChild(intro);
+var list=document.createElement('div');list.className='q30';host.appendChild(list);
+Q.forEach(function(q,qi){
+ var d=document.createElement('div');d.className='yi-quiz q30-card';d.id='q30-'+(qi+1);
+ var lab=document.createElement('div');lab.className='yi-quiz-label';lab.textContent='Question '+(qi+1)+' of '+Q.length;d.appendChild(lab);
+ var h=document.createElement('p');h.className='yi-quiz-question';h.textContent=q.q;d.appendChild(h);
+ var ul=document.createElement('ul');ul.className='yi-quiz-options';
+ q.o.forEach(function(o,oi){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='yi-quiz-option';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="yi-quiz-key">'+'ABCD'[oi]+'</span><span>'+o+'</span>';
+  b.addEventListener('click',function(){if(locked[qi])return;picks[qi]=oi;$$('.yi-quiz-option',ul).forEach(function(x){x.classList.remove('is-selected');x.setAttribute('aria-pressed','false')});b.classList.add('is-selected');b.setAttribute('aria-pressed','true');d.classList.remove('is-wrong','is-unanswered');v.textContent='';v.className='yi-quiz-verdict';updateCount()});
   li.appendChild(b);ul.appendChild(li)});
- host.appendChild(d)}
-render();
+ d.appendChild(ul);
+ var v=document.createElement('p');v.className='yi-quiz-verdict';d.appendChild(v);
+ var ex=document.createElement('p');ex.className='yi-quiz-explain';ex.hidden=true;ex.textContent=q.e;d.appendChild(ex);
+ cards.push({el:d,verdict:v,explain:ex,options:ul});list.appendChild(d)});
+var bar=document.createElement('div');bar.className='q30-bar';
+var count=document.createElement('span');count.className='q30-count';
+var btn=document.createElement('button');btn.type='button';btn.className='yi-btn yi-btn-primary yi-btn-lg';btn.textContent='Score';
+var msg=document.createElement('p');msg.className='q30-msg';msg.setAttribute('aria-live','polite');
+bar.appendChild(count);bar.appendChild(btn);host.appendChild(bar);host.appendChild(msg);
+function updateCount(){var n=picks.filter(function(p){return p>=0}).length;count.textContent=n+' of '+Q.length+' answered'}
+updateCount();
+btn.addEventListener('click',function(){
+ var blank=[];picks.forEach(function(p,i){if(p<0)blank.push(i)});
+ if(blank.length){blank.forEach(function(i){cards[i].el.classList.add('is-unanswered');cards[i].verdict.textContent='Not answered yet';cards[i].verdict.className='yi-quiz-verdict is-wrong'});msg.textContent=(blank.length===1?'One question is':blank.length+' questions are')+' still unanswered. Answer every question, then press Score.';cards[blank[0]].el.scrollIntoView({behavior:'smooth',block:'center'});return}
+ attempts++;var right=0,firstWrong=-1;
+ Q.forEach(function(q,i){var c=cards[i];var ok=picks[i]===q.a;
+  if(ok){right++;locked[i]=true;c.el.classList.remove('is-wrong');c.el.classList.add('is-right');c.verdict.textContent='Correct';c.verdict.className='yi-quiz-verdict is-correct';$$('.yi-quiz-option',c.options).forEach(function(x){x.disabled=true;if(x.classList.contains('is-selected')){x.classList.remove('is-selected');x.classList.add('is-correct')}})}
+  else{c.el.classList.add('is-wrong');c.verdict.textContent='Not right yet. Choose another answer.';c.verdict.className='yi-quiz-verdict is-wrong';if(firstWrong<0)firstWrong=i}});
+ if(right===Q.length){msg.innerHTML='<b>'+Q.length+' out of '+Q.length+'.</b> Every answer is right'+(attempts===1?' on the first try.':' after '+attempts+' rounds.')+' The explanations are now open under each question.';cards.forEach(function(c){c.explain.hidden=false});btn.disabled=true}
+ else{msg.innerHTML='<b>'+right+' out of '+Q.length+'</b> on round '+attempts+'. '+(Q.length-right)+(Q.length-right===1?' question is':' questions are')+' marked in red. Change those answers and press Score again.';cards[firstWrong].el.scrollIntoView({behavior:'smooth',block:'center'})}});
 })();
+
 })();
 </script>
 </body></html>

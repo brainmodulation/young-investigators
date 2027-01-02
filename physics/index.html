@@ -1,0 +1,607 @@
+<!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why do physicists get to explain everything?</title>
+<meta name="description" content="An explainer for readers 12 and older about physics: what it is, why people study it, why some choose it as a college major, why the basic rules are worth knowing, and what the simplest equations say about falling, energy, momentum, waves, light, friction, electricity, magnetism and heat, with real life examples. With four interactive panels, NASA and Wikimedia Commons photos, embedded videos, a twenty-question quiz and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{--font-display:"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Avenir Next", system-ui, sans-serif;--font-sans:"Zen Maru Gothic", "Hiragino Maru Gothic ProN", Verdana, system-ui, sans-serif;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-sm:6px;--radius-md:12px;--radius-lg:20px;--radius-pill:999px;--surface:#f5efe3;--surface-raised:#fdfaf3;--surface-sunken:#ebe3d2;--ink:#2b2a26;--ink-muted:#5f5b52;--line:#d8cfbb;--line-strong:#8a8272;--spark:#c4613c;--on-spark:#ffffff;--spark-text:#9c4425;--spark-soft:#f4ddcd;--teal:#4f7a5a;--on-teal:#ffffff;--teal-text:#3a6245;--teal-soft:#dde9d8;--lime:#e3c56a;--on-lime:#2b2a26;--lime-soft:#f3e8c3;--danger:#b8463a;--on-danger:#ffffff;--danger-text:#9a3327;--danger-soft:#f6dcd6;--focus-ring:#4f7a5a;--code-bg:#262b36;--code-ink:#eef0f4;--code-comment:#9aa3b2;--code-keyword:#ffb38a;--code-string:#9fe2d8;--sky:#bfd6e2;--sky-horizon:#f6dfc0;--stone:#d9c49a;--foliage:#6f965a;--window-light:#f1cf8a;--shadow-card:0 1px 2px rgba(23, 25, 31, 0.06), 0 8px 24px rgba(23, 25, 31, 0.08);color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--surface:#1a2030;--surface-raised:#232b3d;--surface-sunken:#131826;--ink:#efe8d8;--ink-muted:#aeb3bf;--line:#36405a;--line-strong:#7a8398;--spark:#e08a62;--on-spark:#2b2a26;--spark-text:#f0a67f;--spark-soft:#4a2a1c;--teal:#7fb08b;--on-teal:#1a2030;--teal-text:#a6d2ae;--teal-soft:#223527;--lime:#e3c56a;--on-lime:#2b2a26;--lime-soft:#3f3617;--danger:#f08a7e;--on-danger:#1a2030;--danger-text:#f5a79d;--danger-soft:#4a221c;--focus-ring:#a6d2ae;--code-bg:#131826;--code-ink:#eef0f4;--code-comment:#9aa3b2;--code-keyword:#ffb38a;--code-string:#9fe2d8;--sky:#2a3d57;--sky-horizon:#6b5a4a;--stone:#b9a57c;--foliage:#5a7f4a;--window-light:#f1cf8a;--shadow-card:0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);color-scheme:dark}}
+:root[data-theme="dark"]{--surface:#1a2030;--surface-raised:#232b3d;--surface-sunken:#131826;--ink:#efe8d8;--ink-muted:#aeb3bf;--line:#36405a;--line-strong:#7a8398;--spark:#e08a62;--on-spark:#2b2a26;--spark-text:#f0a67f;--spark-soft:#4a2a1c;--teal:#7fb08b;--on-teal:#1a2030;--teal-text:#a6d2ae;--teal-soft:#223527;--lime:#e3c56a;--on-lime:#2b2a26;--lime-soft:#3f3617;--danger:#f08a7e;--on-danger:#1a2030;--danger-text:#f5a79d;--danger-soft:#4a221c;--focus-ring:#a6d2ae;--code-bg:#131826;--code-ink:#eef0f4;--code-comment:#9aa3b2;--code-keyword:#ffb38a;--code-string:#9fe2d8;--sky:#2a3d57;--sky-horizon:#6b5a4a;--stone:#b9a57c;--foliage:#5a7f4a;--window-light:#f1cf8a;--shadow-card:0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);color-scheme:dark}
+body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 28px; background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.yi-btn:focus-visible, .yi-term:focus-visible, .yi-quiz-option:focus-visible, .yi-nav a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--focus-ring); }
+.yi-btn { font-family: var(--font-display); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); border: 2px solid transparent; font: inherit; font-size: 17px; line-height: 20px; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform 120ms ease, background-color 120ms ease; }
+.yi-btn:active { transform: translateY(1px); }
+.yi-btn-primary { background: var(--spark); border-color: var(--spark); color: var(--on-spark); }
+.yi-btn-primary:hover { filter: brightness(1.06); }
+.yi-btn-secondary { background: transparent; border-color: var(--teal); color: var(--teal-text); }
+.yi-btn-secondary:hover { background: var(--teal-soft); }
+.yi-btn-lg { min-height: 52px; padding: var(--space-4) var(--space-6); font-size: 19px; }
+.yi-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.yi-callout { border-radius: var(--radius-lg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-6) 0; }
+.yi-callout-label { font-family: var(--font-display); align-self: flex-start; display: inline-block; padding: 2px var(--space-3); border-radius: var(--radius-pill); font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.yi-callout-title { font-family: var(--font-display); margin: 0; font-size: 25px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; }
+.yi-callout-body { margin: 0; color: var(--ink); }
+.yi-callout-body p { margin: 0 0 var(--space-3); }
+.yi-callout-body p:last-child { margin-bottom: 0; }
+.yi-callout-idea { background: var(--teal-soft); }
+.yi-callout-idea .yi-callout-label { background: var(--teal); color: var(--on-teal); }
+.yi-callout-idea .yi-callout-title { color: var(--teal-text); }
+.yi-callout-try { background: var(--spark-soft); }
+.yi-callout-try .yi-callout-label { background: var(--spark); color: var(--on-spark); }
+.yi-callout-try .yi-callout-title { color: var(--spark-text); }
+.yi-callout-fact { background: var(--lime-soft); }
+.yi-callout-fact .yi-callout-label { background: var(--lime); color: var(--on-lime); }
+.yi-callout-careful { background: var(--danger-soft); }
+.yi-callout-careful .yi-callout-label { background: var(--danger); color: var(--on-danger); }
+.yi-callout-careful .yi-callout-title { color: var(--danger-text); }
+.yi-term { position: relative; display: inline; background: var(--lime); color: var(--on-lime); padding: 1px var(--space-2); border-radius: var(--radius-pill); font-weight: 700; cursor: pointer; border: none; font: inherit; font-weight: 700; line-height: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.yi-term-def { position: absolute; left: 0; top: calc(100% + var(--space-2)); z-index: 5; min-width: 220px; max-width: 320px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); font-size: 14px; line-height: 20px; font-weight: 500; text-align: left; display:block; }
+.yi-quiz { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); max-width: 640px; }
+.yi-quiz-label { font-family: var(--font-display); color: var(--ink-muted); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.yi-quiz-question { font-family: var(--font-display); margin: 0; font-size: 19px; line-height: 26px; font-weight: 700; }
+.yi-quiz-options { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.yi-quiz-option { display: flex; align-items: center; gap: var(--space-3); width: 100%; text-align: left; font: inherit; font-size: 17px; line-height: 24px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: 2px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.yi-quiz-option:hover { background: var(--surface-sunken); }
+.yi-quiz-key { font-family: var(--font-display); flex: none; width: 28px; height: 28px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; background: var(--surface-sunken); color: var(--ink); }
+.yi-quiz-option.is-correct { border-color: var(--teal); background: var(--teal-soft); }
+.yi-quiz-option.is-correct .yi-quiz-key { background: var(--teal); color: var(--on-teal); }
+.yi-quiz-option.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+.yi-quiz-option.is-wrong .yi-quiz-key { background: var(--danger); color: var(--on-danger); }
+.yi-quiz-option[disabled] { cursor: default; }
+.yi-quiz-result { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.yi-quiz-verdict { font-weight: 800; }
+.yi-quiz-verdict.is-correct { color: var(--teal-text); }
+.yi-quiz-verdict.is-wrong { color: var(--danger-text); }
+.yi-quiz-actions { display: flex; gap: var(--space-3); }
+.yi-header { padding: var(--space-7) var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); max-width: 760px; }
+.yi-header-eyebrow { font-family: var(--font-display); color: var(--teal-text); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.yi-header-title { font-family: var(--font-display); margin: 0; font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em; }
+.yi-header-lead { margin: var(--space-2) 0 0; font-size: 21px; line-height: 32px; font-weight: 500; }
+.yi-header-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; padding: 0; list-style: none; color: var(--ink-muted); font-size: 14px; line-height: 20px; font-weight: 500; }
+.yi-header-meta li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.yi-header-meta li + li::before { content: ""; width: 4px; height: 4px; border-radius: var(--radius-pill); background: var(--line-strong); }
+@media (max-width: 600px) { .yi-header-title { font-size: 34px; line-height: 40px; } }
+.yi-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; min-height: 64px; padding: 0 var(--space-5); background: var(--surface-raised); border-bottom: 1px solid var(--line); }
+.yi-nav-brand { font-family: var(--font-display); font-size: 19px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+.yi-nav-brand::before { content: ""; width: 12px; height: 12px; border-radius: var(--radius-pill); background: var(--spark); }
+.yi-nav-links { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; align-items: center; }
+.yi-nav-end { display: flex; align-items: center; gap: var(--space-3); }
+.yi-nav-links a { font-family: var(--font-display); display: inline-block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.02em; }
+.yi-nav-links a:hover { background: var(--surface-sunken); }
+.yi-more { margin: var(--space-4) 0 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); }
+.yi-more > summary { font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 24px; padding: var(--space-3) var(--space-4); cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--space-3); color: var(--ink); border-radius: var(--radius-md); }
+.yi-more > summary::-webkit-details-marker { display: none; }
+.yi-more > summary::before { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg); transition: transform 120ms ease; margin-left: 2px; }
+.yi-more[open] > summary::before { transform: rotate(45deg); }
+.yi-more > summary:hover { background: var(--surface-sunken); }
+.yi-more > summary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--focus-ring); }
+.yi-more-kicker { font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-text); margin-right: var(--space-1); }
+.yi-more-body { padding: 0 var(--space-4) var(--space-4); border-top: 1px solid var(--line); }
+.yi-more-body > :first-child { margin-top: var(--space-3); }
+.yi-more-body p { margin: 0 0 var(--space-3); }
+.yi-more-body p:last-child { margin-bottom: 0; }
+.yi-bench { background: var(--surface-sunken); border-radius: var(--radius-lg); padding: var(--space-5); margin: var(--space-6) 0; }
+.yi-bench-title { font-family: var(--font-display); margin: 0 0 var(--space-3); font-size: 19px; line-height: 26px; font-weight: 700; display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.yi-bench-title::before { content: "Try it"; font-size: 13px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--spark); color: var(--on-spark); }
+.yi-bench-cap { margin: var(--space-3) 0 0; color: var(--ink-muted); font-size: 14px; line-height: 20px; font-weight: 500; }
+.yi-bench input[type="range"] { accent-color: var(--spark); width: 100%; }
+.yi-theme { font-family: var(--font-display); display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 2px solid var(--line-strong); background: transparent; color: var(--ink); font-size: 14px; line-height: 20px; font-weight: 700; cursor: pointer; }
+.yi-theme:hover { background: var(--surface-sunken); }
+.yi-theme:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--focus-ring); }
+.yi-theme-dot { width: 12px; height: 12px; border-radius: var(--radius-pill); background: var(--ink); box-shadow: inset 4px -3px 0 0 var(--surface-raised); }
+[data-theme="dark"] .yi-theme-dot { box-shadow: none; background: var(--lime); }
+.yi-sources { margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid var(--line); }
+.yi-sources-title { font-family: var(--font-display); margin: 0 0 var(--space-3); font-size: 19px; line-height: 26px; font-weight: 700; }
+.yi-sources ol { margin: 0; padding-left: var(--space-5); color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+.yi-sources li { margin: 0 0 var(--space-2); }
+.yi-sources a { color: var(--teal-text); text-decoration: underline; text-underline-offset: 2px; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;overflow-x:hidden}
+img{max-width:100%}
+.yi-nav{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+.wrap .yi-header{padding-left:0;padding-right:0}
+.prose{max-width:720px}
+.prose p{margin:0 0 16px}
+h1.sec{font-family:var(--font-display);font-size:34px;line-height:40px;font-weight:900;letter-spacing:-.01em;margin:48px 0 16px;text-wrap:balance;scroll-margin-top:16px}
+@media(max-width:600px){h1.sec{font-size:28px;line-height:34px}}
+h2.sub{font-family:var(--font-display);font-size:23px;line-height:30px;font-weight:700;margin:28px 0 10px}
+.hero{margin:0 0 8px}
+.hero img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
+.hero figcaption,.figcap{color:var(--ink-muted);font-size:14px;line-height:20px;margin-top:8px;font-weight:500}
+figure.photo{margin:24px 0}
+figure.photo img{display:block;width:100%;height:auto;border-radius:var(--radius-md);background:var(--surface-sunken)}
+figure.missing img{display:none}
+figure.missing::before{content:"Photograph to be added";display:flex;align-items:center;justify-content:center;height:220px;border-radius:var(--radius-md);background:var(--surface-sunken);color:var(--ink-muted);font-family:var(--font-display);font-weight:700;border:1px dashed var(--line-strong)}
+figure.photo.tall img{max-height:620px;width:auto;max-width:100%;margin:0 auto}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.photo-row figure{margin:0}
+.photo-row img{display:block;width:100%;height:auto;border-radius:var(--radius-md);background:var(--surface-sunken)}
+@media(max-width:560px){.photo-row{grid-template-columns:1fr}}
+.howto{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:8px 0 0}
+.howto p{margin:0;color:var(--ink-muted);font-size:15px;line-height:22px;flex:1 1 260px}
+sup a{color:var(--spark-text);text-decoration:none;font-weight:700;font-size:.78em;padding:0 1px}
+sup a:hover{text-decoration:underline}
+a{color:var(--teal-text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chip{font-family:var(--font-display);font-weight:700;font-size:14px;line-height:20px;min-height:36px;padding:6px 14px;border-radius:var(--radius-pill);border:2px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.chip:focus-visible,input[type=range]:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface-sunken),0 0 0 5px var(--focus-ring)}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);overflow:hidden;background:#000;margin:12px 0 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidbox{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;margin:24px 0}
+.vidbox h3{font-family:var(--font-display);font-size:19px;line-height:26px;margin:0 0 4px}
+.vidbox p{margin:0;color:var(--ink-muted);font-size:14px;line-height:20px;font-weight:500}
+.tl{display:flex;flex-direction:column;gap:12px}
+.tl-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tl-date{font-family:var(--font-display);font-weight:900;font-size:22px;line-height:28px;color:var(--spark-text)}
+.tl-title{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:26px}
+.tl-text{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;min-height:100px}
+.tl-text p{margin:0}
+.tl-ctl{display:flex;gap:12px;align-items:center}
+.tl-ctl input{flex:1;min-width:0}
+.ticks{display:flex;justify-content:center;font-size:13px;line-height:16px;color:var(--ink-muted);font-weight:600}
+.btn-sm{min-height:44px;min-width:44px;padding:8px 14px}
+.frame{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:start}
+.frame img{width:100%;height:auto;border-radius:var(--radius-md);background:#000}
+@media(max-width:560px){.frame{grid-template-columns:1fr}.frame img{max-width:260px}}
+.svgbox{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden}
+.svgbox svg{display:block;width:100%;height:auto}
+.readout{font-family:var(--font-display);font-weight:900;font-size:19px;line-height:26px;margin:12px 0 4px}
+.rd{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--font-display);font-weight:700;font-size:15px}
+.rd span b{color:var(--spark-text)}
+.ladder{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.rung{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
+.rung .t{font-family:var(--font-display);font-weight:900;font-size:18px;text-align:right}
+.rung .bar{height:30px;border-radius:var(--radius-pill);background:var(--surface-raised);border:1px solid var(--line);position:relative;overflow:hidden}
+.rung .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--radius-pill)}
+.rung .bar span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;white-space:nowrap}
+.gloss{margin:0;padding:0}
+.gloss dt{font-family:var(--font-display);font-weight:900;margin-top:16px}
+.gloss dd{margin:2px 0 0;max-width:640px}
+.qwrap{margin:24px 0}
+.next{margin-top:48px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0;padding:0;list-style:none}
+.crew li{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;font-size:15px;line-height:22px}
+.crew li b{font-family:var(--font-display);display:block}
+table.tb{border-collapse:collapse;width:100%;font-size:15px;line-height:22px;margin:16px 0}
+table.tb th,table.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tb th{font-family:var(--font-display);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.yi-bench.look .yi-bench-title::before{content:"Look"}
+.yi-bench-note{margin:12px 0 0;color:var(--ink-muted);font-size:14px;line-height:20px;font-weight:500}
+.crew li{line-height:23px}
+body{font-size:17px;line-height:29px}
+.prose p b{font-weight:700}
+
+/* read aloud */
+.yi-listen svg,.yi-say svg{width:18px;height:18px;flex:none}
+.yi-listen[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
+.yi-say{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 0 0 var(--space-3);vertical-align:middle;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface-raised);color:var(--ink);cursor:pointer;padding:0;transition:background .12s}
+.yi-say:hover{background:var(--surface-sunken)}
+.yi-say:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.yi-say[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-text)}
+.yi-reading{background:var(--lime-soft);box-shadow:0 0 0 6px var(--lime-soft);border-radius:4px;transition:background .2s}
+.yi-player{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:var(--space-2);max-width:calc(100vw - 24px);padding:var(--space-2) var(--space-3);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface-raised);box-shadow:var(--shadow-card);font-family:var(--font-display);font-size:14px;color:var(--ink)}
+.yi-player[data-on="1"]{display:flex}
+.yi-player button{font-family:var(--font-display);font-weight:700;min-height:36px;padding:0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);cursor:pointer}
+.yi-player button:hover{background:var(--surface-sunken)}
+.yi-player button:focus-visible,.yi-player select:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.yi-player select{font-family:var(--font-display);font-size:13px;min-height:36px;max-width:180px;padding:0 var(--space-2);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);color:var(--ink)}
+.yi-player .yi-now{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-muted)}
+@media (max-width:600px){.yi-player .yi-now{display:none}.yi-player select{max-width:120px}}
+@media (prefers-reduced-motion: reduce){.yi-reading,.yi-say{transition:none}}
+.q30{display:flex;flex-direction:column;gap:var(--space-5)}.q30-card{max-width:none;transition:border-color .2s}.q30-card.is-wrong{border:2px solid var(--danger);background:var(--danger-soft)}.q30-card.is-unanswered{border:2px dashed var(--spark)}.q30-card.is-right{border-color:var(--teal)}.yi-quiz-option.is-selected{border-color:var(--spark);background:var(--spark-soft)}.yi-quiz-option.is-selected .yi-quiz-key{background:var(--spark);color:var(--on-spark)}.q30-bar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-5);padding:var(--space-3) var(--space-4);background:var(--surface-raised);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}.q30-count{font-family:var(--font-display);font-weight:700;color:var(--ink-muted)}.q30-msg{margin-top:var(--space-4);font-size:17px;line-height:26px}.q30-msg b{font-weight:900}.tb td{min-width:110px}#noise-grid{overflow-x:auto}#set-svg svg g[role=button]:focus-visible *{stroke:var(--focus-ring)}.tl-text p+p{margin-top:8px}</style></head><body>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="https://www.brainmodulationlab.org/young-investigators">Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
+<main class="wrap"><header class="yi-header">
+<span class="yi-header-eyebrow">Science</span>
+<h1 class="yi-header-title">Why do physicists get to explain everything?</h1>
+<p class="yi-header-lead">A dropped phone, a thrown ball, a rainbow, the hum of a refrigerator, the light from a star that burned out before the dinosaurs: physics is the one subject that claims all of these as its own. This page explains what physics is, why people spend their lives on it, why some choose it as a college major, why a basic grasp of its rules is worth having even if you never take another science class, and what the simplest equations in the field say about the world you walk around in every day. Along the way you can drop a hammer on the Moon, ride a roller coaster with an energy meter, build a sound wave and tilt a ramp until a box lets go.</p>
+<ul class="yi-header-meta"><li>Updated Jan 2, 2027</li></ul>
+</header><span id="openall" hidden></span>
+<figure class="hero" style="margin-top:24px"><img src="img/hero.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Astronaut_David_Scott_watching_hammer_and_feather_fall_to_lunar_surface_%28S71-43788%29.jpg/1280px-Astronaut_David_Scott_watching_hammer_and_feather_fall_to_lunar_surface_%28S71-43788%29.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig='';this.nextElementSibling.textContent='Apollo 15 commander David Scott watches a hammer and a feather hit the Moon at the same moment, August 2, 1971. Photo: NASA'}" alt="A painting of a boy and a girl in a sunlit backyard laboratory, the boy dropping a hammer and a feather from a ladder while the girl times the fall, an orange cat watching a pendulum, and a chalkboard of equations behind them."><figcaption>Dropping things and timing them, which is where physics began.</figcaption></figure>
+
+<section id="what" aria-labelledby="what-h"><h1 class="sec" id="what-h">What physics is</h1><div class="prose">
+<p>Physics is the study of matter, energy and the rules that connect them. Chemistry asks what substances are made of and how they combine. Biology asks how living things work. Physics asks the questions underneath both: why anything moves, why it stops, what heat and light and sound actually are, what holds an atom together, and what holds a galaxy together. Every other science stands on top of it. A chemist's reaction is atoms obeying the rules of electric charge, and a biologist's nerve impulse is a wave of charged particles crossing a membrane, which is why the study of the brain leans on physics as much as on biology.<sup><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+<p>The word comes from the Greek <em>physis</em>, meaning nature, and for two thousand years "natural philosophy" meant thinking about how the world works. The subject became what we now call physics when people started measuring. Galileo rolled balls down ramps in the early 1600s and timed them with a water clock, and found that the distance they covered grew with the square of the time, whatever the ball weighed.<sup><a href="#src-2" aria-label="Source 2">2</a></sup> That single measurement is the whole method of physics in miniature. Watch carefully, measure, find the pattern, write the pattern as an equation, and then use the equation to predict something you have not measured yet. When the prediction comes true, the equation is a law. When it fails, you have found the edge of what you know, which is where the next discovery is.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg/1280px-Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A painted portrait of Galileo Galilei as an older man with a white beard, in dark clothes against a dark background."><figcaption>Galileo Galilei, painted by Justus Sustermans in 1636. He did not invent the telescope, but he was the first to point one at the sky and write down what he saw, and he was the first to time falling objects carefully enough to find the rule. Painting: Justus Sustermans, via Wikimedia Commons (public domain)</figcaption></figure>
+<p>Physics is unusual among the sciences in how few rules it needs. Chemistry has a periodic table of more than a hundred elements and biology has millions of species, but almost everything in this explainer follows from a handful of ideas: things keep doing what they are doing unless pushed, energy is never created or destroyed, and waves move energy from one place to another while the stuff they travel through stays put. The equations are short because the rules are simple. What makes physics hard is not the equations but the habit of seeing the rules behind the thousand different things they explain.</p>
+<section class="yi-bench" aria-label="What counts as physics"><h3 class="yi-bench-title">What counts as physics?</h3><p>Press a thing and the panel says which part of physics explains it. Everything on this list is in this explainer.</p>
+<ul class="chips" id="what-chips" role="group" aria-label="Things"></ul>
+<div class="tl-text" id="what-text"><p>Press something above.</p></div></section>
+</div></section>
+
+<section id="why" aria-labelledby="why-h"><h1 class="sec" id="why-h">Why people study it</h1><div class="prose">
+<p>Ask a physicist why they chose the subject and most will say some version of the same thing: they wanted to know why. Why does the Moon not fall down? Why is the sky blue and the sunset red? Why does a spinning top stay up? Children ask these questions, and most adults stop asking them because nobody answered. Physics is the subject for the people who did not stop. Richard Feynman, who won the Nobel Prize in 1965 and was famous for explaining hard things simply, called the reward of the work "the pleasure of finding things out," and the phrase became the title of a collection of his talks.<sup><a href="#src-3" aria-label="Source 3">3</a></sup></p>
+<div class="photo-row">
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Richard_Feynman_1959.png/1280px-Richard_Feynman_1959.png" data-orig="https://upload.wikimedia.org/wikipedia/commons/0/06/Richard_Feynman_1959.png" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A black and white photograph of Richard Feynman in 1959, smiling, in a suit and tie."><figcaption>Richard Feynman in 1959. Photo via Wikimedia Commons (public domain)</figcaption></figure>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Katherine_Johnson_at_NASA%2C_in_1966.jpg/1280px-Katherine_Johnson_at_NASA%2C_in_1966.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/6/62/Katherine_Johnson_at_NASA%2C_in_1966.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="Katherine Johnson at her desk at NASA in 1966, in glasses, with papers and a globe."><figcaption>Katherine Johnson at NASA in 1966. She calculated the paths of the first American astronauts by hand, using the same laws of motion and gravity that appear on this page. Photo: NASA, via Wikimedia Commons (public domain)</figcaption></figure>
+</div>
+<p>The second reason is that physics is the subject that builds the future. The transistor in every phone, the laser in every barcode scanner and fiber optic cable, the GPS satellite whose clock has to be corrected for Einstein's relativity or it would drift by kilometers a day, the MRI scanner in a hospital, the nuclear reactor, the solar panel, the LED bulb: each one started as a physicist's curiosity about something that had no use at the time. Nobody who worked out how electrons behave in crystals in the 1930s was trying to build a computer. The rule holds so reliably that governments fund physics they cannot yet see a use for, because the use always comes.</p>
+<p>The third reason is the one that pulls people into the biggest experiments on Earth. The Large Hadron Collider near Geneva is a ring 27 kilometers around, buried 100 meters underground, in which protons are steered by superconducting magnets and smashed together at almost the speed of light so that physicists can see what they are made of.<sup><a href="#src-4" aria-label="Source 4">4</a></sup> LIGO is a pair of L shaped detectors in Louisiana and Washington, each arm four kilometers long, that in September 2015 felt a ripple in space itself, made by two black holes that collided 1.3 billion years ago. The ripple stretched the arms by less than a thousandth of the width of a proton, and the instrument was sensitive enough to notice.<sup><a href="#src-5" aria-label="Source 5">5</a></sup> People spend decades on these machines because of what happens when they work.</p>
+<div class="photo-row">
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/CERN_LHC_ATLAS_Detector.jpg/1280px-CERN_LHC_ATLAS_Detector.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/7/78/CERN_LHC_ATLAS_Detector.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="The enormous ATLAS detector at CERN, a wall of concentric rings of metal and wiring several stories tall, with people tiny at the bottom."><figcaption>The ATLAS detector at the Large Hadron Collider, CERN. It is 46 meters long and 25 meters tall, and it photographs the debris of proton collisions 40 million times a second. Photo: Simon Waldherr, via Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/LIGO_Hanford_aerial_05.jpg/1280px-LIGO_Hanford_aerial_05.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/a/a6/LIGO_Hanford_aerial_05.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="An aerial photograph of the LIGO Hanford observatory, two long straight concrete arms meeting at a building in the desert."><figcaption>LIGO Hanford in Washington State. Each arm is 4 kilometers long and holds a laser beam in a vacuum. Photo: LIGO Laboratory, via Wikimedia Commons (public domain)</figcaption></figure>
+</div>
+<div class="vidbox"><h3>The first detection of gravitational waves</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/wrqbfT8qcBc" title="Caltech: LIGO, the first observation of gravitational waves" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>Caltech's account of the September 14, 2015 detection, with the "chirp" the two black holes made turned into a sound you can hear.</p></div>
+<p>There is a fourth reason, quieter than the others. Physics trains a way of thinking that works on problems far from physics. Strip a situation down to its essentials, estimate before you calculate, check that the answer has the right size and the right units, and distrust any result you cannot explain in a sentence. People who learn to think this way are hired into finance, medicine, law, software and engineering, which is the subject of the next section.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Webb%27s_First_Deep_Field.jpg/1280px-Webb%27s_First_Deep_Field.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/b/bf/Webb%27s_First_Deep_Field.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="Webb's First Deep Field: thousands of galaxies of every shape and color on a black background, some stretched into arcs by gravity."><figcaption>Webb's First Deep Field, released July 2022. Every smudge is a galaxy, and the arcs are galaxies whose light has been bent by the gravity of a cluster in front of them, exactly as Einstein predicted in 1915. The patch of sky is the size of a grain of sand held at arm's length. Image: NASA, ESA, CSA, STScI (public domain)</figcaption></figure>
+</div></section>
+
+<section id="major" aria-labelledby="major-h"><h1 class="sec" id="major-h">Why some people major in it</h1><div class="prose">
+<p>American colleges awarded 8,108 bachelor's degrees in physics in the 2024-25 academic year, a small number next to biology or business. Roughly half of the graduates go straight to graduate school, in physics or in another field, and the other half take jobs. The American Institute of Physics follows up with every graduating class, and its surveys show where they go: the largest group into engineering, the next into computer software, and only about one in ten into jobs with "physics" or "astronomy" in the title. Physics graduates working in private sector science and technology jobs reported a median starting salary of about $75,000 for the classes of 2024 and 2025.<sup><a href="#src-6" aria-label="Source 6">6</a><a href="#src-7" aria-label="Source 7">,7</a><a href="#src-12" aria-label="Source 12">,12</a></sup></p>
+<p>The degree is chosen for the training as much as for the subject. A physics major spends four years learning to turn a messy situation into a model, solve the model with mathematics, and then check the answer against reality. Employers in fields that have nothing to do with physics want that skill. Physics majors who apply to medical school score among the highest of any major on the MCAT, and physics majors who apply to law school score among the highest on the LSAT, even though neither exam asks about physics.<sup><a href="#src-8" aria-label="Source 8">8</a></sup> The reason is the habit of reasoning from a few rules to a conclusion and of noticing when a conclusion does not fit.</p>
+<p>The people who go on to physics itself become the researchers at universities, national laboratories and companies. Some work on the very large, such as the telescopes and detectors above. Some work on the very small, building the quantum computers and new materials that will become the next generation of electronics. Some are medical physicists, who plan radiation treatments for cancer and keep MRI and CT scanners accurate. Many teach. A physics major is also the usual route into astronomy, geophysics, meteorology and several kinds of engineering, since those fields are physics applied to one part of the world.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Laser_experiment_-_Photonics_Laboratory_-_Physics_Department_-_Ateneo_de_Manila_University.jpg/1280px-Laser_experiment_-_Photonics_Laboratory_-_Physics_Department_-_Ateneo_de_Manila_University.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/f/f6/Laser_experiment_-_Photonics_Laboratory_-_Physics_Department_-_Ateneo_de_Manila_University.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A professor and a student in a darkened laboratory adjusting a laser experiment, with a green beam crossing the optical table."><figcaption>A professor and a student at a laser bench in a university photonics laboratory. Most physics majors spend their afternoons in rooms like this. Photo: Physics Department, Ateneo de Manila University, via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
+<details class="yi-more"><summary><span class="yi-more-kicker">Go further</span>What a physics major actually takes</summary><div class="yi-more-body">
+<p>The first year is mechanics (motion, forces, energy), then electricity and magnetism, then waves and optics, with calculus alongside because the laws of physics are written in it. The second and third years add thermodynamics, which is heat and the behavior of large numbers of particles, quantum mechanics, which is the rules for atoms and smaller things, and laboratory courses in which you build the apparatus, take the data and find out why it disagrees with the theory. Most programs end with a research project in a professor's group. The mathematics runs through all of it, and students who enjoy the mathematics tend to stay.</p>
+</div></details>
+</div></section>
+
+<section id="basics" aria-labelledby="basics-h"><h1 class="sec" id="basics-h">Why the basics are worth knowing</h1><div class="prose">
+<p>Most people will never solve a physics problem for a living, and they do not need to. What they need is a working sense of a few rules, because those rules decide things every day. A driver who knows that stopping distance grows with the square of speed drives differently from one who thinks doubling the speed doubles the distance. A cyclist who knows why a bicycle stays up leans into a turn instead of fighting it. A cook who knows that water cannot get hotter than its boiling point in an open pot stops turning up the burner. A parent who knows that a falling child's speed depends on height, not weight, fences the balcony and not the sandbox.</p>
+<p>The basics also protect you from being fooled. Advertisements for fuel savers, magnetic bracelets and perpetual motion machines all depend on the customer not knowing that energy is conserved. News stories about a new battery, a new rocket or a new reactor make sense only if you know what a kilowatt hour is and how much energy a kilogram of fuel can hold. Whether a claim is possible is usually a physics question, and a person who can ask "where would the energy come from?" is hard to sell nonsense to.</p>
+<p>Finally, the basics are the entry ticket to understanding the news about physics itself. When a telescope photographs a black hole, when a fusion experiment reports that it got more energy out than it put in, when a company claims a quantum computer has done something no ordinary computer can, the story is only interesting if you know why it was hard. The rest of this page gives the rules you need, with the equation for each one and the place in ordinary life where you can see it working.</p>
+</div></section>
+
+<section id="motion" aria-labelledby="motion-h"><h1 class="sec" id="motion-h">Motion, forces and gravity</h1><div class="prose">
+<p>Isaac Newton published the three laws of motion in 1687, and they still describe every car, ball, planet and rocket that is not going near the speed of light or is not smaller than an atom. The first law says that an object keeps its speed and direction unless a force acts on it. That sounds wrong, because a rolling ball stops, but it stops because friction and air are pushing on it, and on ice it goes much farther. In a seat belt test the car stops and the dummy keeps going, because nothing has yet pushed on the dummy. The seat belt is the force that does. A passenger without one obeys the first law all the way to the windshield.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/GodfreyKneller-IsaacNewton-1689.jpg/1280px-GodfreyKneller-IsaacNewton-1689.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A painted portrait of Isaac Newton at 46, with long grey hair, in a dark coat against a dark background."><figcaption>Isaac Newton in 1689, two years after he published the laws of motion and gravity. Painting: Godfrey Kneller, via Wikimedia Commons (public domain)</figcaption></figure>
+<p>The second law is the most used equation in physics: <b>F = ma</b>. Force equals mass times acceleration. Push twice as hard and something speeds up twice as fast. Push the same on something twice as heavy and it speeds up half as fast. Acceleration is any change in speed or direction, so the same equation covers a sprinter leaving the blocks, a car braking, and the Moon being pulled into a curve around the Earth. The unit of force is named after Newton: one newton is the push that makes a one kilogram mass speed up by one meter per second every second, which is about the weight of an apple.</p>
+<p>The third law says that forces come in pairs. When you push on a wall, the wall pushes back on you with the same force, which is why you can lean on it. When a rocket throws hot gas out of its nozzle, the gas pushes the rocket the other way, which is why rockets work in space where there is nothing to push against. When you walk, your foot pushes the ground backward and the ground pushes you forward. On ice, the ground cannot push back, and you go nowhere.</p>
+<details class="yi-more"><summary><span class="yi-more-kicker">Go further</span>The ollie</summary><div class="yi-more-body">
+<p>A skateboarder jumping with the board, which is called an ollie, is all three laws at once. The rider slams the tail down (third law: the ground pushes the tail up), slides the front foot forward along the rough grip tape to drag the board upward (the friction force is what lifts it), and then lets the board level out under them. Nothing is attached to the rider's feet. The board follows because it was pushed, and the rider and board then fall together at the same rate, which is the next topic.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Ollie_skateboarding_trick.jpg/1280px-Ollie_skateboarding_trick.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/b/b4/Ollie_skateboarding_trick.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A sequence of photographs of a skateboarder performing an ollie, from crouch to tail slap to the board leveling in the air."><figcaption>An ollie, frame by frame. Photo: TobiasK, via Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure>
+</div></details>
+<h2 class="sub">Gravity and falling</h2>
+<p>Newton's other great idea was that the force pulling an apple to the ground is the same force that holds the Moon in its orbit. Every mass pulls on every other mass, and the pull is stronger for bigger masses and weaker with distance. Near the surface of the Earth the pull on any object makes it speed up by about <b>9.8 meters per second every second</b>, a number physicists write as <b>g</b>. After one second of falling you are moving at 9.8 m/s, after two seconds 19.6 m/s, and so on, until air resistance catches up. Because a heavier object is pulled harder but is also harder to get moving, the two effects cancel and everything falls at the same rate. A bowling ball and a marble dropped together land together.</p>
+<p>The feather is the exception everyone remembers, and air is the reason. A feather has a lot of surface for very little weight, so air pushes back on it almost as hard as gravity pulls, and it drifts. Take the air away and the feather falls like a stone. On August 2, 1971, at the end of the last Apollo 15 moonwalk, commander David Scott held a geology hammer in one hand and a falcon feather in the other, let go of both at once in front of the television camera, and watched them hit the lunar dust together.<sup><a href="#src-9" aria-label="Source 9">9</a></sup> Galileo had said it would happen four centuries earlier.</p>
+<div class="vidbox"><h3>The hammer and the feather on the Moon, 1971</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/SEZsIfX7xuc" title="NASA: Dropping a hammer and feather on the Moon, Apollo 15" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>NASA's footage of David Scott's demonstration. "How about that," he says when they land.</p></div>
+<div class="vidbox"><h3>A bowling ball and feathers in the largest vacuum chamber on Earth</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/E43-CfukEgs" title="BBC Human Universe: Brian Cox drops a bowling ball and feathers in NASA's vacuum chamber" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>Physicist Brian Cox at NASA's Space Power Facility in Ohio, for the BBC series Human Universe. The drop is done twice, once with air in the chamber and once with the air pumped out.</p></div>
+<section class="yi-bench" aria-label="Drop simulator"><h3 class="yi-bench-title">Drop a hammer and a feather</h3><p>Choose a world and a height, then press Drop. The hammer and feather fall side by side. On Earth you can switch the air on and watch the feather lose. The fall time follows from the height and the strength of gravity: <b>t = &radic;(2h/g)</b>.</p>
+<ul class="chips" id="drop-world" role="group" aria-label="World"></ul>
+<div class="tl-ctl" style="margin:8px 0 12px"><label for="drop-h" style="font-family:var(--font-display);font-weight:700;white-space:nowrap">Height</label><input type="range" id="drop-h" min="1" max="50" step="1" value="10" aria-label="Drop height in meters"><span id="drop-hv" style="font-family:var(--font-display);font-weight:900;min-width:48px">10 m</span></div>
+<div class="tl-ctl" style="margin:0 0 12px"><label style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700"><input type="checkbox" id="drop-air" style="accent-color:var(--spark);width:18px;height:18px"> Air in the way (Earth only)</label><button type="button" class="yi-btn yi-btn-primary btn-sm" id="drop-go">Drop</button></div>
+<div class="svgbox" id="drop-svg"></div>
+<div class="rd" id="drop-read" style="margin-top:12px"></div>
+<p class="yi-bench-cap">Without air, the hammer and feather always land together, on every world. The Moon's gravity is about a sixth of Earth's, so a fall from the same height takes about two and a half times as long. The feather in air is drawn at a steady drift, which is close to what a real feather does once air resistance balances its weight.</p></section>
+<h2 class="sub">Things that fall sideways</h2>
+<p>A thrown ball falls exactly as fast as a dropped one. The throw only adds sideways motion, and gravity does not care about sideways. A bullet fired level from a rifle and a bullet dropped from the same height at the same moment hit the ground at the same time, which has been tested on high speed cameras and is true. The curved path of a thrown ball, a jet of water from a hose or a cannonball is just "move sideways at a steady speed" combined with "fall faster and faster," and the combination is always a parabola. The Moon is doing the same thing. It is moving sideways at about a kilometer per second and falling toward the Earth the whole time, and the fall curves its path into a circle that never reaches the ground. Newton drew that picture in 1687, and it is the reason a satellite stays up.</p>
+</div></section>
+
+<section id="energy" aria-labelledby="energy-h"><h1 class="sec" id="energy-h">Energy, momentum and work</h1><div class="prose">
+<p>Energy is the ability to make something happen, and the most important fact about it is that the total never changes. It moves from one form to another, which is what every machine, animal and star is doing, but it is never created and never lost. A moving object has <button type="button" class="yi-term" data-def="The energy of motion. KE = ½mv². Doubling the speed gives four times the energy.">kinetic energy</button>, <b>KE = &frac12;mv&sup2;</b>, half the mass times the speed squared. An object held up high has <button type="button" class="yi-term" data-def="Stored energy due to position. For height above the ground, PE = mgh.">potential energy</button>, <b>PE = mgh</b>, mass times gravity times height, which is the energy it will have as motion if it falls. Lifting something stores energy in it, and dropping it gets the energy back.</p>
+<p>The speed squared in the kinetic energy formula is the fact with the most consequences in daily life. A car at 60 miles per hour has four times the energy of a car at 30, not twice, and all of that energy has to go somewhere when it stops. On the brakes it becomes heat in the brake discs. In a crash it becomes bent metal, and the crumple zones at the front of a modern car are designed to bend slowly so the passengers are slowed over a longer time and a smaller force. The video below is the Insurance Institute for Highway Safety crashing a 1959 Chevrolet Bel Air into a 2009 Chevrolet Malibu, each at 40 miles per hour, to mark the institute's fiftieth anniversary. The older car is heavier and looks sturdier. Watch what happens to its passenger compartment.<sup><a href="#src-10" aria-label="Source 10">10</a></sup></p>
+<div class="vidbox"><h3>1959 versus 2009, head on at 40 mph</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/xtxd27jlZ_g" title="IIHS: 1959 Chevrolet Bel Air versus 2009 Chevrolet Malibu crash test" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>The IIHS fiftieth anniversary test, September 9, 2009. The Malibu's front end crumples and its cabin stays intact, while the Bel Air's cabin collapses around the dummy.</p></div>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/IIHS_crash_test_dummy_in_Hyundai_Tucson.jpg/1280px-IIHS_crash_test_dummy_in_Hyundai_Tucson.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/d/d6/IIHS_crash_test_dummy_in_Hyundai_Tucson.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A crash test dummy belted into the driver's seat of a car at the IIHS Vehicle Research Center."><figcaption>A crash test dummy at the IIHS Vehicle Research Center. The dummies are full of sensors that measure the forces on the head, neck, chest and legs. Photo: Brady Holt, via Wikimedia Commons (CC BY 3.0)</figcaption></figure>
+<h2 class="sub">The roller coaster</h2>
+<p>A roller coaster is a potential energy machine. The chain lift does work on the train to haul it to the top of the first hill, and from that moment the train has all the energy it is going to get. Every drop turns height into speed, every climb turns speed back into height, and no later hill can be taller than the first one because the train would not have the energy to reach the top. The speed at the bottom of a drop depends only on how far the train has fallen, which is why the formula has no mass in it: <b>v = &radic;(2gh)</b>. Friction and air take a little energy on every hill, so each one is a little lower than the last, and the brakes at the end turn what is left into heat.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Wooden_coaster_train_full_of_riders_descending_track_from_below%2C_Thunder_Run%2C_July_2002_-_ThrillZing.jpg/1280px-Wooden_coaster_train_full_of_riders_descending_track_from_below%2C_Thunder_Run%2C_July_2002_-_ThrillZing.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/a/a8/Wooden_coaster_train_full_of_riders_descending_track_from_below%2C_Thunder_Run%2C_July_2002_-_ThrillZing.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A wooden roller coaster train full of riders plunging down a drop, photographed from below against a blue sky."><figcaption>A train dropping down the first hill of Thunder Run, a wooden coaster at Kentucky Kingdom, in 2002. Everything that happens for the rest of the ride was paid for by the climb. Photo: ThrillZing, via Wikimedia Commons (CC BY 4.0)</figcaption></figure>
+<section class="yi-bench" aria-label="Roller coaster energy"><h3 class="yi-bench-title">Ride the energy</h3><p>Drag the car along the track. The two bars show how the train's energy is shared between height and motion at that point. The total bar never changes.</p>
+<div class="svgbox" id="rc-svg"></div>
+<div class="tl-ctl" style="margin:12px 0 0"><label for="rc-pos" class="sr">Position along the track</label><input type="range" id="rc-pos" min="0" max="1000" value="0"><button type="button" class="yi-btn yi-btn-secondary btn-sm" id="rc-play">Ride</button></div>
+<div class="ladder" id="rc-bars"></div>
+<div class="rd" id="rc-read" style="margin-top:12px"></div>
+<p class="yi-bench-cap">The model uses a 500 kilogram car with no friction, so it returns to the exact height it started from. A real coaster loses a few percent on every hill. Kingda Ka in New Jersey, the tallest coaster in the world at 456 feet, does not use a chain at all: a hydraulic launch gives it all its kinetic energy in three and a half seconds, and the 456 foot tower is how much height that energy will buy.</p></section>
+<div class="vidbox"><h3>Kingda Ka, from the front seat</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/QDweC0iIHQ8" title="Six Flags Great Adventure: official Kingda Ka point of view video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>Six Flags Great Adventure's official ride video. The train is launched to 128 miles per hour, coasts straight up the 456 foot tower trading all of that speed for height, and comes back down trading it back.</p></div>
+<h2 class="sub">Momentum</h2>
+<p><button type="button" class="yi-term" data-def="Mass times velocity, p = mv. The total momentum of a group of objects does not change unless an outside force acts on them.">Momentum</button> is mass times velocity, <b>p = mv</b>, and like energy the total is conserved. The difference is that momentum has a direction. When a bat hits a ball, the momentum the ball gains is momentum the bat loses, which is why a heavier bat swung at the same speed sends the ball farther and why a batter follows through instead of stopping at contact: a longer contact time delivers more momentum. When a gun fires, the bullet goes one way and the gun goes the other, and because the gun is much heavier it moves much more slowly, which is the kick. When two skaters push off each other, they move apart with equal and opposite momentum, so the lighter one moves faster. And when a rocket burns fuel, the exhaust's momentum backward is exactly the rocket's momentum forward.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Newtons_cradle_animation_book_2.gif" alt="An animation of a Newton's cradle: five steel balls hanging in a row, the end ball swinging in and the ball at the far end swinging out."><figcaption>A Newton's cradle. The ball that hits passes its momentum through the row, and only the ball at the far end moves. Animation: DemonDeLuxe (Dominique Toussaint), via Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure>
+<h2 class="sub">Work</h2>
+<p>In physics, work has a narrow meaning: a force applied over a distance, <b>W = Fd</b>. Holding a heavy box still is tiring but it is not work, because the box does not move. Taking it up a flight of stairs is work, and the amount is the box's weight times the height of the stairs, which is exactly the potential energy the box gains. A ramp lets you lift the same box with less force, but over a longer distance, and the work comes out the same. Every simple machine, from a lever to a pulley to a car jack, trades force for distance in this way, and none of them gives you energy for free. Power is work done per second, measured in watts, and a kilowatt hour on the electric bill is a thousand watts kept up for an hour.</p>
+<div class="vidbox"><h3>The slinky that refuses to fall</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/wGIZKETKKdw" title="Veritasium: Slinky Drop" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>Derek Muller of Veritasium holds a slinky by its top, lets it stretch under its own weight, and asks what the bottom will do when he lets go. Make a guess before you watch. The bottom stays put until the collapsing top reaches it, because the bottom is held up by the spring's tension and the news that the top has been released travels down the slinky as a wave, which is the subject of the next section.</p></div>
+</div></section>
+
+<section id="waves" aria-labelledby="waves-h"><h1 class="sec" id="waves-h">Waves, sound and light</h1><div class="prose">
+<p>A wave is a disturbance that travels. Drop a pebble in a pond and rings spread outward, but the water itself only bobs up and down; a floating leaf rises and falls and stays where it is. The wave moves energy across the pond while the water stays where it is. Sound is a wave of pressure in air, light is a wave of electric and magnetic fields, and an earthquake is a wave in rock. All of them obey one equation: <b>v = f&lambda;</b>, speed equals frequency times wavelength. Frequency is how many waves pass per second, measured in hertz, and wavelength is the distance from one crest to the next. Since the speed of sound in air is fixed at about 343 meters per second, a higher pitch means a shorter wave. The A that an orchestra tunes to, 440 hertz, has a wavelength of 78 centimeters; the lowest note on a piano, 27.5 hertz, has a wavelength of 12.5 meters, which is why the lowest pipe on a big organ is as tall as a house.</p>
+<section class="yi-bench" aria-label="Wave mixer"><h3 class="yi-bench-title">Build a sound wave</h3><p>Slide the frequency and the loudness, watch the wave change, and press Play to hear it. The page works out the wavelength from the speed of sound in air.</p>
+<div class="tl-ctl" style="margin:8px 0"><label for="wv-f" style="font-family:var(--font-display);font-weight:700;white-space:nowrap">Pitch</label><input type="range" id="wv-f" min="60" max="1200" step="5" value="440" aria-label="Frequency in hertz"><span id="wv-fv" style="font-family:var(--font-display);font-weight:900;min-width:70px">440 Hz</span></div>
+<div class="tl-ctl" style="margin:0 0 12px"><label for="wv-a" style="font-family:var(--font-display);font-weight:700;white-space:nowrap">Loudness</label><input type="range" id="wv-a" min="5" max="100" step="1" value="60" aria-label="Amplitude"><button type="button" class="yi-btn yi-btn-primary btn-sm" id="wv-play">Play</button></div>
+<div class="svgbox" id="wv-svg"></div>
+<div class="rd" id="wv-read" style="margin-top:12px"></div>
+<p class="yi-bench-cap">Loudness is the height of the wave, which physicists call amplitude, and pitch is how often it repeats. Human ears hear from about 20 hertz to about 20,000 hertz, and the top end drops with age, so a parent may not hear a tone a child can. The sound is played through your device's speaker, so it needs the volume turned up.</p></section>
+<p>Sound needs something to travel through, which is why there is no sound in space and why the Apollo astronauts heard nothing when the hammer landed. It goes faster through denser, stiffer materials: about four times faster through water than air and about fifteen times faster through steel, which is why you can hear a train coming through the rail long before you hear it through the air. When something moves faster than sound, as the jet in the photograph below is doing, the pressure waves cannot get out of its way and pile up into a single shock, which arrives on the ground as a sonic boom. The cloud around the jet is water vapor condensing in the sudden low pressure behind the shock.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/FA-18_Hornet_breaking_sound_barrier_%287_July_1999%29.jpg/1280px-FA-18_Hornet_breaking_sound_barrier_%287_July_1999%29.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/d/d0/FA-18_Hornet_breaking_sound_barrier_%287_July_1999%29.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A Navy F/A-18 Hornet flying low over the ocean with a white cone of condensed vapor wrapped around its rear fuselage."><figcaption>A U.S. Navy F/A-18 Hornet passing the speed of sound over the Pacific on July 7, 1999. The vapor cone forms where the air pressure drops behind the shock wave. Photo: Ensign John Gay, U.S. Navy (public domain)</figcaption></figure>
+<div class="vidbox"><h3>Seeing sound in fire</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/vhmKc1U5jjA" title="Texas A&amp;M Physics Festival: Rubens tube" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>A Rubens tube, built by graduate students for the Texas A&amp;M Physics Festival. A pipe full of propane has a row of holes along the top, and a speaker at one end sends sound waves down it. Where the pressure is high the flames are tall, so the flames draw the wave. Change the pitch and the wavelength changes in front of you.</p></div>
+<h2 class="sub">Light</h2>
+<p>Light is a wave too, but a wave of electric and magnetic fields that needs nothing to travel through, which is why it crosses empty space from the Sun. It moves at 299,792 kilometers per second, the fastest anything can go. Its wavelength is what we see as color: red light has waves about 700 nanometers long, violet about 400, and sunlight is all of them mixed. A glass prism bends short waves slightly more than long ones, so it fans white light out into a spectrum, and a raindrop does the same thing, which is a rainbow. You see one only with the Sun behind you, because each drop sends the colors back toward the light at an angle of about 42 degrees, and the drops that happen to be at that angle from your eye form the arc. The second, fainter bow outside the first is light that bounced twice inside the drops, and its colors run the other way.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Double-alaskan-rainbow.jpg/1280px-Double-alaskan-rainbow.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/5/5c/Double-alaskan-rainbow.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A bright double rainbow over a road and green hills in Alaska, the inner bow vivid and the outer bow fainter with reversed colors."><figcaption>A double rainbow in Alaska. Red is on the outside of the inner bow and on the inside of the outer one. Photo: Eric Rolph, via Wikimedia Commons (CC BY-SA 2.5)</figcaption></figure>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Light_dispersion_conceptual_waves.gif" alt="An animation of a beam of white light entering a glass prism and spreading into a fan of colors, drawn as waves of different lengths bending by different amounts."><figcaption>White light entering a prism, drawn as waves. The shorter violet waves are bent more than the longer red ones. Animation: Lucas Vieira, via Wikimedia Commons (public domain)</figcaption></figure>
+<p>The sky is blue for a related reason. Air molecules scatter short blue waves much more than long red ones, so sunlight coming from every direction except the Sun itself is mostly blue. At sunset the light reaches you through a much longer path of air, the blue has been scattered away before it arrives, and what is left is orange and red. The same physics makes the Moon look red during a lunar eclipse: the only sunlight reaching it has bent through the edge of Earth's atmosphere, which filtered out the blue.</p>
+<details class="yi-more"><summary><span class="yi-more-kicker">Go further</span>Waves you cannot see</summary><div class="yi-more-body">
+<p>Visible light is a thin slice of a much wider family. Radio waves, microwaves, infrared, visible light, ultraviolet, X rays and gamma rays are all the same kind of wave at different wavelengths, from kilometers down to smaller than an atom. A microwave oven uses waves about 12 centimeters long at a frequency water molecules absorb well, which is why the food heats and the plate does not. A phone talks to a tower with waves a few centimeters to a meter long. Infrared is the warmth you feel from a fire before you touch it. X rays are short enough to pass between the atoms of soft tissue but not bone, so bone shows white on the film. The Webb telescope in the photograph above sees in infrared because the light from the oldest galaxies has been stretched to those wavelengths by the expansion of the universe during its 13 billion year trip.</p>
+</div></details>
+</div></section>
+
+<section id="friction" aria-labelledby="friction-h"><h1 class="sec" id="friction-h">Friction, the force that runs daily life</h1><div class="prose">
+<p>Friction is the force between two surfaces that resists sliding. It is what lets you walk, lets a car turn, lets a knot hold and lets a nail stay in wood. It is also what wears out shoes and brake pads and makes every machine warm. The rule is simple: friction is proportional to how hard the surfaces are pressed together, <b>F = &mu;N</b>, where N is the pressing force and &mu;, the Greek letter mu, is a number that depends on the two materials. Rubber on dry road is about 0.8, which is why tires grip. Steel on ice is about 0.05, which is why skates slide. Wet leaves on a road drop the number enough to cause crashes every autumn.</p>
+<p>A box on a ramp is the classic way to see the rule. Tilt the ramp a little and the box stays, because friction holds it. Keep tilting and at some angle it lets go and slides, and that angle depends only on &mu;, not on the weight of the box. A heavier box is pulled harder down the slope, but it is also pressed harder into the ramp, so friction rises by exactly the same amount. The box begins to slide when the steepness, measured as the tangent of the angle, passes &mu;.</p>
+<section class="yi-bench" aria-label="Ramp and friction"><h3 class="yi-bench-title">Tilt the ramp</h3><p>Pick a surface, then raise the ramp. The arrows show the pull of gravity along the slope and the friction holding the box back. When the pull wins, the box goes.</p>
+<ul class="chips" id="rp-chips" role="group" aria-label="Surface"></ul>
+<div class="tl-ctl" style="margin:8px 0 12px"><label for="rp-ang" style="font-family:var(--font-display);font-weight:700;white-space:nowrap">Tilt</label><input type="range" id="rp-ang" min="0" max="50" step="1" value="10" aria-label="Ramp angle in degrees"><span id="rp-angv" style="font-family:var(--font-display);font-weight:900;min-width:40px">10&deg;</span></div>
+<div class="svgbox" id="rp-svg"></div>
+<div class="rd" id="rp-read" style="margin-top:12px"></div>
+<p class="yi-bench-cap">The box weighs 10 kilograms, but try to notice that the angle at which it lets go would be the same for 1 kilogram or 100. The numbers for the surfaces are typical values measured in laboratories; real ones vary with dirt, water and wear.</p></section>
+</div></section>
+
+<section id="electric" aria-labelledby="electric-h"><h1 class="sec" id="electric-h">Electricity, magnetism and heat</h1><div class="prose">
+<p>Everything you own that has a battery or a plug runs on one equation, <b>V = IR</b>, voltage equals current times resistance. Voltage is the push, current is the flow of electrons and resistance is how hard the material makes it for them to flow. A phone battery pushes with about 3.7 volts; a wall outlet in the United States with 120; a lightning bolt with hundreds of millions. Thick copper wire has almost no resistance, which is why it stays cool, and the thin tungsten wire inside an old light bulb has a lot, which is why it glows. The heating element in a toaster is a resistor made to get hot on purpose. Power, the rate at which the energy arrives, is voltage times current, and a 1,200 watt hair dryer on a 120 volt outlet is drawing 10 amps, which is why it trips the breaker when the space heater is on the same circuit.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Lightning_strikes_over_the_Southeast_Asian_city-state_of_Singapore_%28iss073e0300048%29.jpg/1280px-Lightning_strikes_over_the_Southeast_Asian_city-state_of_Singapore_%28iss073e0300048%29.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/b/b5/Lightning_strikes_over_the_Southeast_Asian_city-state_of_Singapore_%28iss073e0300048%29.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A photograph from the International Space Station of lightning lighting up storm clouds over Singapore at night, with the city's lights below."><figcaption>Lightning over Singapore, photographed from the International Space Station in June 2025. A thunderstorm separates charge between the cloud and the ground until the voltage is large enough to force a current through air, which is a very poor conductor. Photo: NASA (public domain)</figcaption></figure>
+<p>Electricity and magnetism turned out to be the same thing seen from two sides, which was the great discovery of the 1800s. A current flowing through a wire makes a magnetic field around it, which is how an electromagnet, a motor and a loudspeaker work. A magnet moving past a wire makes a current flow in it, which is how every generator in every power plant works, whether the thing turning the generator is steam, falling water or wind. The Earth itself is a magnet, because of currents of molten iron in its core, and a compass needle lines up with its field.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Aimant_droit_et_limaille_de_fer_et_aiguilles.jpg/1280px-Aimant_droit_et_limaille_de_fer_et_aiguilles.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/1/1f/Aimant_droit_et_limaille_de_fer_et_aiguilles.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A bar magnet on a board covered with tiny compass needles and iron filings, which line up in curves from one pole of the magnet to the other."><figcaption>A bar magnet on a board of tiny compass needles, with iron filings sprinkled on top. The needles and filings line up along the field, drawing the invisible shape around the magnet. Photo: Yzarc-pan, via Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure>
+<p>The MRI scanner is where this physics meets medicine. The machine is a superconducting electromagnet cooled with liquid helium, strong enough that a steel oxygen tank wheeled too close would be pulled into the bore like a missile. The field lines up the hydrogen nuclei in the water of the body, a pulse of radio waves knocks them over, and as they swing back they send out a faint radio signal of their own. A computer turns those signals into a picture of soft tissue that X rays cannot show, without any radiation. Everyone who has had a scan of a knee or a brain has been inside a physics experiment.</p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Modern_3T_MRI.JPG/1280px-Modern_3T_MRI.JPG" data-orig="https://upload.wikimedia.org/wikipedia/commons/b/bd/Modern_3T_MRI.JPG" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A modern MRI scanner in a hospital room, a large white ring with a patient table in front of it."><figcaption>A 3 tesla MRI scanner. The field inside the ring is about 60,000 times stronger than the Earth's. Photo: KasugaHuang, via Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure>
+<div class="vidbox"><h3>How strong is an MRI magnet?</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/I6OHy3MipS4" title="The Neuro at McGill: demonstrating the power of a 7 tesla MRI magnet" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>A demonstration at The Neuro in Montreal, home to Canada's first 7 tesla whole body scanner, of what the magnet does to ordinary steel objects.</p></div>
+<h2 class="sub">Heat</h2>
+<p>Heat is the motion of atoms. A hot object is one whose atoms are jiggling faster, and temperature is a measure of that jiggling. Heat always flows from hot to cold and never the other way on its own, which is why a cup of coffee cools and never warms itself back up, and why a refrigerator needs a plug: it is pushing heat uphill, out of the cold inside and into the warm kitchen, and that takes work. The rule that energy is conserved is the first law of thermodynamics. The rule that heat flows downhill is the second, and it is the reason no motor, power plant or animal can turn all of its fuel into useful work. Some always leaks away as heat, which is why a car's radiator exists and why you sweat.</p>
+<h2 class="sub">E = mc&sup2;</h2>
+<p>The most famous equation in physics says that mass and energy are the same thing. Einstein published it in 1905. The c is the speed of light and it is squared, so a tiny amount of mass is an enormous amount of energy: one gram, fully converted, would power a city for a day. Ordinary fire does not convert mass, which is why a log gives so little. A nuclear reactor converts about a tenth of a percent of the mass of its uranium, which is why a pellet the size of a fingertip equals a ton of coal. The Sun converts about four million tons of its mass into light every second, and has been doing so for four and a half billion years, which is where every calorie you have ever eaten originally came from.<sup><a href="#src-11" aria-label="Source 11">11</a></sup></p>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg/1280px-The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="The full disk of the Sun in ultraviolet light, glowing orange and gold with bright active regions and looping arcs of plasma."><figcaption>The Sun in ultraviolet light, photographed by NASA's Solar Dynamics Observatory on August 19, 2010. The loops are plasma following magnetic field lines. Image: NASA/SDO (public domain)</figcaption></figure>
+<div class="vidbox"><h3>Seven years of the Sun</h3><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/kJPz-oRnRDE" title="NASA's Solar Dynamics Observatory: Year 7 Ultra HD" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>NASA's time lapse of the Sun from the Solar Dynamics Observatory, in ultraviolet. The spacecraft has photographed the Sun continuously since 2010.</p></div>
+<figure class="photo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/1280px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.dataset.orig=''}else{this.parentNode.classList.add('missing')}" alt="A black and white photograph of Albert Einstein in 1921, seated, with a moustache and dark hair, looking at the camera."><figcaption>Albert Einstein in Vienna in 1921, the year he was awarded the Nobel Prize. Photo: Ferdinand Schmutzer, via Wikimedia Commons (public domain)</figcaption></figure>
+</div></section>
+
+<section id="equations" aria-labelledby="equations-h"><h1 class="sec" id="equations-h">The equations on one page</h1><div class="prose">
+<p>Every equation in this explainer, what it says in words, and where you saw it today.</p>
+<table class="tb"><thead><tr><th>Equation</th><th>In words</th><th>Where you see it</th></tr></thead><tbody>
+<tr><td><b>F = ma</b></td><td>Force is mass times acceleration</td><td>A car braking, a sprinter starting, a seat belt</td></tr>
+<tr><td><b>g &asymp; 9.8 m/s&sup2;</b></td><td>Near Earth, falling things gain 9.8 m/s of speed every second</td><td>Anything dropped; the hammer and feather</td></tr>
+<tr><td><b>t = &radic;(2h/g)</b></td><td>Fall time depends on height and gravity, not weight</td><td>The drop simulator</td></tr>
+<tr><td><b>KE = &frac12;mv&sup2;</b></td><td>Energy of motion grows with the square of speed</td><td>Stopping distance, crash tests</td></tr>
+<tr><td><b>PE = mgh</b></td><td>Lifting stores energy in proportion to height</td><td>The top of the roller coaster</td></tr>
+<tr><td><b>v = &radic;(2gh)</b></td><td>Speed after a fall depends on the height alone</td><td>The bottom of the first drop</td></tr>
+<tr><td><b>p = mv</b></td><td>Momentum is mass times velocity, and the total is conserved</td><td>A bat and ball, a rocket, a Newton's cradle</td></tr>
+<tr><td><b>W = Fd</b></td><td>Work is force times distance</td><td>Taking a box upstairs, a ramp, a lever</td></tr>
+<tr><td><b>F = &mu;N</b></td><td>Friction is proportional to how hard surfaces press together</td><td>Tires, skates, the box on the ramp</td></tr>
+<tr><td><b>v = f&lambda;</b></td><td>Wave speed is frequency times wavelength</td><td>Pitch, organ pipes, color</td></tr>
+<tr><td><b>V = IR</b></td><td>Voltage is current times resistance</td><td>A toaster, a light bulb, a tripped breaker</td></tr>
+<tr><td><b>E = mc&sup2;</b></td><td>Mass is a concentrated form of energy</td><td>The Sun, a nuclear reactor</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="quiz" aria-labelledby="quiz-h"><h1 class="sec" id="quiz-h">Twenty questions</h1><div class="prose"><div class="qwrap" id="quizbox"></div></div></section>
+
+<section id="glossary" aria-labelledby="glossary-h"><h1 class="sec" id="glossary-h">Words to know</h1><div class="prose"><dl class="gloss">
+<dt>Acceleration</dt><dd>Any change in speed or direction. Slowing down and turning are both accelerations.</dd>
+<dt>Amplitude</dt><dd>The height of a wave. For sound, amplitude is loudness.</dd>
+<dt>Conservation</dt><dd>A quantity is conserved when its total never changes. Energy and momentum are conserved.</dd>
+<dt>Force</dt><dd>A push or a pull, measured in newtons. One newton is about the weight of an apple.</dd>
+<dt>Frequency</dt><dd>How many waves pass per second, measured in hertz. For sound, frequency is pitch.</dd>
+<dt>Friction</dt><dd>The force between two surfaces that resists sliding.</dd>
+<dt>Gravity</dt><dd>The pull every mass has on every other mass. At the surface of the Earth it makes falling objects speed up by 9.8 meters per second each second.</dd>
+<dt>Kinetic energy</dt><dd>The energy of motion, half the mass times the speed squared.</dd>
+<dt>Mass</dt><dd>The amount of matter in an object, measured in kilograms. Mass is the same on the Moon; weight is not.</dd>
+<dt>Momentum</dt><dd>Mass times velocity. It has a direction, and the total is conserved in any collision.</dd>
+<dt>Potential energy</dt><dd>Stored energy due to position, such as height above the ground or a stretched spring.</dd>
+<dt>Resistance</dt><dd>How hard a material makes it for electric current to flow, measured in ohms.</dd>
+<dt>Vacuum</dt><dd>A space with no air in it.</dd>
+<dt>Velocity</dt><dd>Speed in a particular direction.</dd>
+<dt>Wavelength</dt><dd>The distance from one crest of a wave to the next.</dd>
+<dt>Work</dt><dd>A force applied over a distance. Holding something still is not work in physics, however tiring it is.</dd>
+</dl></div></section>
+<div class="next"><p style="margin:0">Next: the fastest airliner ever built, and why it stopped flying.</p><a class="yi-btn yi-btn-primary yi-btn-lg" href="https://brainmodulation.github.io/young-investigators/concorde/">Read about Concorde</a></div>
+<section class="yi-sources" aria-labelledby="srcs"><h2 class="yi-sources-title" id="srcs">Sources</h2><ol>
+<li id="src-1">Encyclopaedia Britannica. Physics. <a href="https://www.britannica.com/science/physics-science">britannica.com</a></li>
+<li id="src-2">Galileo Galilei. Dialogues Concerning Two New Sciences, 1638 (the inclined plane experiments, Third Day). Translation by Crew and de Salvio, 1914. <a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences">oll.libertyfund.org</a></li>
+<li id="src-3">Richard P. Feynman. The Pleasure of Finding Things Out. Perseus Books, 1999.</li>
+<li id="src-4">CERN. The Large Hadron Collider. <a href="https://home.cern/science/accelerators/large-hadron-collider">home.cern</a></li>
+<li id="src-5">LIGO Caltech. Gravitational Waves Detected 100 Years After Einstein's Prediction. February 11, 2016. <a href="https://www.ligo.caltech.edu/news/ligo20160211">ligo.caltech.edu</a></li>
+<li id="src-6">Patrick Mulvey. Physics Bachelors Initial Employment, Academic Years 2023-24 and 2024-25. AIP Research, October 16, 2026. <a href="https://www.aip.org/statistics/physics-bachelors-initial-employment-academic-years-2023-24-and-2024-25">aip.org</a></li>
+<li id="src-7">Physics Today. Physics bachelor's holders find jobs in many sectors. April 1, 2025. <a href="https://physicstoday.aip.org/news/physics-bachelors-holders-find-jobs-in-many-sectors">physicstoday.aip.org</a></li>
+<li id="src-8">Patrick Mulvey. How Well Do Physics Bachelor's Degree Recipients Perform on the MCAT and LSAT Exams? AIP Research, April 1, 2022. <a href="https://www.aip.org/statistics/reports/how-well-do-physics-bachelor%E2%80%99s-degree-recipients-perform-mcat-and-lsat-2022">aip.org</a></li>
+<li id="src-9">NASA NSSDCA. The Apollo 15 Hammer-Feather Drop. <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html">nssdc.gsfc.nasa.gov</a></li>
+<li id="src-10">Insurance Institute for Highway Safety. IIHS's 50th anniversary: 1959 Chevrolet Bel Air vs. 2009 Chevrolet Malibu. <a href="https://www.iihs.org/about/50th-anniversary">iihs.org</a></li>
+<li id="src-11">NASA. Sun: Facts. <a href="https://science.nasa.gov/sun/facts/">science.nasa.gov</a></li>
+<li id="src-12">AIP Research. Roster of Physics Departments with Enrollment and Degree Data, 2025. <a href="https://www.aip.org/statistics/roster-of-physics-departments-with-enrollment-and-degree-data-2025">aip.org</a></li>
+</ol></section>
+</main>
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+/* key terms */
+(function(){var openEl=null;function close(){if(openEl){var d=$('.yi-term-def',openEl);if(d)d.remove();openEl.setAttribute('aria-expanded','false');openEl=null}}
+$$('.yi-term').forEach(function(t){t.setAttribute('aria-expanded','false');t.addEventListener('click',function(e){e.stopPropagation();if(openEl===t){close();return}close();var d=document.createElement('span');d.className='yi-term-def';d.textContent=t.getAttribute('data-def');t.appendChild(d);t.setAttribute('aria-expanded','true');openEl=t})});
+document.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();
+function el(n,a,p){var e=document.createElementNS('http://www.w3.org/2000/svg',n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function chips(id,items,on){var ul=$('#'+id);if(!ul)return;ul.innerHTML='';var btns=[];items.forEach(function(it,i){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=it.label;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');on(it,i)});li.appendChild(b);ul.appendChild(li);btns.push(b)});return btns}
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- what counts ---------- */
+(function(){
+var W=[
+{label:'A dropped phone',text:'<b>Gravity and motion.</b> The phone speeds up at 9.8 meters per second every second until it hits the floor, and the energy of that motion has to go somewhere, which is why the screen cracks. A case that crumples a little spreads the stop over a longer time and a smaller force, the same idea as a car\'s crumple zone.'},
+{label:'A rainbow',text:'<b>Light.</b> Sunlight is every color mixed. Each raindrop bends the colors by slightly different amounts and sends them back toward the Sun at about 42 degrees, and the drops at that angle from your eye make the arc. You will never see a rainbow with the Sun in front of you.'},
+{label:'A refrigerator hum',text:'<b>Heat and electricity.</b> The hum is the motor of a pump that pushes heat out of the cold box into the warm kitchen. Heat never flows from cold to hot on its own, so the pump has to do work, which is why the fridge needs a plug and why its back is warm.'},
+{label:'Starlight',text:'<b>Light, nuclear physics and relativity.</b> A star shines by turning mass into energy in its core. The light travels at 299,792 kilometers per second, and from most stars you can see it has still taken decades or centuries to arrive, so you are looking at the past.'},
+{label:'A bicycle',text:'<b>Motion, friction and balance.</b> Friction between the tire and the road is the force that pushes the bicycle forward and around corners. Leaning into a turn puts the combined pull of gravity and the turn straight down through the tires, which is why a rider who leans does not fall.'},
+{label:'A microwave oven',text:'<b>Waves.</b> The oven fills the box with radio waves about 12 centimeters long at a frequency that water molecules absorb, so anything with water in it heats from the inside. The metal mesh in the door has holes smaller than the wavelength, so the waves cannot get out but light can.'},
+{label:'A thunderstorm',text:'<b>Electricity.</b> Ice and water inside the cloud rub charge apart until the voltage between cloud and ground reaches hundreds of millions of volts, enough to force a current through air. The flash heats the air to about 30,000 degrees, and the thunder is the shock wave of that air expanding.'},
+{label:'Your heartbeat',text:'<b>Electricity, fluids and waves.</b> The heart is a pump driven by electrical pulses, which is what an electrocardiogram records. Blood pressure is fluid physics, and the ultrasound picture of a baby is sound waves far too high to hear, bouncing back from tissue at different depths.'},
+{label:'A guitar string',text:'<b>Waves.</b> A plucked string vibrates at a frequency set by its length, tension and weight, and pressing a fret shortens it and raises the pitch. The body of the guitar turns the small vibration of the string into a large vibration of air, which is what reaches your ear.'},
+{label:'A GPS map',text:'<b>Relativity.</b> Each satellite has an atomic clock on board, and the phone finds its position by timing signals from several of them. The clocks run faster in orbit than on the ground by about 38 millionths of a second a day because of Einstein\'s relativity, and without the correction the map would be off by kilometers within a day.'}
+];
+var out=$('#what-text');chips('what-chips',W,function(w){out.innerHTML='<p>'+w.text+'</p>'});
+})();
+
+/* ---------- drop simulator ---------- */
+(function(){
+var box=$('#drop-svg');if(!box)return;
+var worlds=[{label:'Earth',g:9.81,color:'var(--teal)'},{label:'Moon',g:1.62,color:'var(--line-strong)'},{label:'Mars',g:3.72,color:'var(--spark)'},{label:'Jupiter',g:24.8,color:'var(--lime)'}];
+var world=worlds[0],h=10,air=false,raf=null;
+var W=900,H=420,groundY=370,topY=40;
+var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'A hammer and a feather falling side by side'},box);
+var sky=el('rect',{x:0,y:0,width:W,height:H,fill:'var(--sky)'},svg);
+el('rect',{x:0,y:groundY,width:W,height:H-groundY,fill:'var(--stone)'},svg);
+/* height scale */
+var scaleG=el('g',{},svg);
+var hammer=el('g',{},svg),feather=el('g',{},svg);
+el('rect',{x:-6,y:-34,width:12,height:60,rx:3,fill:'#8a6a3c',stroke:'#3b2a16','stroke-width':2},hammer);
+el('rect',{x:-26,y:-46,width:52,height:20,rx:4,fill:'#6f7580',stroke:'#2b2a26','stroke-width':2},hammer);
+el('path',{d:'M0 -40 C 14 -34, 14 -6, 0 20 C -14 -6, -14 -34, 0 -40 Z',fill:'#f0e4c8',stroke:'#8a8272','stroke-width':2},feather);
+el('line',{x1:0,y1:-40,x2:0,y2:22,stroke:'#8a8272','stroke-width':2},feather);
+var hx=330,fx=570;
+var tH=el('text',{x:hx,y:groundY+30,'text-anchor':'middle','font-family':'var(--font-display)','font-weight':'700','font-size':'18',fill:'var(--ink)'},svg);tH.textContent='Hammer';
+var tF=el('text',{x:fx,y:groundY+30,'text-anchor':'middle','font-family':'var(--font-display)','font-weight':'700','font-size':'18',fill:'var(--ink)'},svg);tF.textContent='Feather';
+var clock=el('text',{x:W-24,y:46,'text-anchor':'end','font-family':'var(--font-display)','font-weight':'900','font-size':'30',fill:'var(--ink)'},svg);clock.textContent='0.00 s';
+var read=$('#drop-read');
+function yFor(dropped){var frac=Math.min(1,dropped/h);return topY+40+(groundY-topY-40)*frac}
+function place(dH,dF){hammer.setAttribute('transform','translate('+hx+' '+(yFor(dH)-20)+')');feather.setAttribute('transform','translate('+fx+' '+(yFor(dF)-20)+')')}
+function drawScale(){scaleG.innerHTML='';var n=5;for(var i=0;i<=n;i++){var y=topY+40+(groundY-topY-40)*i/n;el('line',{x1:60,y1:y,x2:W-60,y2:y,stroke:'var(--line-strong)','stroke-width':1,'stroke-dasharray':'4 6',opacity:.6},scaleG);var t=el('text',{x:54,y:y+6,'text-anchor':'end','font-family':'var(--font-display)','font-weight':'700','font-size':'15',fill:'var(--ink-muted)'},scaleG);t.textContent=(h-h*i/n).toFixed(0)+' m'}}
+function reset(){if(raf)cancelAnimationFrame(raf);raf=null;drawScale();place(0,0);clock.textContent='0.00 s';var t=Math.sqrt(2*h/world.g),v=Math.sqrt(2*world.g*h);read.innerHTML='<span>'+world.label+': g = <b>'+world.g.toFixed(2)+' m/s&sup2;</b></span><span>Fall time: <b>'+t.toFixed(2)+' s</b></span><span>Landing speed: <b>'+v.toFixed(1)+' m/s</b> ('+(v*2.237).toFixed(0)+' mph)</span>'+(air&&world.label==='Earth'?'<span>Feather in air: <b>about '+(h/1.2).toFixed(0)+' s</b></span>':'')}
+chips('drop-world',worlds,function(w){world=w;sky.setAttribute('fill',w.label==='Earth'?'var(--sky)':w.label==='Moon'?'#2a2d38':w.label==='Mars'?'#8c4a2f':'#b38a5a');$('#drop-air').disabled=w.label!=='Earth';if(w.label!=='Earth'){air=false;$('#drop-air').checked=false}reset()})[0].click();
+$('#drop-h').addEventListener('input',function(){h=+this.value;$('#drop-hv').textContent=h+' m';reset()});
+$('#drop-air').addEventListener('change',function(){air=this.checked;reset()});
+$('#drop-go').addEventListener('click',function(){if(raf)cancelAnimationFrame(raf);var t0=null;var tFall=Math.sqrt(2*h/world.g);var featherV=1.2;/* m/s, steady drift in air */var slow=tFall<1.2?2.5:1;/* slow the very short falls so they can be seen */
+function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000/slow;var dH=Math.min(h,0.5*world.g*t*t);var dF=(air&&world.label==='Earth')?Math.min(h,featherV*t):dH;place(dH,dF);var shown=Math.min(t,tFall);clock.textContent=shown.toFixed(2)+' s'+(slow>1?' (slowed)':'');var done=dH>=h&&dF>=h;if(!done)raf=requestAnimationFrame(frame);else raf=null}
+if(reduced){place(h,h);clock.textContent=tFall.toFixed(2)+' s';return}raf=requestAnimationFrame(frame)});
+})();
+
+/* ---------- roller coaster ---------- */
+(function(){
+var box=$('#rc-svg');if(!box)return;
+var W=900,H=360,m=500,g=9.81,h0=60;
+/* track profile: height in meters as a function of s in [0,1] */
+function prof(s){var y;if(s<0.08)y=h0*(s/0.08);else if(s<0.34){var u=(s-0.08)/0.26;y=h0-(h0-4)*(0.5-0.5*Math.cos(Math.PI*u))}else if(s<0.56){var u2=(s-0.34)/0.22;y=4+36*Math.sin(Math.PI*u2)}else if(s<0.78){var u3=(s-0.56)/0.22;y=4+22*Math.sin(Math.PI*u3)}else if(s<0.92){var u4=(s-0.78)/0.14;y=4+12*Math.sin(Math.PI*u4)}else y=4;return y}
+function X(s){return 40+s*(W-80)}function Y(hh){return H-40-hh*(H-110)/h0}
+var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'A roller coaster track with a car'},box);
+el('rect',{x:0,y:0,width:W,height:H,fill:'var(--sky)'},svg);
+var d='';for(var i=0;i<=200;i++){var s=i/200;d+=(i?'L':'M')+X(s).toFixed(1)+' '+Y(prof(s)).toFixed(1)+' '}
+/* supports */
+for(var k=0;k<=40;k++){var s2=k/40;el('line',{x1:X(s2),y1:Y(prof(s2)),x2:X(s2),y2:H-30,stroke:'var(--line-strong)','stroke-width':2,opacity:.45},svg)}
+el('rect',{x:0,y:H-30,width:W,height:30,fill:'var(--foliage)'},svg);
+el('path',{d:d,fill:'none',stroke:'var(--ink)','stroke-width':5,'stroke-linecap':'round'},svg);
+var lift=el('path',{d:'M'+X(0)+' '+Y(0)+' L'+X(0.08)+' '+Y(h0),fill:'none',stroke:'var(--spark)','stroke-width':5,'stroke-dasharray':'8 8'},svg);
+var car=el('g',{},svg);el('rect',{x:-22,y:-26,width:44,height:22,rx:6,fill:'var(--spark)',stroke:'var(--ink)','stroke-width':2},car);el('circle',{cx:-12,cy:-3,r:6,fill:'var(--ink)'},car);el('circle',{cx:12,cy:-3,r:6,fill:'var(--ink)'},car);
+var lbl=el('text',{x:X(0.08)+8,y:Y(h0)-14,'font-family':'var(--font-display)','font-weight':'700','font-size':'16',fill:'var(--ink)'},svg);lbl.textContent='60 m';
+var bars=$('#rc-bars'),read=$('#rc-read'),pos=$('#rc-pos');
+function rung(t,color){var r=document.createElement('div');r.className='rung';r.innerHTML='<div class="t">'+t+'</div><div class="bar"><i style="background:'+color+'"></i><span></span></div>';bars.appendChild(r);return r}
+var rPE=rung('Height','var(--teal)'),rKE=rung('Motion','var(--spark)'),rT=rung('Total','var(--lime)');
+var total=m*g*h0;
+function set(s){var hh=prof(s);var pe=m*g*hh,ke=Math.max(0,total-pe),v=Math.sqrt(2*ke/m);car.setAttribute('transform','translate('+X(s)+' '+Y(hh)+')');
+$('i',rPE).style.width=(pe/total*100)+'%';$('span',rPE).textContent=(pe/1000).toFixed(0)+' kJ at '+hh.toFixed(0)+' m';
+$('i',rKE).style.width=(ke/total*100)+'%';$('span',rKE).textContent=(ke/1000).toFixed(0)+' kJ at '+v.toFixed(1)+' m/s';
+$('i',rT).style.width='100%';$('span',rT).textContent=(total/1000).toFixed(0)+' kJ, always';
+read.innerHTML='<span>Height: <b>'+hh.toFixed(0)+' m</b></span><span>Speed: <b>'+v.toFixed(1)+' m/s</b> ('+(v*2.237).toFixed(0)+' mph)</span><span>'+(s<0.08?'On the chain lift, gaining energy':s<0.1?'The top. All height, no speed.':hh<6?'The bottom. All speed.':'Trading one for the other')+'</span>'}
+pos.addEventListener('input',function(){set(this.value/1000)});set(0);
+var raf=null;$('#rc-play').addEventListener('click',function(){if(raf){cancelAnimationFrame(raf);raf=null;return}var s=pos.value/1000;if(s>=0.99)s=0;var last=null;
+function frame(ts){if(last===null)last=ts;var dt=(ts-last)/1000;last=ts;var hh=prof(s);var v=s<0.08?3:Math.max(2,Math.sqrt(2*g*Math.max(0,h0-hh)));/* meters per second along track; map to s using rough track length 420 m */s+=v*dt/420*(reduced?6:1.6);if(s>=1){s=1;pos.value=1000;set(1);raf=null;return}pos.value=Math.round(s*1000);set(s);raf=requestAnimationFrame(frame)}
+raf=requestAnimationFrame(frame)});
+})();
+
+/* ---------- wave mixer ---------- */
+(function(){
+var box=$('#wv-svg');if(!box)return;
+var W=900,H=260,f=440,a=60,c=343;
+var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'A sound wave drawn as a curve'},box);
+el('rect',{x:0,y:0,width:W,height:H,fill:'var(--surface-sunken)'},svg);
+el('line',{x1:0,y1:H/2,x2:W,y2:H/2,stroke:'var(--line-strong)','stroke-width':1,'stroke-dasharray':'4 6'},svg);
+var path=el('path',{d:'',fill:'none',stroke:'var(--spark)','stroke-width':4,'stroke-linecap':'round'},svg);
+var lam=el('g',{},svg);
+var read=$('#wv-read');
+function draw(){/* the window shows 2 meters of air */var lambda=c/f;var px=W/2;/* pixels per meter */var d='';for(var x=0;x<=W;x+=3){var y=H/2-Math.sin(2*Math.PI*(x/px)/lambda)*(H/2-20)*a/100;d+=(x?'L':'M')+x+' '+y.toFixed(1)+' '}path.setAttribute('d',d);
+lam.innerHTML='';var lw=lambda*px;if(lw<W-40){el('line',{x1:20,y1:30,x2:20+lw,y2:30,stroke:'var(--teal)','stroke-width':3},lam);el('line',{x1:20,y1:22,x2:20,y2:38,stroke:'var(--teal)','stroke-width':3},lam);el('line',{x1:20+lw,y1:22,x2:20+lw,y2:38,stroke:'var(--teal)','stroke-width':3},lam);var t=el('text',{x:20+lw/2,y:20,'text-anchor':'middle','font-family':'var(--font-display)','font-weight':'700','font-size':'15',fill:'var(--teal-text)'},lam);t.textContent='one wavelength'}
+var note=nearest(f);read.innerHTML='<span>Frequency: <b>'+f+' Hz</b></span><span>Wavelength: <b>'+(lambda>=1?lambda.toFixed(2)+' m':(lambda*100).toFixed(0)+' cm')+'</b></span><span>Nearest piano note: <b>'+note+'</b></span><span>The picture shows 2 meters of air</span>'}
+function nearest(freq){var names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];var n=Math.round(12*Math.log2(freq/440))+57;return names[((n%12)+12)%12]+Math.floor(n/12)}
+$('#wv-f').addEventListener('input',function(){f=+this.value;$('#wv-fv').textContent=f+' Hz';draw()});
+$('#wv-a').addEventListener('input',function(){a=+this.value;draw()});
+var ctx=null;$('#wv-play').addEventListener('click',function(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();var o=ctx.createOscillator(),gn=ctx.createGain();o.type='sine';o.frequency.value=f;gn.gain.value=0;o.connect(gn);gn.connect(ctx.destination);var t0=ctx.currentTime;gn.gain.linearRampToValueAtTime(0.25*a/100,t0+0.03);gn.gain.setValueAtTime(0.25*a/100,t0+0.9);gn.gain.linearRampToValueAtTime(0,t0+1.0);o.start(t0);o.stop(t0+1.05)}catch(e){}});
+draw();
+})();
+
+/* ---------- ramp ---------- */
+(function(){
+var box=$('#rp-svg');if(!box)return;
+var surfaces=[{label:'Rubber on concrete',mu:0.8},{label:'Wood on wood',mu:0.35},{label:'Cardboard on wood',mu:0.2},{label:'Steel on ice',mu:0.05}];
+var mu=0.35,ang=10,m=10,g=9.81;
+var W=900,H=400;
+var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'A box on a ramp with force arrows'},box);
+el('rect',{x:0,y:0,width:W,height:H,fill:'var(--sky)'},svg);
+var px=80,py=H-60,len=700;/* ramp pivot at left bottom */
+var ramp=el('polygon',{points:'',fill:'var(--stone)',stroke:'var(--ink)','stroke-width':3},svg);
+el('rect',{x:0,y:py,width:W,height:H-py,fill:'var(--foliage)'},svg);
+var boxG=el('g',{},svg);el('rect',{x:-40,y:-60,width:80,height:60,rx:4,fill:'#c08a4e',stroke:'#3b2a16','stroke-width':3},boxG);el('text',{x:0,y:-22,'text-anchor':'middle','font-family':'var(--font-display)','font-weight':'900','font-size':'18',fill:'#3b2a16'},boxG).textContent='10 kg';
+var arrows=el('g',{},svg);
+var angT=el('text',{x:px+90,y:py-10,'font-family':'var(--font-display)','font-weight':'900','font-size':'22',fill:'var(--ink)'},svg);
+var read=$('#rp-read');var slidePos=0,raf=null,sliding=false;
+function arrow(g,x,y,dx,dy,color,label){var L=Math.hypot(dx,dy);if(L<2)return;el('line',{x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:color,'stroke-width':6,'stroke-linecap':'round'},g);var ux=dx/L,uy=dy/L;el('polygon',{points:(x+dx)+','+(y+dy)+' '+(x+dx-14*ux+8*uy)+','+(y+dy-14*uy-8*ux)+' '+(x+dx-14*ux-8*uy)+','+(y+dy-14*uy+8*ux),fill:color},g);var t=el('text',{x:x+dx+(ux*18),y:y+dy+(uy*18)+6,'font-family':'var(--font-display)','font-weight':'700','font-size':'16',fill:color,'text-anchor':ux<-0.3?'end':ux>0.3?'start':'middle'},g);t.textContent=label}
+function draw(){var th=ang*Math.PI/180;var ex=px+len*Math.cos(th),ey=py-len*Math.sin(th);ramp.setAttribute('points',px+','+py+' '+ex+','+ey+' '+ex+','+py);
+var pull=m*g*Math.sin(th),normal=m*g*Math.cos(th),fmax=mu*normal;sliding=pull>fmax;
+if(!sliding)slidePos=0;
+var d0=len*0.62-slidePos;if(d0<40)d0=40;var bx=px+d0*Math.cos(th),by=py-d0*Math.sin(th);
+boxG.setAttribute('transform','translate('+bx+' '+by+') rotate('+(-ang)+')');
+arrows.innerHTML='';var cx=bx-30*Math.sin(th),cy=by-30*Math.cos(th);var k=2.2;/* px per newton */
+var fr=Math.min(pull,fmax);
+arrow(arrows,cx,cy,-pull*k*Math.cos(th),pull*k*Math.sin(th),'var(--spark)','pull down the slope '+pull.toFixed(0)+' N');
+arrow(arrows,cx,cy,fr*k*Math.cos(th),-fr*k*Math.sin(th),'var(--teal)','friction '+fr.toFixed(0)+' N');
+angT.textContent=ang+'\u00b0';
+read.innerHTML='<span>Surface: <b>&mu; = '+mu+'</b></span><span>Pull down the slope: <b>'+pull.toFixed(0)+' N</b></span><span>Most friction can give: <b>'+fmax.toFixed(0)+' N</b></span><span>Lets go at: <b>'+(Math.atan(mu)*180/Math.PI).toFixed(0)+'&deg;</b></span><span style="color:'+(sliding?'var(--danger-text)':'var(--teal-text)')+'"><b>'+(sliding?'Sliding':'Holding')+'</b></span>'}
+function animate(){if(raf)cancelAnimationFrame(raf);raf=null;if(!sliding||reduced)return;var last=null,v=0;var th=ang*Math.PI/180;var acc=g*(Math.sin(th)-mu*Math.cos(th));
+function frame(ts){if(last===null)last=ts;var dt=(ts-last)/1000;last=ts;v+=acc*dt;slidePos+=v*dt*60;/* px per meter */if(slidePos>len*0.62-40){slidePos=len*0.62-40;draw();raf=null;return}draw();raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame)}
+chips('rp-chips',surfaces,function(s){mu=s.mu;slidePos=0;draw();animate()})[1].click();
+$('#rp-ang').addEventListener('input',function(){ang=+this.value;$('#rp-angv').innerHTML=ang+'&deg;';var was=sliding;slidePos=0;draw();if(sliding)animate();else if(raf){cancelAnimationFrame(raf);raf=null}});
+})();
+
+/* ---------- quiz ---------- */
+(function(){
+var Q=[
+{q:"What does physics study?",o:["Living things and how they grow","Matter, energy and the rules that connect them","Substances and how they combine","The history of scientific discoveries"],a:1,e:"Chemistry studies substances and biology studies living things. Physics asks the questions underneath both: why anything moves, what heat, light and sound are, and what holds atoms and galaxies together."},
+{q:"Galileo rolled balls down ramps in the early 1600s and found that the distance they covered grew with:",o:["The weight of the ball","The square of the time","The color of the ball","The length of the ramp only"],a:1,e:"Distance grew with the square of the time, whatever the ball weighed. Watching, measuring and writing the pattern as an equation is the whole method of physics."},
+{q:"American colleges awarded about how many physics bachelor's degrees in the 2024-25 academic year?",o:["About 800","About 8,000","About 80,000","About 800,000"],a:1,e:"8,108, according to the American Institute of Physics. About half of those graduates go on to graduate school and the rest take jobs, most often in engineering or software."},
+{q:"Physics majors who apply to medical school and law school:",o:["Score below average on the MCAT and LSAT because the exams do not cover physics","Score among the highest of any major on both exams","Are not allowed to apply without a biology degree","Score high on the MCAT but low on the LSAT"],a:1,e:"Both exams reward reasoning from a few rules to a conclusion, which is what a physics degree trains. AIP's surveys show physics majors among the top scorers on both."},
+{q:"Newton's first law says that a moving object:",o:["Slows down on its own","Keeps its speed and direction unless a force acts on it","Always moves in a circle","Needs a constant push to keep moving"],a:1,e:"A rolling ball stops because friction and air push on it, not because motion runs out. A passenger in a crash keeps moving until the seat belt supplies the force that stops them."},
+{q:"In F = ma, what happens if you push twice as hard on the same object?",o:["It speeds up twice as fast","It speeds up half as fast","Its mass doubles","Nothing changes until the force is four times larger"],a:0,e:"Force equals mass times acceleration, so twice the force on the same mass gives twice the acceleration."},
+{q:"A rocket works in empty space because:",o:["It pushes against the air behind it","The exhaust gas pushes the rocket one way as the rocket pushes the gas the other way","Space has no gravity","The Sun pulls it along"],a:1,e:"Newton's third law: forces come in pairs. The rocket throws gas backward and the gas pushes the rocket forward. Nothing outside the rocket is needed."},
+{q:"A bowling ball and a marble are dropped together from the same height. With no air, which lands first?",o:["The bowling ball, because it is heavier","The marble, because it is lighter","They land at the same time","It depends on the height"],a:2,e:"A heavier object is pulled harder but is also harder to get moving, and the two effects cancel exactly. On the Moon in 1971 a hammer and a feather landed together."},
+{q:"Why does a feather fall slowly on Earth?",o:["Gravity pulls on feathers less than on stones","Air pushes back on its large surface almost as hard as gravity pulls","Feathers are hollow and float","Feathers have no mass"],a:1,e:"Air resistance, not weaker gravity. In NASA's vacuum chamber, with the air pumped out, a bunch of feathers falls exactly as fast as a bowling ball."},
+{q:"A ball thrown sideways and a ball dropped from the same height at the same moment:",o:["Hit the ground at the same time","The thrown ball lands later because it has farther to travel","The dropped ball lands later","The thrown ball never lands"],a:0,e:"Gravity does not care about sideways motion. The throw only adds steady sideways movement, and both balls fall at the same rate. The Moon is doing the same thing, falling toward Earth while moving sideways fast enough to miss."},
+{q:"A car going 60 mph has how much kinetic energy compared with the same car at 30 mph?",o:["The same","Twice as much","Four times as much","Eight times as much"],a:2,e:"KE = ½mv². Doubling the speed squares to four times the energy, and all of it has to go somewhere when the car stops."},
+{q:"Why can no hill on a roller coaster be taller than the first one?",o:["The track would be too expensive","The train only has the energy it gained on the first climb and cannot reach a greater height","Riders would pass out","The chain lift can only be used once by law"],a:1,e:"Every drop turns height into speed and every climb turns speed back into height. Friction takes a little on each hill, so each must be lower than the last."},
+{q:"What happened to the 1959 Chevrolet Bel Air in the IIHS crash test with a 2009 Malibu?",o:["It protected its driver better because it was heavier","Its passenger compartment collapsed while the Malibu's cabin stayed intact","Both cars were destroyed equally","The test was cancelled"],a:1,e:"The older car was heavier and looked sturdier, but it had no crumple zones or air bags. The Malibu's front end folded on purpose and its cabin survived."},
+{q:"Momentum is:",o:["Mass times velocity","Force times distance","Half the mass times the speed squared","Mass times height"],a:0,e:"p = mv. Unlike energy it has a direction, and the total is conserved, which is why a gun kicks backward when the bullet goes forward."},
+{q:"In physics, which of these counts as work?",o:["Holding a heavy box still for an hour","Pushing on a wall that does not move","Taking a box up a flight of stairs","Thinking hard about a problem"],a:2,e:"Work is force applied over a distance, W = Fd. The box gains potential energy equal to its weight times the height of the stairs. Holding it still moves nothing, however tiring it is."},
+{q:"If the speed of sound in air is 343 m/s, what happens to the wavelength when the pitch goes up?",o:["It gets longer","It gets shorter","It stays the same","It depends on loudness"],a:1,e:"v = fλ. With the speed fixed, a higher frequency means a shorter wave. The lowest piano note has a wavelength of about 12 meters and the tuning A about 78 centimeters."},
+{q:"Why did the Apollo astronauts hear nothing when the hammer hit the Moon?",o:["Their helmets blocked all sound","Sound needs something to travel through and the Moon has no air","The hammer was too light to make a sound","The camera recorded only pictures"],a:1,e:"Sound is a pressure wave in air, water or rock. In a vacuum there is nothing to wave."},
+{q:"Why is the sky blue?",o:["It reflects the ocean","Air molecules scatter short blue waves much more than long red ones","The Sun gives off mostly blue light","Ozone is blue"],a:1,e:"Blue light scatters off air in every direction, so the whole sky glows blue. At sunset the light travels through much more air, the blue is scattered away before it reaches you, and the reds are left."},
+{q:"A box sits on a ramp. The angle at which it starts to slide depends on:",o:["The weight of the box","The materials of the box and the ramp","The color of the box","The length of the ramp"],a:1,e:"A heavier box is pulled harder down the slope but is also pressed harder into the ramp, so friction rises by the same amount. Only the friction number μ for the two surfaces sets the angle."},
+{q:"E = mc² says that:",o:["Energy equals mass times the speed of sound","A small amount of mass is a very large amount of energy","Only light has energy","Mass increases when things get hot"],a:1,e:"The c is the speed of light, squared, so the number is enormous. The Sun converts about four million tons of its mass into light every second, and a fingertip of uranium equals a ton of coal."}
+];
+var host=$('#quizbox');if(!host)return;
+var picks=new Array(Q.length).fill(-1),locked=new Array(Q.length).fill(false),attempts=0,cards=[];
+host.innerHTML='';
+var intro=document.createElement('p');intro.innerHTML='Twenty questions, in the order of the page. Answer all of them, then press <b>Score</b>. Questions you got wrong are marked so you can change them and score again, until every answer is right.';host.appendChild(intro);
+var list=document.createElement('div');list.className='q30';host.appendChild(list);
+Q.forEach(function(q,qi){
+ var d=document.createElement('div');d.className='yi-quiz q30-card';d.id='q30-'+(qi+1);
+ var lab=document.createElement('div');lab.className='yi-quiz-label';lab.textContent='Question '+(qi+1)+' of '+Q.length;d.appendChild(lab);
+ var h=document.createElement('p');h.className='yi-quiz-question';h.textContent=q.q;d.appendChild(h);
+ var ul=document.createElement('ul');ul.className='yi-quiz-options';
+ q.o.forEach(function(o,oi){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='yi-quiz-option';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="yi-quiz-key">'+'ABCD'[oi]+'</span><span>'+o+'</span>';
+  b.addEventListener('click',function(){if(locked[qi])return;picks[qi]=oi;$$('.yi-quiz-option',ul).forEach(function(x){x.classList.remove('is-selected');x.setAttribute('aria-pressed','false')});b.classList.add('is-selected');b.setAttribute('aria-pressed','true');d.classList.remove('is-wrong','is-unanswered');v.textContent='';v.className='yi-quiz-verdict';updateCount()});
+  li.appendChild(b);ul.appendChild(li)});
+ d.appendChild(ul);
+ var v=document.createElement('p');v.className='yi-quiz-verdict';d.appendChild(v);
+ var ex=document.createElement('p');ex.className='yi-quiz-explain';ex.hidden=true;ex.textContent=q.e;d.appendChild(ex);
+ cards.push({el:d,verdict:v,explain:ex,options:ul});list.appendChild(d)});
+var bar=document.createElement('div');bar.className='q30-bar';
+var count=document.createElement('span');count.className='q30-count';
+var btn=document.createElement('button');btn.type='button';btn.className='yi-btn yi-btn-primary yi-btn-lg';btn.textContent='Score';
+var msg=document.createElement('p');msg.className='q30-msg';msg.setAttribute('aria-live','polite');
+bar.appendChild(count);bar.appendChild(btn);host.appendChild(bar);host.appendChild(msg);
+function updateCount(){var n=picks.filter(function(p){return p>=0}).length;count.textContent=n+' of '+Q.length+' answered'}
+updateCount();
+btn.addEventListener('click',function(){
+ var blank=[];picks.forEach(function(p,i){if(p<0)blank.push(i)});
+ if(blank.length){blank.forEach(function(i){cards[i].el.classList.add('is-unanswered');cards[i].verdict.textContent='Not answered yet';cards[i].verdict.className='yi-quiz-verdict is-wrong'});msg.textContent=(blank.length===1?'One question is':blank.length+' questions are')+' still unanswered. Answer every question, then press Score.';cards[blank[0]].el.scrollIntoView({behavior:'smooth',block:'center'});return}
+ attempts++;var right=0,firstWrong=-1;
+ Q.forEach(function(q,i){var c=cards[i];var ok=picks[i]===q.a;
+  if(ok){right++;locked[i]=true;c.el.classList.remove('is-wrong');c.el.classList.add('is-right');c.verdict.textContent='Correct';c.verdict.className='yi-quiz-verdict is-correct';$$('.yi-quiz-option',c.options).forEach(function(x){x.disabled=true;if(x.classList.contains('is-selected')){x.classList.remove('is-selected');x.classList.add('is-correct')}})}
+  else{c.el.classList.add('is-wrong');c.verdict.textContent='Not right yet. Choose another answer.';c.verdict.className='yi-quiz-verdict is-wrong';if(firstWrong<0)firstWrong=i}});
+ if(right===Q.length){msg.innerHTML='<b>'+Q.length+' out of '+Q.length+'.</b> Every answer is right'+(attempts===1?' on the first try.':' after '+attempts+' rounds.')+' The explanations are now open under each question.';cards.forEach(function(c){c.explain.hidden=false});btn.disabled=true}
+ else{msg.innerHTML='<b>'+right+' out of '+Q.length+'</b> on round '+attempts+'. '+(Q.length-right)+(Q.length-right===1?' question is':' questions are')+' marked in red. Change those answers and press Score again.';cards[firstWrong].el.scrollIntoView({behavior:'smooth',block:'center'})}});
+})();
+})();
+</script>
+</body></html>

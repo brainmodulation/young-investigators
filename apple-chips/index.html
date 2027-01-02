@@ -1,0 +1,1103 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.quizsec{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}.quizsec h2{font-size:clamp(24px,3.6vw,34px)}</style></head><body>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brain Modulation for Young Investigators: Inside the Apple Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+
+<style>:root{
+  --surface:#f5efe3; --surface-raised:#fdfaf3; --surface-sunken:#ebe3d2;
+  --ink:#2b2a26; --ink-muted:#5f5b52; --line:#d8cfbb; --line-strong:#8a8272;
+  --spark:#c4613c; --on-spark:#ffffff; --spark-text:#9c4425; --spark-soft:#f4ddcd;
+  --teal:#4f7a5a; --on-teal:#ffffff; --teal-text:#3a6245; --teal-soft:#dde9d8;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#f3e8c3;
+  --danger:#b8463a; --on-danger:#ffffff; --danger-text:#9a3327; --danger-soft:#f6dcd6;
+  --focus-ring:#4f7a5a; --code-bg:#262b36; --code-ink:#eef0f4; --code-comment:#9aa3b2; --code-keyword:#ffb38a; --code-string:#9fe2d8;
+  --shadow-card:0 1px 2px rgba(23,25,31,.06), 0 8px 24px rgba(23,25,31,.08);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --radius-sm:6px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-sans:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+
+  --bg:var(--surface); --panel:var(--surface-raised); --muted:var(--ink-muted); --soft:var(--surface-sunken);
+  --cpu:#c4613c; --gpu:#7a5a8a; --npu:#4f7a5a; --gold:#c9a43a; --other:#687480;
+  --chipbody:#3a3e5c; --die:#565c80; --hud:var(--surface-raised); --hudink:var(--ink);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --cpu:#e08a62; --gpu:#b09ac4; --npu:#7fb08b; --gold:#e3c56a; --other:#8a98a8;
+  --chipbody:#0B0D24; --die:#262B5C;
+}}
+:root[data-theme="dark"]{
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --cpu:#e08a62; --gpu:#b09ac4; --npu:#7fb08b; --gold:#e3c56a; --other:#8a98a8;
+  --chipbody:#0B0D24; --die:#262B5C;
+}
+
+
+
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%;}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hud);color:var(--hudink);display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.hud h1{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0;letter-spacing:.5px;flex:1 1 auto}
+.xp{font-weight:700;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.badges{display:flex;gap:6px}
+.badges span{font-size:24px;filter:grayscale(1);opacity:.35;transition:transform .3s}
+.badges span.on{filter:none;opacity:1}
+nav.map{display:flex;gap:10px;overflow-x:auto;padding:14px 18px 6px;max-width:1020px;margin:0 auto}
+nav.map button{font:inherit;font-size:16px;font-weight:600;flex:0 0 auto;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:8px 14px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px}
+nav.map button .num{font-family:var(--font-display);font-weight:400;background:var(--ink);color:var(--bg);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+nav.map button.active{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+nav.map button.won .num{background:var(--gold);color:#1A1D3A}
+main{max-width:1020px;margin:0 auto;padding:4px 18px 70px}
+.yi-hero{max-width:1020px;margin:10px auto 6px;padding:0 18px}
+.yi-fig{margin:18px 0 22px}.yi-fig img{display:block;width:100%;height:auto;border-radius:20px}.yi-fig figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted,#6b6b6b)}.yi-hero img{display:block;width:100%;height:auto;border-radius:20px}
+.level{display:none}
+.level.active{display:block}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:20px 0 10px}
+h3{font-size:23px;line-height:1.25;margin:30px 0 8px}
+p{max-width:68ch;margin:8px 0}
+.lede{font-size:20px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.mission{background:var(--soft);border:2px dashed var(--gold);border-radius:16px;padding:12px 16px;margin:14px 0}
+.mission b{color:var(--ink)}
+.checklist{list-style:none;padding:0;margin:8px 0 0}
+.checklist li{padding:4px 0 4px 32px;position:relative}
+.checklist li::before{content:"";position:absolute;left:0}
+.checklist li.done::before{content:"\2713";color:var(--npu);font-weight:800}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.row > *{flex:1 1 320px;min-width:0}
+label.sl{display:block;margin:12px 0 2px;font-weight:600}
+label.sl output{font-weight:700;color:var(--npu);margin-left:6px}
+input[type=range]{width:100%;height:36px;accent-color:var(--npu);margin:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 20px;background:var(--ink);color:var(--bg);min-height:48px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.go{background:var(--npu);color:#fff}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.seg button{font:inherit;font-size:16px;font-weight:600;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:46px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
+.t-cpu{background:var(--cpu)} .t-gpu{background:var(--gpu)} .t-npu{background:var(--npu)}
+/* chip map */
+#chip{width:100%;max-width:440px;display:block;margin:0 auto}
+.zone{cursor:pointer}
+.zone .core{fill:rgba(255,255,255,.32)}
+.zone text{font-family:var(--font-sans);font-weight:700;font-size:14px;fill:#fff;text-anchor:middle;pointer-events:none}
+.zone .zbg{fill:none;stroke:none;pointer-events:all}
+.zone .zhl{opacity:0;transition:opacity .2s;pointer-events:none}
+.zone.seen .zhl{opacity:.55}
+.zone.sel .zhl{opacity:1}
+.zone text{paint-order:stroke;stroke:rgba(20,18,30,.55);stroke-width:3px}
+.info h3{margin-top:4px}
+.info .emoji{font-size:44px;line-height:1}
+.goodbad{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+/* race */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media (max-width:720px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--soft);border-radius:16px;padding:12px;border:2px solid var(--line)}
+.lane.win{border-color:var(--gold)}
+.lane h4{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.lane canvas{width:100%;display:block;border-radius:10px}
+.stat{font-size:15px;margin-top:8px;min-height:48px}
+.bat{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
+.bat i{display:block;height:100%;width:0;background:var(--gpu)}
+.result{font-weight:600;margin-top:12px;min-height:28px}
+/* neuron */
+#neuron{width:100%;max-width:600px;display:block;margin:6px auto}
+#neuron .emo{font-size:30px;text-anchor:middle}
+#neuron .wt{font-family:var(--font-sans);font-weight:700;font-size:17px;fill:var(--ink);text-anchor:middle}
+#neuron .big{font-family:var(--font-sans);font-weight:700;font-size:22px;fill:#fff;text-anchor:middle}
+#neuron .out{font-family:var(--font-display);font-size:20px;text-anchor:middle}
+.formula{font-size:17px;background:var(--soft);border-radius:12px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.days{grid-template-columns:1fr}}
+.day{background:var(--soft);border-radius:14px;padding:10px 14px;border:2px solid var(--line)}
+.day.ok{border-color:var(--npu)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.cards3{grid-template-columns:1fr}}
+.cards3 > div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.cards3 .emoji{font-size:30px}
+.timeline{display:flex;align-items:flex-end;gap:18px;margin:14px 0}
+.timeline .bar{border-radius:10px 10px 0 0;background:var(--npu);width:70px}
+.timeline .col{display:flex;flex-direction:column;align-items:center;font-size:15px;text-align:center}
+/* models */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.tabs button{font:inherit;font-size:16px;font-weight:600;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:46px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button.won::after{content:" \2713"}
+.tabpane{display:none}
+.tabpane.active{display:block}
+.cvwrap{max-width:420px;margin:0 auto}
+.cvwrap canvas{width:100%;display:block;border-radius:12px;touch-action:manipulation}
+.cnn-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+@media (max-width:640px){.cnn-grid{grid-template-columns:1fr}}
+.cnn-grid canvas{width:100%;display:block;border-radius:10px;touch-action:manipulation}
+.filt{display:grid;grid-template-columns:repeat(3,34px);gap:4px;justify-content:center}
+.filt span{height:34px;border-radius:6px;display:grid;place-items:center;font-weight:700;color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.word{font:inherit;font-size:17px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.word.key{border-color:var(--gold)}
+.word.future{opacity:.25;border-style:dashed}
+.word.sel{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+button.word{cursor:pointer}
+.meter{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.probs .pr{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;margin:6px 0}
+.probs .pr .meter i{background:var(--npu)}
+.sentence{font-size:20px;background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:10px}
+.guess{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* boss */
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:720px){.tasks{grid-template-columns:1fr}}
+.task{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.task.right{border-color:var(--npu)}
+.task.wrong{border-color:var(--gpu)}
+.task p{margin:0 0 10px}
+.task .seg button{flex:1 1 0}
+.task .why{font-size:15px;margin-top:8px}
+.score{font-family:var(--font-display);font-size:26px;margin:10px 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,180%);background:var(--ink);color:var(--bg);font-weight:700;padding:14px 22px;border-radius:16px;z-index:50;transition:transform .35s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{max-width:1020px;margin:0 auto;padding:0 18px 40px;font-size:14px}
+footer button{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px 0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style id="site-layer">
+/* ---- site layer: nav, header, panels, buttons ---- */
+body{font-family:var(--font-sans);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:var(--teal-text);text-underline-offset:2px}
+.yi-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;min-height:64px;padding:0 var(--space-5);background:var(--surface-raised);border-bottom:1px solid var(--line);position:relative;z-index:6}
+.yi-nav-brand{font-family:var(--font-display);font-size:19px;line-height:26px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:var(--space-2)}
+.yi-nav-brand::before{content:"";width:12px;height:12px;border-radius:var(--radius-pill);background:var(--spark)}
+.yi-nav-end{display:flex;align-items:center;gap:var(--space-3)}
+.yi-nav-links{display:flex;gap:var(--space-2);margin:0;padding:0;list-style:none;align-items:center}
+.yi-nav-links a{font-family:var(--font-display);display:inline-block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);color:var(--ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em;border:0}
+.yi-nav-links a:hover{background:var(--surface-sunken)}
+.yi-nav-links a[aria-current="page"]{background:var(--spark);color:var(--on-spark)}
+.yi-theme{font-family:var(--font-display);display:inline-flex;align-items:center;gap:var(--space-2);min-height:36px;padding:0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--line-strong);background:transparent;color:var(--ink);font-size:14px;line-height:20px;font-weight:700;cursor:pointer}
+.yi-theme:hover{background:var(--surface-sunken);filter:none}
+.yi-theme-dot{width:12px;height:12px;border-radius:var(--radius-pill);background:var(--ink);box-shadow:inset 4px -3px 0 0 var(--surface-raised)}
+[data-theme="dark"] .yi-theme-dot{box-shadow:none;background:var(--lime)}
+.yi-nav a:focus-visible,.yi-theme:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.yi-more{margin:var(--space-4) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-raised);padding:0}
+.yi-more>summary{font-family:var(--font-display);font-weight:700;font-size:17px;line-height:24px;padding:var(--space-3) var(--space-4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--space-3);color:var(--ink);border-radius:var(--radius-md)}
+.yi-more>summary::-webkit-details-marker{display:none}
+.yi-more>summary::before{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .12s ease;margin-left:2px;background:none;border-radius:0;color:inherit}
+.yi-more[open]>summary::before{transform:rotate(45deg);content:""}
+.yi-more>summary:hover{background:var(--surface-sunken)}
+.yi-more-kicker{font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-text);margin-right:var(--space-1)}
+.yi-more .body,.yi-more-body{padding:0 var(--space-4) var(--space-4);border-top:1px solid var(--line);margin:0;font-size:17px}
+.yi-more .body>:first-child,.yi-more-body>:first-child{margin-top:var(--space-3)}
+.yi-bench{background:var(--surface-sunken);border:0;border-radius:var(--radius-lg);padding:var(--space-5);margin:var(--space-6) 0}
+.yi-bench>h3{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.yi-bench>h3::before{content:"Try it";font-size:13px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--spark);color:var(--on-spark)}
+.yi-bench .cap{margin:var(--space-3) 0 0;color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-bench input[type=range]{accent-color:var(--spark)}
+.yi-btn,button.yi-btn{font-family:var(--font-display);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);border:2px solid transparent;font-size:17px;line-height:20px;font-weight:700;cursor:pointer;text-decoration:none}
+.yi-btn-primary{background:var(--spark);border-color:var(--spark);color:var(--on-spark)}
+.yi-btn-secondary{background:transparent;border-color:var(--teal);color:var(--teal-text)}
+.yi-btn-secondary:hover{background:var(--teal-soft)}
+.yi-btn-quiet{background:transparent;border-color:transparent;color:var(--ink)}
+.yi-btn-quiet:hover{background:var(--surface-sunken)}
+.yi-header-eyebrow{font-family:var(--font-display);color:var(--teal-text);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.yi-sources{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid var(--line)}
+.yi-sources h2{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700}
+.yi-sources ol{margin:0;padding-left:var(--space-5);color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-sources li{margin:0 0 var(--space-2)}
+.yi-inline-code,code{font-family:var(--font-mono)}
+@media (max-width:520px){.yi-nav{padding:0 var(--space-4);min-height:56px}.yi-nav-brand{font-size:17px}.yi-nav-logo{width:32px;height:32px}.yi-nav-links a{padding:var(--space-1) var(--space-3)}}
+
+body{font-size:17px;line-height:28px}
+.hud{background:var(--surface-raised);color:var(--ink);border-bottom:1px solid var(--line);padding:var(--space-2) var(--space-5)}
+.hud h1{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-.01em}
+.xp{background:var(--lime);color:var(--on-lime);font-family:var(--font-display)}
+nav.map button{font-family:var(--font-display);border-color:var(--line-strong);border-radius:var(--radius-md);background:var(--surface-raised)}
+nav.map button .num{font-family:var(--font-display);font-weight:800;background:var(--ink);color:var(--surface)}
+nav.map button.active{border-color:var(--spark);box-shadow:0 3px 0 var(--spark)}
+nav.map button.won .num{background:var(--gold);color:#1A1D3A}
+h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+h3{font-family:var(--font-display);font-weight:700}
+.lede{font-size:21px;line-height:32px;font-weight:500}
+.panel{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-5)}
+.mission{background:var(--lime-soft);border:0;border-radius:var(--radius-lg);padding:var(--space-3) var(--space-5)}
+.btn{font-family:var(--font-display);border-radius:var(--radius-md);background:var(--spark);color:var(--on-spark);padding:var(--space-3) var(--space-5);min-height:44px;font-size:17px;line-height:20px}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:transparent;color:var(--teal-text);border:2px solid var(--teal)}
+.btn.alt:hover{background:var(--teal-soft)}
+.btn.go{background:var(--npu);color:#fff}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.seg button,.tabs button{font-family:var(--font-display);border-color:var(--line-strong);border-radius:var(--radius-md);background:var(--surface-raised)}
+.seg button[aria-pressed="true"],.tabs button[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.lane,.day,.cards3 > div,.formula{background:var(--surface-sunken);border-radius:var(--radius-md)}
+.lane,.day{border:1px solid var(--line)}
+.tag{font-family:var(--font-display)}
+.toast{background:var(--ink);color:var(--surface);border-radius:var(--radius-md);font-family:var(--font-display)}
+.task{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.task.right{border-color:var(--teal)} .task.wrong{border-color:var(--danger)}
+.score{font-family:var(--font-display);font-weight:800}
+footer button{color:var(--ink-muted)}
+.badges{flex-wrap:wrap}
+.badges button{font-family:var(--font-display);font-size:12px;line-height:18px;font-weight:700;padding:2px 8px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:transparent;color:var(--ink-muted);cursor:pointer;min-height:28px}
+.badges button:hover{background:var(--surface-sunken)}
+.badges button.on{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.cmp{width:100%;border-collapse:collapse;margin:var(--space-4) 0;font-size:16px;line-height:24px}
+.cmp th,.cmp td{text-align:left;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:var(--font-display);font-size:15px;border-bottom:2px solid var(--line-strong)}
+.cmp tbody th{font-family:var(--font-display);font-weight:700;color:var(--ink)}
+.cmp-wrap{overflow-x:auto}
+.split-row{display:grid;grid-template-columns:170px 1fr 92px;gap:var(--space-3);align-items:center;margin:var(--space-2) 0}
+@media (max-width:560px){.split-row{grid-template-columns:110px 1fr 76px;font-size:15px}}
+.split-bar{height:22px;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.split-bar i{display:block;height:100%;width:0;transition:width .15s}
+.split-total{font-family:var(--font-display);font-weight:700;font-size:19px;margin:var(--space-4) 0 var(--space-1)}
+.split-note{min-height:28px;font-weight:700}
+#chip2{width:100%;max-width:440px;display:block;margin:0 auto}
+.yi-sources{max-width:1020px;margin:var(--space-7) auto 0;padding:var(--space-5) 18px 0}
+
+</style>
+</head>
+<body>
+<a id="top"></a>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="#top">Brain Modulation for Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
+
+<header class="hud">
+  <h1>Inside the Apple Chips</h1>
+  <div class="xp" id="xp">0 XP</div>
+  <div class="badges" id="badges" aria-label="Badges"></div>
+</header>
+
+<nav class="map" id="map" aria-label="Levels">
+  <button data-l="1"><span class="num">1</span>Meet the chip</button>
+  <button data-l="2"><span class="num">2</span>The chip race</button>
+  <button data-l="3"><span class="num">3</span>Why a Neural Engine?</button>
+  <button data-l="4"><span class="num">4</span>AI brain types</button>
+  <button data-l="5"><span class="num">5</span>Your MacBook's M5</button>
+  <button data-l="6"><span class="num">6</span>Boss level</button>
+</nav>
+
+<figure class="yi-hero"><img src="img/hero.jpg" width="1600" height="800" alt="Two kids shrunk to the size of ants on a circuit board at dusk, the boy with a lantern pointing down a glowing avenue of copper traces toward a chip lit like a city, the girl crouching to touch a pulsing trace, the orange cat on a block beside them, a giant hand reaching in from the sky, and the laptop keyboard in the distance"></figure>
+
+<main>
+<!-- LEVEL 1 -->
+<section class="level" id="L1">
+  <h2>Meet your chip</h2>
+  <p class="lede">Your iPad runs on one chip called the A16. It holds almost 16 billion tiny switches called transistors, and they are organized into different kinds of brains. Each brain is built for a different kind of work.</p>
+  <div class="mission"><b>Mission:</b> Tap all three brains on the chip map to meet them. <span id="zoneCount" class="muted">(0 of 3)</span></div>
+  <div class="row">
+    <div>
+      <svg id="chip" viewBox="0 0 400 400" role="group" aria-label="Painted map of the A16 chip">
+        <image href="img/chip_base.png" x="0" y="0" width="400" height="400"/>
+        <g class="zone" data-z="cpu" tabindex="0" role="button" aria-label="CPU">
+          <image class="zhl" href="img/chip_h_cpu.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="76" y="76" width="118" height="118" rx="10"/>
+          <text x="135" y="186">CPU</text>
+        </g>
+        <g class="zone" data-z="gpu" tabindex="0" role="button" aria-label="GPU">
+          <image class="zhl" href="img/chip_h_gpu.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="206" y="76" width="118" height="118" rx="10"/>
+          <text x="265" y="188">GPU</text>
+        </g>
+        <g class="zone" data-z="npu" tabindex="0" role="button" aria-label="Neural Engine">
+          <image class="zhl" href="img/chip_h_npu.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="76" y="206" width="118" height="118" rx="10"/>
+          <text x="135" y="318">Neural Engine</text>
+        </g>
+        <g class="zone" data-z="other" tabindex="0" role="button" aria-label="Other parts">
+          <image class="zhl" href="img/chip_h_other.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="206" y="206" width="118" height="118" rx="10"/>
+          <text x="265" y="262">Other</text>
+          <text x="265" y="280">parts</text>
+        </g>
+      </svg>
+      <p class="small muted" style="text-align:center">A simplified map. On the real chip, the parts are shaped and placed differently.</p>
+    </div>
+    <div class="panel info" id="info" aria-live="polite">
+      
+      <h3>Tap a colored part of the chip</h3>
+      <p>Each part has its own job. Some parts are generalists. One part does only a single kind of math, and that math is what AI runs on.</p>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-goto="2">Next: The chip race</button></div>
+</section>
+
+<!-- LEVEL 2 -->
+<section class="level" id="L2">
+  <h2>The great chip race</h2>
+  <p class="lede">Give all three brains the same job and see who finishes first, and who uses the least battery.</p>
+  <div class="mission"><b>Missions</b>
+    <ul class="checklist">
+      <li data-ch="race-cpu">Find a job where the CPU wins.</li>
+      <li data-ch="race-gpu">Find a job where the GPU wins.</li>
+      <li data-ch="race-npu">Make the Neural Engine win.</li>
+      <li data-ch="race-small">Tricky one: make the CPU win the AI math race. (Hint: try the job size slider.)</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <b>Pick a chip</b>
+    <div class="seg" id="chipSeg">
+      <button data-chip="a16" aria-pressed="true">iPad: A16</button>
+      <button data-chip="m5" aria-pressed="false">MacBook Air: M5</button>
+    </div>
+    <b>Pick a job</b>
+    <div class="seg" id="jobSeg">
+      <button data-job="recipe" aria-pressed="false">Follow a recipe</button>
+      <button data-job="pixels" aria-pressed="true">Color pixels</button>
+      <button data-job="ai" aria-pressed="false">AI math</button>
+    </div>
+    <p id="jobBlurb" class="small"></p>
+    <label class="sl" for="jobSize">Job size <output id="jobSizeOut">200 tiles</output></label>
+    <input type="range" id="jobSize" min="8" max="400" step="8" value="200">
+    <div style="margin-top:12px"><button class="btn go" id="raceBtn">Start the race</button></div>
+    <div class="lanes">
+      <div class="lane" id="lane-cpu"><h4><span class="tag t-cpu">CPU</span> <span class="lab">5 chefs</span></h4><canvas></canvas><div class="stat"></div></div>
+      <div class="lane" id="lane-gpu"><h4><span class="tag t-gpu">GPU</span> <span class="lab">big crew</span></h4><canvas></canvas><div class="stat"></div></div>
+      <div class="lane" id="lane-npu"><h4><span class="tag t-npu">Neural Engine</span></h4><canvas></canvas><div class="stat"></div></div>
+    </div>
+    <p class="result" id="raceResult" aria-live="polite"></p>
+  </div>
+  <p class="small muted">The times and battery numbers are made up for the game, but who wins each race matches how real chips behave. Each brain needs a moment to get ready before it starts, so for tiny jobs that setup time matters.</p>
+  <div class="next"><button class="btn" data-goto="3">Next: Why a Neural Engine?</button></div>
+</section>
+
+<!-- LEVEL 3 -->
+<section class="level" id="L3">
+  <h2>Why build a Neural Engine?</h2>
+  <p class="lede">In 2017, Apple introduced Face ID on the iPhone X. The phone had to recognize its owner's face in a split second, even in the dark, every time someone picked it up.</p>
+  <p>Doing that much math on the CPU would be slow, and doing it on the GPU would use a lot of battery. So Apple added a brand new part to its A11 Bionic chip: the first Neural Engine. It had 2 cores and could do 600 billion operations every second. (An operation is one math step, like one multiply or one add.)</p>
+  <div class="timeline" aria-label="Neural Engine speed comparison">
+    <div class="col"><div class="bar" style="height:6px"></div><b>2017: A11</b>600 billion per second</div>
+    <div class="col"><div class="bar" style="height:170px"></div><b>Your A16</b>17 trillion per second</div>
+    <p class="small" style="align-self:center">Your iPad's Neural Engine has 16 cores and is about 28 times faster than the first one.</p>
+  </div>
+  <div class="cards3">
+    <div><b>Speed.</b> AI features have to answer right away, like when the camera keeps your face centered on a video call.</div>
+    <div><b>Battery.</b> A part built for one kind of math wastes less energy than a part built for everything.</div>
+    <div><b>Privacy.</b> When AI runs on the iPad itself, your photos and voice don't have to be sent to a far away computer.</div>
+  </div>
+
+  <figure class="yi-fig"><img src="img/neuron_tree.jpg" width="1600" height="800" alt="A neuron painted as a glowing tree at dusk: the cell body a lit trunk, dendrites branching upward with sparks at their tips, and one long axon running off to the right to touch a second, fainter neuron; two kids stand at its foot, the boy holding up a lantern and the girl with her hand on the trunk, the orange cat beside them"><figcaption>A real neuron, drawn as a tree. The branches take in signals, the glowing body adds them up, and the long axon passes the result on to the next neuron.</figcaption></figure>
+  <h3>So what is AI math? Build one neuron and find out.</h3>
+  <p>AI is built from tiny parts called neurons, named after the cells in your brain. A neuron looks at a few pieces of information, decides how much each one matters, adds everything up, and makes a choice. Here is a neuron deciding whether to go to the skate park.</p>
+  <div class="panel">
+    <svg id="neuron" viewBox="0 0 560 260" role="img" aria-label="A neuron with three inputs">
+      <line id="ln0" x1="112" y1="45" x2="318" y2="130" stroke-linecap="round"/>
+      <line id="ln1" x1="112" y1="130" x2="312" y2="130" stroke-linecap="round"/>
+      <line id="ln2" x1="112" y1="215" x2="318" y2="130" stroke-linecap="round"/>
+      <image href="img/in_sun.png" x="40" y="5" width="80" height="80"/>
+      <image href="img/in_friends.png" x="40" y="90" width="80" height="80"/>
+      <image href="img/in_books.png" x="40" y="175" width="80" height="80"/>
+      <text class="wt" id="wt0" x="200" y="72"></text>
+      <text class="wt" id="wt1" x="210" y="120"></text>
+      <text class="wt" id="wt2" x="200" y="200"></text>
+      <image id="nbody" href="img/neuron_body.png" x="305" y="75" width="110" height="110"/>
+      <text class="big" id="nscore" x="360" y="138">0</text>
+      <line x1="412" y1="130" x2="440" y2="130" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <text class="out" id="nout" x="498" y="138">GO</text>
+    </svg>
+    <div class="formula" id="formula"></div>
+    <div class="row">
+      <div>
+        <b>Today's inputs</b> <span class="small muted">(0 means no, 10 means totally yes)</span>
+        <label class="sl" for="in0">How sunny is it? <output id="in0o"></output></label>
+        <input type="range" id="in0" min="0" max="10" step="1" value="7">
+        <label class="sl" for="in1">Are friends going? <output id="in1o"></output></label>
+        <input type="range" id="in1" min="0" max="10" step="1" value="6">
+        <label class="sl" for="in2">Is homework done? <output id="in2o"></output></label>
+        <input type="range" id="in2" min="0" max="10" step="1" value="2">
+      </div>
+      <div>
+        <b>Weights: how much each one matters</b>
+        <label class="sl" for="w0">Sun weight <output id="w0o"></output></label>
+        <input type="range" id="w0" min="-3" max="3" step="0.5" value="2">
+        <label class="sl" for="w1">Friends weight <output id="w1o"></output></label>
+        <input type="range" id="w1" min="-3" max="3" step="0.5" value="2">
+        <label class="sl" for="w2">Homework weight <output id="w2o"></output></label>
+        <input type="range" id="w2" min="-3" max="3" step="0.5" value="0.5">
+      </div>
+    </div>
+    <p>Each input gets <b>multiplied</b> by its weight. Then the results get <b>added</b> together. If the total is 30 or more, the neuron says GO. That's all a neuron does: multiply and add. The Neural Engine is a machine built to do exactly this, trillions of times per second.</p>
+  </div>
+  <div class="mission"><b>Mission: Homework comes first.</b> Change only the three weights so the neuron says STAY HOME on Day A and GO on Day B. Hint: a weight can be negative, and a negative weight pushes toward STAY HOME.
+    <div class="days" style="margin-top:10px">
+      <div class="day" id="dayA"></div>
+      <div class="day" id="dayB"></div>
+    </div>
+  </div>
+
+  <h3>Now multiply that by billions</h3>
+  <p>Your neuron did 3 multiplies and 3 adds. A network that recognizes what is in a photo has millions of neurons and can need billions of operations for a single picture. Slide to see how long the Neural Engine takes.</p>
+  <div class="panel">
+    <label class="sl" for="ops">Number of operations <output id="opsOut"></output></label>
+    <input type="range" id="ops" min="3" max="13" step="1" value="9">
+    <p id="opsRes"></p>
+  </div>
+  <div class="next"><button class="btn" data-goto="4">Next: AI brain types</button></div>
+</section>
+
+<!-- LEVEL 4 -->
+<section class="level" id="L4">
+  <h2>AI brain types</h2>
+  <p class="lede">Every AI is built from neurons like the one you just tuned. What changes is how the neurons are wired together. Once a network has learned to do one job, like finding dogs in photos, people call it an AI model. Here are five famous wiring plans. Beat the challenge in each one.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="nn" aria-selected="true">Neural network</button>
+    <button role="tab" data-tab="cnn" aria-selected="false">CNN</button>
+    <button role="tab" data-tab="rnn" aria-selected="false">RNN</button>
+    <button role="tab" data-tab="tf" aria-selected="false">Transformer</button>
+    <button role="tab" data-tab="diff" aria-selected="false">Diffusion</button>
+  </div>
+
+  <div class="tabpane active" id="tab-nn">
+    <h3>Neural networks: learning from mistakes</h3>
+    <p>A neural network is layers of neurons connected together. The important part is that it learns. Nobody sets its weights by hand. It starts with random weights, makes a guess, checks the answer, and nudges each weight a tiny bit whenever it's wrong. Doing this over and over is called <b>training</b>.</p>
+    <p>This network has just one neuron, so it can draw one straight line. Its job is to sort the dots: teal circles on one side, pink triangles on the other.</p>
+    <div class="mission"><b>Mission:</b> Get every dot on the correct side. Move the sliders yourself, or press Train and watch the network learn.</div>
+    <div class="row">
+      <div class="cvwrap"><canvas id="nnCv"></canvas></div>
+      <div>
+        <label class="sl" for="nnTilt">Tilt the line <output id="nnTiltO"></output></label>
+        <input type="range" id="nnTilt" min="0" max="359" step="1" value="0">
+        <label class="sl" for="nnShift">Slide the line <output id="nnShiftO"></output></label>
+        <input type="range" id="nnShift" min="-100" max="100" step="1" value="0">
+        <p id="nnScore" style="font-weight:700;font-size:20px"></p>
+        <div class="seg"><button class="btn go" id="nnTrain">Train</button><button class="btn alt" id="nnNew">New dots</button></div>
+        <p class="small muted">Each time Train finds a dot on the wrong side, it nudges the tilt and slide a little toward fixing that dot. The tilt and slide are this neuron's weights.</p>
+      </div>
+    </div>
+    <p class="small"><b>Where you see it:</b> almost everywhere. Every model below is a neural network with a special wiring plan.</p>
+  </div>
+
+  <div class="tabpane" id="tab-cnn">
+    <h3>Convolutional networks (CNNs): picture detectives</h3>
+    <p>A CNN scans a picture with a small flashlight called a <b>filter</b>. The filter is a 3 by 3 square of numbers. At each spot it multiplies each of the 9 pixels by its number and adds them up. (Multiply and add again.) A big total means the filter found its pattern there.</p>
+    <p>Early layers find simple things like edges. Later layers combine edges into shapes, then shapes into eyes, wheels, letters, and dog ears.</p>
+    <div class="mission"><b>Mission:</b> Scan the whole picture with two different filters. Tap pixels on the left picture to draw your own.</div>
+    <b>Picture</b>
+    <div class="seg" id="cnnImg">
+      <button data-img="house" aria-pressed="true">House</button>
+      <button data-img="smile" aria-pressed="false">Smiley</button>
+      <button data-img="clear" aria-pressed="false">Blank</button>
+    </div>
+    <b>Filter</b>
+    <div class="seg" id="cnnFilt">
+      <button data-f="v" aria-pressed="true">Up and down edges</button>
+      <button data-f="h" aria-pressed="false">Side to side edges</button>
+      <button data-f="b" aria-pressed="false">Bright spots</button>
+    </div>
+    <div class="cnn-grid">
+      <div><canvas id="cnnIn" aria-label="Input picture"></canvas><p class="small muted" style="text-align:center">What the CNN sees</p></div>
+      <div><div class="filt" id="filtView"></div><p class="small muted" style="text-align:center;margin-top:6px">The filter<br>+ wants light<br>− wants dark</p></div>
+      <div><canvas id="cnnOut" aria-label="What the filter found"></canvas><p class="small muted" style="text-align:center">What the filter found</p></div>
+    </div>
+    <label class="sl" for="cnnScan">Move the flashlight <output id="cnnScanO"></output></label>
+    <input type="range" id="cnnScan" min="0" max="100" step="1" value="0">
+    <p id="cnnRead"></p>
+    <p class="small"><b>Where you see it:</b> searching Photos for "dog," Live Text spotting the letters in a picture, and the camera finding faces.</p>
+  </div>
+
+  <div class="tabpane" id="tab-rnn">
+    <h3>Recurrent networks (RNNs): the reader with a small backpack</h3>
+    <p>An RNN reads one word at a time and stuffs what it learned into a small memory backpack. The backpack is small, so as it reads new words, older words fade. Before 2017, many speech and translation systems worked this way.</p>
+    <div class="mission"><b>Mission:</b> Read the whole sentence and get the RNN to guess the last word correctly. Where did Maya grow up?</div>
+    <div class="words" id="rnnWords"></div>
+    <label class="sl" for="rnnPos">Read word by word <output id="rnnPosO"></output></label>
+    <input type="range" id="rnnPos" min="1" max="16" step="1" value="1">
+    <label class="sl" for="rnnMem">Backpack strength (how slowly memories fade) <output id="rnnMemO"></output></label>
+    <input type="range" id="rnnMem" min="50" max="98" step="1" value="75">
+    <p style="margin-bottom:4px"><b>How well it still remembers "France":</b></p>
+    <div class="meter"><i id="rnnMeter"></i></div>
+    <p id="rnnGuess" style="font-weight:700;font-size:20px"></p>
+  </div>
+
+  <div class="tabpane" id="tab-tf">
+    <h3>Transformers: the reader who can look back at every word</h3>
+    <p>In 2017, researchers at Google published a new design called the <b>transformer</b>. Instead of squeezing the past into a fading backpack, every word can look straight back at every earlier word and decide which ones matter. This looking back is called <b>attention</b>. Tap a word to see where it looks.</p>
+    <div class="words" id="tfWords"></div>
+    <div id="tfBars"></div>
+    <h3>Transformers write one word at a time</h3>
+    <p>A chatbot like ChatGPT or Claude is a giant transformer. It writes by guessing the next word, adding it, and guessing again. The <b>creativity</b> slider (engineers call it temperature) changes how often it picks less likely words. Since iOS 17, the autocorrect on your iPad's keyboard uses a small transformer too.</p>
+    <div class="mission"><b>Mission:</b> Get the model to pick "watermelon."</div>
+    <div class="sentence">For lunch today I want a big slice of <b id="tfPick">…</b></div>
+    <div class="probs panel" id="tfProbs"></div>
+    <label class="sl" for="tfTemp">Creativity <output id="tfTempO"></output></label>
+    <input type="range" id="tfTemp" min="10" max="300" step="10" value="100">
+    <div class="seg"><button class="btn go" id="tfGo">Let the model pick</button></div>
+    <p class="small muted">The chances here are made up. A real model chooses from tens of thousands of words and word pieces.</p>
+  </div>
+
+  <div class="tabpane" id="tab-diff">
+    <h3>Diffusion models: artists who start with static</h3>
+    <p>To make a picture, a diffusion model starts with pure random noise, like TV static. Then it cleans away a little noise at a time, step after step, until a picture appears. It learned how by practicing on millions of pictures: add noise to a real picture, then try to take it back out.</p>
+    <div class="mission"><b>Mission:</b> Guess the picture while the cleanup slider is at 30 or lower. Press New noise for a different mystery picture.</div>
+    <div class="row">
+      <div class="cvwrap"><canvas id="diffCv" aria-label="Noisy picture"></canvas></div>
+      <div>
+        <label class="sl" for="diffStep">Cleanup steps <output id="diffStepO"></output></label>
+        <input type="range" id="diffStep" min="0" max="50" step="1" value="0">
+        <div class="seg"><button class="btn alt" id="diffPlay">Watch it clean</button><button class="btn alt" id="diffNew">New noise</button></div>
+        <p><b>What is it?</b></p>
+        <div class="guess">
+          <button class="btn" data-g="rocket">Rocket</button>
+          <button class="btn" data-g="fish">Fish</button>
+          <button class="btn" data-g="tree">Tree</button>
+        </div>
+        <p id="diffMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="small muted">In this demo the computer secretly knows the answer picture. A real diffusion model has to figure out what the noise is hiding, using what it learned from practice. That's how image makers like Stable Diffusion create pictures from a text description.</p>
+    <p class="small"><b>Cousin: GANs.</b> Before diffusion took over, many AI image makers used GANs, short for generative adversarial networks. Two networks play a game: one makes fake pictures and the other tries to catch the fakes. Each one improves by trying to beat the other.</p>
+  </div>
+  <div class="next"><button class="btn" data-goto="5">Next: Your MacBook's M5</button></div>
+</section>
+
+<!-- LEVEL 5: M5 -->
+<section class="level" id="L5">
+  <h2>Meet your MacBook's M5</h2>
+  <p class="lede">Your MacBook Air runs on the M5, a chip Apple introduced in October 2025. It has the same three brains as your iPad's A16, with more cores in most of them, and Apple put small AI math machines inside every GPU core.</p>
+  <div class="mission"><b>Missions</b>
+    <ul class="checklist">
+      <li data-ch="m5-map">Flip the map to the M5 and tap all three brains.</li>
+      <li data-ch="race-m5">Go back to the chip race, pick the M5, and find who wins the AI math race now.</li>
+      <li data-ch="split-fast">Spread the AI work so the job finishes as fast as possible.</li>
+      <li data-ch="split-battery">Battery saver: finish in 20 seconds or less while using the least battery you can.</li>
+    </ul>
+  </div>
+  <div class="seg" id="mapSeg">
+    <button data-chip="a16" aria-pressed="false">iPad: A16</button>
+    <button data-chip="m5" aria-pressed="true">MacBook Air: M5</button>
+  </div>
+  <div class="row">
+    <div>
+      <svg id="chip2" viewBox="0 0 400 400" role="group" aria-label="Painted map of the M5 chip">
+        <image id="chip2img" href="img/chip_m5_base.png" x="0" y="0" width="400" height="400"/>
+        <g class="zone z2" data-z="cpu" tabindex="0" role="button" aria-label="CPU">
+          <image class="zhl" href="img/chip_h_cpu.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="76" y="76" width="118" height="118" rx="10"/>
+          <text x="135" y="140">CPU</text>
+        </g>
+        <g class="zone z2" data-z="gpu" tabindex="0" role="button" aria-label="GPU">
+          <image class="zhl" href="img/chip_h_gpu.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="206" y="76" width="118" height="118" rx="10"/>
+          <text x="265" y="140">GPU</text>
+        </g>
+        <g class="zone z2" data-z="npu" tabindex="0" role="button" aria-label="Neural Engine">
+          <image class="zhl" href="img/chip_h_npu.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="76" y="206" width="118" height="118" rx="10"/>
+          <text x="135" y="318">Neural Engine</text>
+        </g>
+        <g class="zone z2" data-z="other" tabindex="0" role="button" aria-label="Other parts">
+          <image class="zhl" href="img/chip_h_other.png" x="0" y="0" width="400" height="400"/>
+          <rect class="zbg" x="206" y="206" width="118" height="118" rx="10"/>
+          <text x="265" y="262">Other</text>
+          <text x="265" y="280">parts</text>
+        </g>
+      </svg>
+      <p class="small muted" style="text-align:center" id="chip2cap">A simplified map of the M5. The gold squares in the GPU are the Neural Accelerators.</p>
+    </div>
+    <div class="panel info" id="info2" aria-live="polite">
+      <h3>Tap a part of the M5</h3>
+      <p>Then flip to the A16 and compare. The biggest change is hiding inside the GPU.</p>
+    </div>
+  </div>
+
+  <h3>Side by side</h3>
+  <div class="cmp-wrap"><table class="cmp">
+    <thead><tr><th></th><th>Your iPad (A16)</th><th>Your MacBook Air (M5)</th></tr></thead>
+    <tbody>
+      <tr><th>CPU cores</th><td>5</td><td>10: 4 fast performance cores and 6 battery saving efficiency cores</td></tr>
+      <tr><th>GPU cores</th><td>4</td><td>8 or 10, depending on the model</td></tr>
+      <tr><th>AI helpers inside the GPU</th><td>None</td><td>One Neural Accelerator in every GPU core</td></tr>
+      <tr><th>Neural Engine cores</th><td>16</td><td>16</td></tr>
+      <tr><th>Neural Engine speed</th><td>17 trillion operations per second</td><td>Faster than the M4's, says Apple, which has not published a number</td></tr>
+      <tr><th>Apple Intelligence</th><td>Not supported</td><td>Supported</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">To see how many GPU cores your MacBook has, hold the Option key, open the Apple menu, choose System Information, and click Graphics/Displays.</p>
+
+  <h3>Why put AI math inside the GPU?</h3>
+  <p>The Neural Engine uses the least battery for AI, and it has 16 cores on both of your devices. The GPU already had a big crew of cooks working at the same time, and Macs with bigger chips get even bigger GPU crews. Once every GPU core has its own Neural Accelerator, a chip with more GPU cores also does more AI math. Apple says the M5's GPU can do more than 4 times as much AI math as the GPU in the M4, the chip that came before it.</p>
+  <p>The biggest AI jobs need that power. A chatbot running on the laptop itself, or an app that paints a picture from a sentence using a diffusion model like the one you met in Level 4, has to do enormous piles of multiply and add. Apple names apps like Draw Things, which makes pictures, and LM Studio, which runs chatbots, as jobs that get faster on the M5.</p>
+  <details class="yi-more"><summary><span class="yi-more-kicker">Go further</span>What a Neural Accelerator actually does</summary>
+    <div class="yi-more-body">
+      <p>Your skate park neuron had 3 inputs and 3 weights. Now picture 4 neurons all looking at the same 3 inputs. That is 12 weights, and you can write them as a grid of numbers with 4 rows and 3 columns. Running the inputs through every row of the grid at once is called <b>matrix multiplication</b> (a matrix is a grid of numbers).</p>
+      <p>A Neural Accelerator is built to do matrix multiplication and nothing else. Apple's engineers say a chatbot can need hundreds of these grid multiplications to write a single word, and each grid can hold millions of numbers.</p>
+    </div>
+  </details>
+
+  <div class="yi-bench">
+    <h3>Spread the AI work</h3>
+    <p>On the M5, Apple's software can split one big AI job between the Neural Engine and the GPU's Neural Accelerators, and both work at the same time. The GPU side gets through big jobs faster. The Neural Engine side uses less battery. Slide to choose how much of the job goes to the Neural Engine.</p>
+    <label class="sl" for="split">Share of the job on the Neural Engine <output id="splitO"></output></label>
+    <input type="range" id="split" min="0" max="100" step="5" value="100">
+    <div class="split-row"><span>Neural Engine</span><div class="split-bar"><i id="barN" style="background:var(--npu)"></i></div><span id="tN"></span></div>
+    <div class="split-row"><span>GPU accelerators</span><div class="split-bar"><i id="barG" style="background:var(--gpu)"></i></div><span id="tG"></span></div>
+    <p class="split-total" id="splitTotal"></p>
+    <div class="split-row"><span>Battery used</span><div class="split-bar"><i id="barE" style="background:var(--spark)"></i></div><span id="tE"></span></div>
+    <p class="split-note" id="splitNote" aria-live="polite"></p>
+    <p class="cap">The job is finished when the slower side finishes. The seconds and battery numbers are made up for the game. The trade between speed and battery is real.</p>
+  </div>
+  <div class="next"><button class="btn" data-goto="6">Next: Boss level</button></div>
+</section>
+
+<!-- LEVEL 6 -->
+<section class="level" id="L6">
+  <h2>Boss level: who does the job?</h2>
+  <p class="lede">For each job, pick the brain that does the heavy lifting. Score 9 or more out of 11 to earn the Chip Master crown.</p>
+  <p class="score" id="bossScore"></p>
+  <div class="tasks" id="tasks"></div>
+  <p id="bossEnd" style="font-weight:700;font-size:20px" aria-live="polite"></p>
+  <div class="seg"><button class="btn alt" id="bossAgain">Play again</button></div>
+  <p class="small muted">On a real iPad or Mac the three brains team up and pass work back and forth. These answers name the one doing most of the work.</p>
+</section>
+
+<section id="quiz" class="quizsec">
+  <h2>Twenty questions</h2>
+  <div id="quizbox"></div>
+</section>
+</main>
+
+<section class="yi-sources" aria-labelledby="srcH">
+  <h2 id="srcH">Sources</h2>
+  <ol>
+    <li>Apple. iPad (A16) technical specifications. <a href="https://support.apple.com/en-us/122240">support.apple.com/en-us/122240</a></li>
+    <li>Apple Newsroom. Apple unleashes M5, the next big leap in AI performance for Apple silicon. October 15, 2025. <a href="https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/">apple.com/newsroom</a></li>
+    <li>Apple Developer. Accelerate machine learning with the M5 and A19 GPUs (tech talk). <a href="https://developer.apple.com/videos/play/tech-talks/111432/">developer.apple.com</a></li>
+    <li>TidBITS. MacBook Air gets M5, MacBook Pro gains M5 Pro and M5 Max. March 3, 2026. <a href="https://tidbits.com/2026/03/03/macbook-air-gets-m5-macbook-pro-gains-m5-pro-and-m5-max/">tidbits.com</a></li>
+  </ol>
+</section>
+
+<footer><button id="reset">Reset my progress</button></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const KEY='a16-quest-v1';
+let S={xp:0,done:{},badges:{},level:1};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- toast + XP + badges ---------- */
+const tq=[]; let tBusy=false;
+function toast(msg){tq.push(msg); if(!tBusy) nextToast();}
+function nextToast(){const m=tq.shift(); if(!m){tBusy=false;return;} tBusy=true; const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>{t.classList.remove('show'); setTimeout(nextToast,400);},2200);}
+const BADGES=[
+ {id:'b1',icon:'',name:'Chip Explorer',need:['zones']},
+ {id:'b2',icon:'',name:'Race Champ',need:['race-cpu','race-gpu','race-npu','race-small']},
+ {id:'b3',icon:'',name:'Neuron Tuner',need:['neuron']},
+ {id:'b4',icon:'',name:'Brain Builder',need:['nn','cnn','rnn','tf','diff']},
+ {id:'b6',icon:'',name:'M5 Explorer',need:['m5-map','race-m5','split-fast','split-battery']},
+ {id:'b5',icon:'',name:'Chip Master',need:['boss']}
+];
+function award(id,xp,msg){
+  if(S.done[id]) return false;
+  S.done[id]=true; S.xp+=xp; toast('+'+xp+' XP. '+msg);
+  BADGES.forEach(b=>{ if(!S.badges[b.id] && b.need.every(n=>S.done[n])){ S.badges[b.id]=true; S.xp+=100; toast('Badge unlocked: '+b.name+'. +100 XP'); }});
+  save(); hud(); return true;
+}
+function hud(){
+  $('#xp').textContent=''+S.xp+' XP';
+  $('#badges').innerHTML=BADGES.map((b,i)=>'<button type="button" data-lv="'+(i+1)+'" class="'+(S.badges[b.id]?'on':'')+'" aria-label="'+b.name+' badge, '+(S.badges[b.id]?'earned':'not yet earned')+'. Go to level '+(i+1)+'">'+b.name+'</button>').join('');
+  $$('#badges button').forEach(x=>x.addEventListener('click',()=>{const lv=+x.dataset.lv; show(lv); const b=BADGES[lv-1]; const left=b.need.filter(n=>!S.done[n]).length; toast(S.badges[b.id]?b.name+' badge earned.':b.name+': '+left+' mission'+(left===1?'':'s')+' left on this level.');}));
+  $$('#map button').forEach((btn,i)=>btn.classList.toggle('won',!!S.badges[BADGES[i].id]));
+  $$('[data-ch]').forEach(li=>li.classList.toggle('done',!!S.done[li.dataset.ch]));
+  $$('#tabs button').forEach(b=>b.classList.toggle('won',!!S.done[b.dataset.tab]));
+}
+
+/* ---------- canvas helper ---------- */
+function fit(cv,aspect){
+  const w=cv.clientWidth; if(!w) return null;
+  const h=Math.round(w*aspect), r=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px';}
+  const ctx=cv.getContext('2d'); ctx.setTransform(r,0,0,r,0,0); ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+
+/* ---------- navigation ---------- */
+function show(l){
+  S.level=l; save();
+  $$('.level').forEach(s=>s.classList.toggle('active',s.id==='L'+l));
+  $$('#map button').forEach(b=>b.classList.toggle('active',+b.dataset.l===l));
+  window.scrollTo({top:0});
+  requestAnimationFrame(redrawAll);
+}
+$$('#map button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.l)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.goto)));
+
+/* ---------- LEVEL 1: chip map ---------- */
+(function(){
+  const pins=document.createElement('g'); let s='';
+  for(let i=0;i<13;i++){const p=52+i*23.5;
+    s+='<rect x="'+p+'" y="16" width="10" height="20" rx="2" fill="var(--gold)"/><rect x="'+p+'" y="364" width="10" height="20" rx="2" fill="var(--gold)"/>';
+    s+='<rect x="16" y="'+p+'" width="20" height="10" rx="2" fill="var(--gold)"/><rect x="364" y="'+p+'" width="20" height="10" rx="2" fill="var(--gold)"/>';}
+  pins.innerHTML=s;
+  let c=''; for(let r=0;r<4;r++)for(let k=0;k<4;k++) c+='<rect class="core" x="'+(87+k*25)+'" y="'+(216+r*21)+'" width="20" height="16" rx="3"/>';
+  
+})();
+const ZONES={
+ cpu:{emoji:'',title:'CPU: the head chef',html:'<p>CPU stands for <b>Central Processing Unit</b>. Think of a head chef who can cook any recipe you hand them. The chef reads each step, makes decisions ("if the sauce is too thick, add water"), and switches jobs in a flash.</p><p>Your iPad\'s CPU has <b>5 cores</b>, which means 5 chefs. Some are fast chefs for hard jobs and some are thrifty chefs that save battery.</p><div class="goodbad"><div><b>Great at:</b> running apps, following instructions, making decisions.</div><div><b>Not great at:</b> millions of tiny jobs at the same time.</div></div>'},
+ gpu:{emoji:'',title:'GPU: the kitchen crew',html:'<p>GPU stands for <b>Graphics Processing Unit</b>. Your screen has about 3.9 million pixels (2360 across and 1640 down). In a game, every one of them needs a new color many times a second. One chef could never keep up.</p><p>So the GPU is a huge crew of simple cooks who all work at the same time. Your iPad\'s GPU has <b>4 cores</b>, and each core is packed with many small calculators.</p><div class="goodbad"><div><b>Great at:</b> graphics, games, video effects.</div><div><b>Not great at:</b> jobs where every step has to wait for the one before it.</div></div>'},
+ npu:{emoji:'',title:'Neural Engine: the pizza machine',html:'<p>NPU stands for <b>Neural Processing Unit</b>. Apple calls its NPU the <b>Neural Engine</b>. Picture a machine that only makes pizza. It can\'t make soup or cookies, but it makes pizza faster and cheaper than any chef.</p><p>The Neural Engine does only one kind of math: <b>multiply and add</b>. That happens to be the math AI runs on. Your iPad\'s Neural Engine has <b>16 cores</b> and can do up to <b>17 trillion</b> operations every second. An operation is one math step, like one multiply or one add.</p><div class="goodbad"><div><b>Great at:</b> recognizing faces, objects, words, and handwriting.</div><div><b>Not great at:</b> anything that isn\'t AI math.</div></div>'},
+ other:{emoji:'',title:'Other parts',html:'<p>The chip also has helpers for things like playing video, keeping your data secure, and holding information close by so the three brains don\'t have to wait for it. They matter, but they aren\'t the stars of this game.</p>'}
+};
+function pickZone(z){
+  const d=ZONES[z]; $('#info').innerHTML='<h3>'+d.title+'</h3>'+d.html;
+  $$('.zone').forEach(g=>g.classList.toggle('sel',g.dataset.z===z));
+  if(z!=='other'){ S.seen=S.seen||{}; S.seen[z]=true; save(); }
+  markZones();
+  const n=Object.keys(S.seen||{}).length;
+  if(n>=3) award('zones',50,'You met all three brains.');
+}
+function markZones(){ const seen=S.seen||{}; $$('.zone').forEach(g=>g.classList.toggle('seen',!!seen[g.dataset.z])); $('#zoneCount').textContent='('+Math.min(3,Object.keys(seen).length)+' of 3)'; }
+$$('.zone').forEach(g=>{g.addEventListener('click',()=>pickZone(g.dataset.z)); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickZone(g.dataset.z);}});});
+
+/* ---------- LEVEL 2: race ---------- */
+const JOBS={
+ recipe:{blurb:'Every step depends on the step before it, like "if the dough is sticky, add flour, then knead." Nothing can happen at the same time, so extra helpers can\'t help.',
+   chips:{cpu:{w:1,t:1,s:0,p:3},gpu:{w:1,t:4,s:4,p:6},npu:null},why:'Only one step can happen at a time, and the CPU has the fastest single worker.'},
+ pixels:{blurb:'Every tile gets its own color, and no tile has to wait for any other tile. Lots of helpers can all work at once.',
+   chips:{cpu:{w:5,t:1,s:0,p:3},gpu:{w:128,t:1,s:4,p:6},npu:null},why:'Coloring pixels is the GPU\'s home turf: a giant crew working all at once.'},
+ ai:{blurb:'Huge piles of multiply and add problems: the math inside every AI. Each tile is a stack of multiplies and adds.',
+   chips:{cpu:{w:5,t:1,s:0,p:3},gpu:{w:128,t:2,s:8,p:6},npu:{w:256,t:1,s:8,p:2}},why:''}
+};
+const JOBS_M5={
+ recipe:{cpu:{w:1,t:1,s:0,p:3},gpu:{w:1,t:4,s:4,p:6},npu:null},
+ pixels:{cpu:{w:10,t:1,s:0,p:3},gpu:{w:320,t:1,s:4,p:6},npu:null},
+ ai:{cpu:{w:10,t:1,s:0,p:3},gpu:{w:512,t:1,s:5,p:5},npu:{w:256,t:1,s:8,p:2}}
+};
+const NAMES={cpu:'CPU',gpu:'GPU',npu:'Neural Engine'};
+let raceJob='pixels', raceN=200, running=false, raceChip='a16';
+function chipsFor(j){return raceChip==='m5'?JOBS_M5[j]:JOBS[j].chips;}
+function setRaceChip(c){ if(running) return; raceChip=c; $$('#chipSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.chip===c));
+  $('#lane-cpu .lab').textContent=c==='m5'?'10 chefs':'5 chefs';
+  $('#lane-gpu .lab').textContent=c==='m5'?'bigger crew with AI helpers':'big crew'; resetRace(); }
+const lanes={}; ['cpu','gpu','npu'].forEach(k=>{const el=$('#lane-'+k); lanes[k]={el,cv:el.querySelector('canvas'),stat:el.querySelector('.stat'),filled:0,phase:'idle',na:false};});
+function drawLane(k){
+  const L=lanes[k]; const f=fit(L.cv,0.6); if(!f) return; const {ctx,w,h}=f;
+  if(L.na){ctx.fillStyle=css('--muted');ctx.font='600 16px "Atkinson Hyperlegible", sans-serif';ctx.textAlign='center';ctx.fillText('Not built for this job',w/2,h/2);ctx.font='28px sans-serif';ctx.fillText('',w/2,h/2-30);return;}
+  const n=raceN, cols=Math.ceil(Math.sqrt(n*w/h)), rows=Math.ceil(n/cols), cs=Math.min(w/cols,h/rows);
+  const ox=(w-cols*cs)/2, oy=(h-rows*cs)/2, pad=cs>7?1:.5, col=css('--'+k), off=css('--line');
+  for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols; ctx.fillStyle=i<L.filled?col:off; ctx.fillRect(ox+c*cs+pad,oy+r*cs+pad,cs-2*pad,cs-2*pad);}
+  if(L.phase==='setup'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.font='700 16px "Atkinson Hyperlegible", sans-serif';ctx.textAlign='center';ctx.fillText('Getting ready…',w/2,h/2+5);}
+}
+function setJob(j){raceJob=j; $$('#jobSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.job===j)); $('#jobBlurb').textContent=JOBS[j].blurb; resetRace();}
+function resetRace(){ if(running) return; const ch=chipsFor(raceJob); ['cpu','gpu','npu'].forEach(k=>{const L=lanes[k]; L.na=!ch[k]; L.filled=0; L.phase='idle'; L.el.classList.remove('win'); L.stat.innerHTML=L.na?'':'time: 0<br>battery used: 0<div class="bat"><i></i></div>'; drawLane(k);}); $('#raceResult').textContent=''; }
+$$('#jobSeg button').forEach(b=>b.addEventListener('click',()=>setJob(b.dataset.job)));
+$$('#chipSeg button').forEach(b=>b.addEventListener('click',()=>setRaceChip(b.dataset.chip)));
+$('#jobSize').addEventListener('input',e=>{raceN=+e.target.value; $('#jobSizeOut').textContent=raceN+' tiles'; resetRace();});
+$('#raceBtn').addEventListener('click',()=>{
+  if(running) return; resetRace(); running=true; $('#raceBtn').disabled=true;
+  const job=JOBS[raceJob], CH=chipsFor(raceJob), n=raceN, T={}, keys=['cpu','gpu','npu'];
+  keys.forEach(k=>{const c=CH[k]; if(c) T[k]=c.s+Math.ceil(n/c.w)*c.t;});
+  const act=keys.filter(k=>T[k]!=null), maxT=Math.max(...act.map(k=>T[k])), maxE=Math.max(...act.map(k=>CH[k].p*T[k]));
+  const msPer=4500/maxT, t0=performance.now();
+  function frame(now){
+    const tau=(now-t0)/msPer; let all=true;
+    act.forEach(k=>{const c=CH[k],L=lanes[k],tt=Math.min(tau,T[k]); if(tau<T[k]) all=false;
+      L.phase=tt<c.s?'setup':'run'; L.filled=tau>=T[k]?n:(tt<=c.s?0:Math.min(n,Math.floor((tt-c.s)/c.t*c.w)));
+      const E=c.p*tt; L.stat.innerHTML='time: '+Math.round(tt)+'<br>battery used: '+Math.round(E)+'<div class="bat"><i style="width:'+(E/maxE*100)+'%"></i></div>'; drawLane(k);});
+    if(!all) requestAnimationFrame(frame); else finish();
+  }
+  function finish(){
+    running=false; $('#raceBtn').disabled=false;
+    const sorted=act.slice().sort((a,b)=>T[a]-T[b]); const win=sorted[0]; const tie=sorted[1]&&T[sorted[1]]===T[win];
+    const leastE=act.slice().sort((a,b)=>CH[a].p*T[a]-CH[b].p*T[b])[0];
+    lanes[win].el.classList.add('win');
+    let why=job.why;
+    if(raceJob==='ai') why = win==='cpu' ? 'The job was so small that the CPU finished before the others were even ready.' : win==='gpu' ? 'On the M5, every GPU core has a Neural Accelerator, so the GPU wins big AI jobs. The Neural Engine still uses less battery.' : 'The Neural Engine is built for exactly this math, so it is fast and sips battery.';
+    $('#raceResult').textContent=(tie?'It\'s a tie. ':NAMES[win]+' wins. ')+why+' Least battery: '+NAMES[leastE]+'.';
+    if(!tie){
+      if(win==='cpu') award('race-cpu',25,'The CPU won a race.');
+      if(win==='gpu') award('race-gpu',25,'The GPU won a race.');
+      if(win==='npu') award('race-npu',25,'The Neural Engine won.');
+      if(win==='cpu'&&raceJob==='ai') award('race-small',50,'Small jobs stay on the CPU.');
+      if(win==='gpu'&&raceJob==='ai'&&raceChip==='m5') award('race-m5',50,'The M5 GPU and its Neural Accelerators won.');
+    }
+  }
+  requestAnimationFrame(frame);
+});
+
+/* ---------- LEVEL 3: neuron ---------- */
+const DAYS=[{id:'dayA',name:'Day A',v:[9,9,0],want:false},{id:'dayB',name:'Day B',v:[3,5,10],want:true}];
+function neuron(){
+  const inp=[0,1,2].map(i=>+$('#in'+i).value), w=[0,1,2].map(i=>+$('#w'+i).value);
+  inp.forEach((v,i)=>$('#in'+i+'o').textContent=v); w.forEach((v,i)=>$('#w'+i+'o').textContent=v);
+  const score=inp.reduce((a,v,i)=>a+v*w[i],0), go=score>=30;
+  const pos=css('--npu'), neg=css('--gpu'), off=css('--line');
+  w.forEach((v,i)=>{const ln=$('#ln'+i); ln.setAttribute('stroke',v>0?pos:v<0?neg:off); ln.setAttribute('stroke-width',2+Math.abs(v)*3.2); ln.setAttribute('opacity',.3+.7*inp[i]/10); $('#wt'+i).textContent='× '+v;});
+  $('#nscore').textContent=+score.toFixed(1);
+  $('#nbody').setAttribute('href',go?'img/neuron_body.png':'img/neuron_body_neg.png');
+  const o=$('#nout'); o.textContent=go?'GO ':'STAY '; o.setAttribute('fill',go?pos:neg);
+  const E=['','',''];
+  $('#formula').textContent=inp.map((v,i)=>E[i]+' '+v+' × '+w[i]).join('  +  ')+'  =  '+(+score.toFixed(1))+'   →   '+(go?'GO':'STAY HOME');
+  let ok=0;
+  DAYS.forEach(d=>{const s=d.v.reduce((a,v,i)=>a+v*w[i],0), g=s>=30, good=g===d.want; if(good) ok++;
+    const el=$('#'+d.id); el.classList.toggle('ok',good);
+    el.innerHTML='<b>'+d.name+'</b>: sun '+d.v[0]+', friends '+d.v[1]+', homework '+d.v[2]+'<br>Should say <b>'+(d.want?'GO':'STAY HOME')+'</b>. Your neuron says <b>'+(g?'GO':'STAY HOME')+'</b> ('+(+s.toFixed(1))+') '+(good?'right':'wrong');});
+  if(ok===2) award('neuron',75,'Homework comes first. Neuron tuned.');
+}
+[0,1,2].forEach(i=>{$('#in'+i).addEventListener('input',neuron); $('#w'+i).addEventListener('input',neuron);});
+const BIG=['one','ten','a hundred','a thousand','ten thousand','a hundred thousand','a million','ten million','a hundred million','a billion','ten billion','a hundred billion','a trillion','ten trillion'];
+function fmtT(s){
+  const r=x=>Number(x.toPrecision(2)).toLocaleString();
+  if(s>=1) return r(s)+' seconds';
+  if(s>=1e-3) return r(s*1e3)+' thousandths of a second';
+  if(s>=1e-6) return r(s*1e6)+' millionths of a second';
+  if(s>=1e-9) return r(s*1e9)+' billionths of a second';
+  return 'less than a billionth of a second';
+}
+function ops(){const e=+$('#ops').value, n=Math.pow(10,e); $('#opsOut').textContent=BIG[e];
+  $('#opsRes').innerHTML='Your iPad\'s Neural Engine (17 trillion per second): <b>'+fmtT(n/17e12)+'</b><br>The first Neural Engine from 2017 (600 billion per second): <b>'+fmtT(n/6e11)+'</b>';}
+$('#ops').addEventListener('input',ops);
+
+/* ---------- LEVEL 4: tabs ---------- */
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b)); $$('.tabpane').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab)); requestAnimationFrame(redrawAll);}));
+
+/* NN */
+let nnPts=[], nn={th:0,b:0}, training=false;
+function nnNew(){
+  const a=Math.random()*Math.PI*2, bb=(Math.random()-.5)*.5, u=[Math.cos(a),Math.sin(a)]; nnPts=[];
+  while(nnPts.length<30){const x=Math.random()*1.8-.9,y=Math.random()*1.8-.9,d=x*u[0]+y*u[1]-bb; if(Math.abs(d)<.14) continue; nnPts.push({x,y,l:d>0?1:-1});}
+  nn.th=a+2.2; nn.b=0; syncNN(); drawNN();
+}
+function side(p){const d=p.x*Math.cos(nn.th)+p.y*Math.sin(nn.th)-nn.b; return d>=0?1:-1;}
+function syncNN(){let deg=Math.round(((nn.th*180/Math.PI)%360+360)%360); $('#nnTilt').value=deg; $('#nnShift').value=Math.round(nn.b*100); $('#nnTiltO').textContent=deg+'°'; $('#nnShiftO').textContent=Math.round(nn.b*100);}
+function drawNN(){
+  const f=fit($('#nnCv'),1); if(!f) return; const {ctx,w}=f, X=x=>(x+1)/2*w, Y=y=>(1-y)/2*w;
+  const P=css('--npu'), N=css('--gpu');
+  ctx.fillStyle=css('--soft'); ctx.fillRect(0,0,w,w);
+  const g=24; for(let i=0;i<g;i++)for(let j=0;j<g;j++){const x=-1+(i+.5)*2/g,y=1-(j+.5)*2/g; ctx.globalAlpha=.14; ctx.fillStyle=side({x,y})>0?P:N; ctx.fillRect(i*w/g,j*w/g,w/g+1,w/g+1);} ctx.globalAlpha=1;
+  const c=Math.cos(nn.th),s=Math.sin(nn.th),cx=nn.b*c,cy=nn.b*s;
+  ctx.strokeStyle=css('--ink'); ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(X(cx-3*s),Y(cy+3*c)); ctx.lineTo(X(cx+3*s),Y(cy-3*c)); ctx.stroke();
+  let right=0;
+  nnPts.forEach(p=>{const ok=side(p)===p.l; if(ok) right++; const px=X(p.x),py=Y(p.y);
+    if(!ok){ctx.strokeStyle=css('--gold');ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,14,0,7);ctx.stroke();}
+    ctx.fillStyle=p.l>0?P:N; ctx.beginPath();
+    if(p.l>0) ctx.arc(px,py,8,0,7); else {ctx.moveTo(px,py-9);ctx.lineTo(px+9,py+7);ctx.lineTo(px-9,py+7);ctx.closePath();}
+    ctx.fill();});
+  $('#nnScore').textContent=right+' of '+nnPts.length+' dots sorted correctly'+(right===nnPts.length?' ':'');
+  if(right===nnPts.length && !training) award('nn',50,'Every dot sorted.');
+  return right;
+}
+$('#nnTilt').addEventListener('input',e=>{nn.th=+e.target.value*Math.PI/180; $('#nnTiltO').textContent=e.target.value+'°'; drawNN();});
+$('#nnShift').addEventListener('input',e=>{nn.b=+e.target.value/100; $('#nnShiftO').textContent=e.target.value; drawNN();});
+$('#nnNew').addEventListener('click',()=>{if(!training) nnNew();});
+$('#nnTrain').addEventListener('click',()=>{
+  if(training) return; training=true; $('#nnTrain').disabled=true;
+  let w1=Math.cos(nn.th),w2=Math.sin(nn.th),w0=-nn.b, rounds=0;
+  (function step(){
+    let wrong=0;
+    nnPts.forEach(p=>{const d=w1*p.x+w2*p.y+w0, pr=d>=0?1:-1; if(pr!==p.l){wrong++; w1+=.08*p.l*p.x; w2+=.08*p.l*p.y; w0+=.08*p.l;}});
+    const m=Math.hypot(w1,w2)||1; nn.th=Math.atan2(w2,w1); nn.b=-w0/m; syncNN(); const r=drawNN(); rounds++;
+    if(r<nnPts.length && rounds<300) setTimeout(step,120); else {training=false; $('#nnTrain').disabled=false; if(drawNN()===nnPts.length) award('nn',50,'Your network learned to sort the dots.');}
+  })();
+});
+
+/* CNN */
+const IMGS={
+ house:["............","......#.....",".....###....","....#####...","...#######..","..#########.","...#.....#..","...#.##..#..","...#.##..#..","...#.....#..","...#######..","............"],
+ smile:["............","...######...","..#......#..",".#........#.",".#..#..#..#.",".#........#.",".#.#....#.#.",".#..####..#.",".#........#.","..#......#..","...######...","............"],
+ clear:Array(12).fill("............")
+};
+const FILT={v:[[-1,0,1],[-1,0,1],[-1,0,1]],h:[[-1,-1,-1],[0,0,0],[1,1,1]],b:[[0,1,0],[1,1,1],[0,1,0]]};
+const FMAX={v:3,h:3,b:5};
+let cnnPix=[], cnnF='v', scanned={};
+function loadImg(k){cnnPix=IMGS[k].map(r=>r.split('').map(ch=>ch==='#'?1:0)); $$('#cnnImg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.img===k)); drawCNN();}
+function conv(r,c){const F=FILT[cnnF]; let s=0; for(let i=0;i<3;i++)for(let j=0;j<3;j++) s+=F[i][j]*cnnPix[r+i][c+j]; return Math.max(0,Math.min(1,Math.abs(s)/FMAX[cnnF]));}
+function drawFilt(){$('#filtView').innerHTML=FILT[cnnF].flat().map(v=>'<span style="background:'+(v>0?'var(--npu)':v<0?'var(--gpu)':'var(--line)')+'">'+(v>0?'+':v<0?'−':'')+'</span>').join('');}
+function drawCNN(){
+  const k=+$('#cnnScan').value; $('#cnnScanO').textContent=k+' of 100 spots';
+  const a=fit($('#cnnIn'),1); if(a){const {ctx,w}=a, cs=w/12;
+    for(let r=0;r<12;r++)for(let c=0;c<12;c++){ctx.fillStyle=cnnPix[r][c]?css('--ink'):css('--soft'); ctx.fillRect(c*cs+.5,r*cs+.5,cs-1,cs-1);}
+    if(k>0){const i=k-1,r=Math.floor(i/10),c=i%10; ctx.strokeStyle=css('--gold'); ctx.lineWidth=4; ctx.strokeRect(c*cs+2,r*cs+2,cs*3-4,cs*3-4); ctx.fillStyle='rgba(242,193,78,.18)'; ctx.fillRect(c*cs,r*cs,cs*3,cs*3);}}
+  const b=fit($('#cnnOut'),1); if(b){const {ctx,w}=b, cs=w/10;
+    for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10; ctx.fillStyle=css('--soft'); ctx.fillRect(c*cs+.5,r*cs+.5,cs-1,cs-1);
+      if(i<k){ctx.globalAlpha=conv(r,c); ctx.fillStyle=css('--npu'); ctx.fillRect(c*cs+.5,r*cs+.5,cs-1,cs-1); ctx.globalAlpha=1;}
+      if(i===k-1){ctx.strokeStyle=css('--gold');ctx.lineWidth=3;ctx.strokeRect(c*cs+2,r*cs+2,cs-4,cs-4);}}}
+  if(k>0){const i=k-1,v=conv(Math.floor(i/10),i%10); $('#cnnRead').textContent='At this spot the filter found its pattern at '+Math.round(v*100)+'% strength. '+(v>.6?'Strong match.':v>0?'A little bit.':'Nothing here.');}
+  else $('#cnnRead').textContent='Slide to scan the flashlight across the picture, row by row.';
+  if(k===100){scanned[cnnF]=true; if(Object.keys(scanned).length>=2) award('cnn',50,'You scanned like a CNN.');}
+}
+$$('#cnnImg button').forEach(b=>b.addEventListener('click',()=>loadImg(b.dataset.img)));
+$$('#cnnFilt button').forEach(b=>b.addEventListener('click',()=>{cnnF=b.dataset.f; $$('#cnnFilt button').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawFilt(); drawCNN();}));
+$('#cnnScan').addEventListener('input',drawCNN);
+$('#cnnIn').addEventListener('pointerdown',e=>{const r=e.target.getBoundingClientRect(), cs=r.width/12, c=Math.floor((e.clientX-r.left)/cs), rr=Math.floor((e.clientY-r.top)/cs); if(c>=0&&c<12&&rr>=0&&rr<12){cnnPix[rr][c]^=1; drawCNN();}});
+
+/* RNN */
+const WORDS=['Maya','grew','up','in','France,','and','after','ten','years','in','Boston','she','still','speaks','fluent','___'];
+function rnn(){
+  const pos=+$('#rnnPos').value, fade=+$('#rnnMem').value/100, cur=pos-1;
+  $('#rnnPosO').textContent=pos+' of 16'; $('#rnnMemO').textContent=fade<.7?'weak':fade<.88?'medium':fade<.94?'strong':'super strong';
+  $('#rnnWords').innerHTML=WORDS.map((w,i)=>{ if(i>cur) return '<span class="word future">'+w+'</span>';
+    const st=Math.pow(fade,cur-i); let label=w; if(i===15) label=pos===16?(Math.pow(fade,11)>=.3?'French':'English'):'___';
+    return '<span class="word'+(i===4?' key':'')+'" style="opacity:'+Math.max(.12,st).toFixed(2)+'">'+label+'</span>';}).join('');
+  const fr=cur>=4?Math.pow(fade,cur-4):0; $('#rnnMeter').style.width=(fr*100)+'%';
+  if(pos<16){$('#rnnGuess').textContent=cur<4?'It hasn\'t read "France" yet.':'Keep reading…';}
+  else{ const ok=Math.pow(fade,11)>=.3; $('#rnnGuess').textContent=ok?'RNN guesses "French". It still remembered France.':'RNN guesses "English". By the end, "France" faded, and it only remembered Boston.'; if(ok) award('rnn',50,'Your RNN remembered.'); }
+}
+$('#rnnPos').addEventListener('input',rnn); $('#rnnMem').addEventListener('input',rnn);
+
+/* Transformer */
+const ATT={11:{0:.65,10:.1,9:.1,11:.15},13:{11:.5,13:.2,12:.15,0:.15},14:{13:.55,14:.25,11:.2},15:{4:.5,13:.2,14:.2,10:.1},4:{3:.35,4:.4,0:.25},10:{9:.45,10:.4,8:.15}};
+function attFor(i){ if(ATT[i]) return ATT[i]; const o={}; o[i]=.6; if(i>0) o[i-1]=.4; return o;}
+let tfSel=15;
+function tf(){
+  const a=attFor(tfSel);
+  $('#tfWords').innerHTML=WORDS.map((w,i)=>{const v=a[i]||0; return '<button class="word'+(i===tfSel?' sel':'')+'" data-i="'+i+'" style="'+(v&&i!==tfSel?'background:color-mix(in srgb, var(--gold) '+Math.round(v*100)+'%, var(--panel))':'')+'">'+w+'</button>';}).join('');
+  $$('#tfWords .word').forEach(b=>b.addEventListener('click',()=>{tfSel=+b.dataset.i; tf();}));
+  const rows=Object.entries(a).sort((x,y)=>y[1]-x[1]);
+  $('#tfBars').innerHTML='<p><b>When the model reads "'+WORDS[tfSel]+'", it pays attention to:</b></p>'+rows.map(([i,v])=>'<div class="probs"><div class="pr"><span>'+WORDS[i]+'</span><div class="meter"><i style="width:'+v*100+'%"></i></div><span>'+Math.round(v*100)+'%</span></div></div>').join('')+(tfSel===15?'<p class="small">The blank looks straight back at "France," even though it came 11 words earlier. Nothing faded, and that\'s why a transformer guesses "French" every time.</p>':'')+'<p class="small muted">When writing, each word looks only at the words before it.</p>';
+}
+const NEXT=[['pizza',.55],['cake',.2],['bread',.12],['cheese',.08],['watermelon',.05]];
+let tfProbs=[];
+function tfTemp(){
+  const T=+$('#tfTemp').value/100; $('#tfTempO').textContent=T<.5?'very safe':T<1.2?'normal':T<2?'adventurous':'wild';
+  const raw=NEXT.map(([w,p])=>Math.pow(p,1/T)), sum=raw.reduce((a,b)=>a+b,0); tfProbs=raw.map(r=>r/sum);
+  $('#tfProbs').innerHTML=NEXT.map(([w],i)=>'<div class="pr"><span>'+w+'</span><div class="meter"><i style="width:'+(tfProbs[i]*100)+'%"></i></div><span>'+Math.round(tfProbs[i]*100)+'%</span></div>').join('');
+}
+$('#tfTemp').addEventListener('input',tfTemp);
+$('#tfGo').addEventListener('click',()=>{let r=Math.random(),i=0; while(i<tfProbs.length-1 && r>tfProbs[i]){r-=tfProbs[i];i++;} const w=NEXT[i][0]; $('#tfPick').textContent=w+(w==='watermelon'?' ':''); if(w==='watermelon') award('tf',50,'You got a creative transformer.');});
+
+/* Diffusion */
+const PAL={'.':[191,215,242],R:[224,69,58],W:[242,242,242],B:[59,111,216],O:[242,140,40],Y:[245,209,66],G:[46,158,79],K:[122,74,36],T:[200,95,20],D:[140,110,60]};
+const ART={
+ rocket:["................",".......RR.......","......RWWR......","......WWWW......","......WBBW......","......WBBW......","......WWWW......","......WWWW......",".....RWWWWR.....","....RRWWWWRR....","....RR.WW.RR....",".......OO.......","......OYYO......",".......YY.......","........Y.......","................"],
+ fish:["................","................","................",".......OOOO.....",".....OOOOOOOO...","....OOOOOOOOWO..","T..OOOOOOOOOBOO.","TT.OOOOOOOOOOOOO","TTTOOOOOOOOOOOO.","TT.OOOOOOOOOOO..","T...OOOOOOOOO...",".....OOOOOOO....",".......OOO......","................","................","................"],
+ tree:["................",".......GG.......","......GGGG......",".....GGGGGG.....","....GGGGGGGG....","...GGGGGGGGGG...","....GGGGGGGG....","...GGGGGGGGGG...","..GGGGGGGGGGGG..",".GGGGGGGGGGGGGG.","...GGGGGGGGGG...","..GGGGGGGGGGGG..",".......KK.......",".......KK.......",".......KK.......","DDDDDDDDDDDDDDDD"]
+};
+let dTarget='rocket', dNoise=[], dLocked=false, playing=false;
+function dNew(){const keys=Object.keys(ART); dTarget=keys[Math.floor(Math.random()*keys.length)]; dNoise=Array.from({length:256},()=>[Math.random()*255,Math.random()*255,Math.random()*255]); dLocked=false; $('#diffStep').value=0; $('#diffMsg').textContent=''; drawDiff();}
+function drawDiff(){
+  const s=+$('#diffStep').value, t=s/50; $('#diffStepO').textContent=s+' of 50';
+  const f=fit($('#diffCv'),1); if(!f) return; const {ctx,w}=f, cs=w/16, art=ART[dTarget];
+  for(let r=0;r<16;r++)for(let c=0;c<16;c++){const ch=(art[r]||'').padEnd(16,'.')[c]; const tg=PAL[ch]||PAL['.'], n=dNoise[r*16+c]||[0,0,0];
+    const col=[0,1,2].map(i=>Math.round(t*tg[i]+(1-t)*n[i])); ctx.fillStyle='rgb('+col.join(',')+')'; ctx.fillRect(c*cs,r*cs,cs+.5,cs+.5);}
+}
+$('#diffStep').addEventListener('input',drawDiff);
+$('#diffNew').addEventListener('click',()=>{if(!playing) dNew();});
+$('#diffPlay').addEventListener('click',()=>{ if(playing) return; playing=true; let s=+$('#diffStep').value; if(s>=50) s=0;
+  (function tick(){ $('#diffStep').value=s; drawDiff(); if(s<50){s++; setTimeout(tick,90);} else playing=false; })(); });
+$$('[data-g]').forEach(b=>b.addEventListener('click',()=>{
+  const s=+$('#diffStep').value, g=b.dataset.g, m=$('#diffMsg');
+  if(g!==dTarget){m.textContent='Not quite. Clean up a few more steps and look again.'; return;}
+  if(s<=30){m.textContent='Yes. You spotted it at step '+s+'. Your brain did what a diffusion model does: guess what is hiding in the noise.'; award('diff',50,'Sharp eyes.');}
+  else m.textContent='Correct. For the challenge, press New noise and guess with the slider at 30 or lower.';
+}));
+
+/* ---------- LEVEL 5: M5 ---------- */
+const M5Z={
+ cpu:{title:'M5 CPU: ten chefs',html:'<p>The M5\'s CPU has <b>10 cores</b>: 4 fast performance cores for hard jobs and 6 efficiency cores that save battery. That is twice as many chefs as your iPad\'s A16 has.</p><p>Apple says the CPU has small AI math helpers of its own too, but most AI work happens in the other two brains.</p>'},
+ gpu:{title:'M5 GPU: a crew with AI helpers',html:'<p>Your MacBook Air\'s GPU has <b>8 or 10 cores</b>, depending on the model, compared with 4 in your iPad.</p><p>The big change is inside each core. Apple added a <b>Neural Accelerator</b> to every GPU core: a small machine that does nothing but AI math, multiply and add. It is like giving every cook in the crew a small pizza oven of their own. Apple says this lets the M5\'s GPU do more than 4 times as much AI math as the GPU in the M4.</p>'},
+ npu:{title:'M5 Neural Engine: still the pizza machine',html:'<p>The M5\'s Neural Engine has <b>16 cores</b>, the same number as your iPad\'s A16. Apple says it is faster than the Neural Engine in the M4, but Apple has not published how many operations per second it can do.</p><p>It still uses the least battery for AI, and Apple says it helps Apple Intelligence tools like Image Playground run faster. Your MacBook can run Apple Intelligence. Your iPad with the A16 cannot.</p>'},
+ other:{title:'M5 other parts',html:'<p>All three brains share one pool of memory, called <b>unified memory</b>, so they never copy information back and forth. On the M5, information moves in and out of that memory at 153 gigabytes per second, almost 30 percent faster than on the M4.</p>'}
+};
+let mapChip='m5';
+function setMapChip(c){ mapChip=c; $$('#mapSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.chip===c));
+  $('#chip2img').setAttribute('href',c==='m5'?'img/chip_m5_base.png':'img/chip_base.png');
+  $('#chip2').setAttribute('aria-label','Painted map of the '+(c==='m5'?'M5':'A16')+' chip');
+  $('#chip2cap').textContent=c==='m5'?'A simplified map of the M5. The gold squares in the GPU are the Neural Accelerators.':'A simplified map of the A16. Its GPU has no Neural Accelerators.';
+  $$('.z2').forEach(g=>g.classList.remove('sel'));
+  $('#info2').innerHTML='<h3>Tap a part of the '+(c==='m5'?'M5':'A16')+'</h3><p>'+(c==='m5'?'Then flip to the A16 and compare. The biggest change is hiding inside the GPU.':'Then flip back to the M5 and look for what changed.')+'</p>';
+  markZones2(); }
+function pickZone2(z){
+  const d=(mapChip==='m5'?M5Z:ZONES)[z]; $('#info2').innerHTML='<h3>'+(mapChip==='m5'?d.title:'A16 '+d.title)+'</h3>'+d.html;
+  $$('.z2').forEach(g=>g.classList.toggle('sel',g.dataset.z===z));
+  if(mapChip==='m5'&&z!=='other'){ S.seenM5=S.seenM5||{}; S.seenM5[z]=true; save(); if(Object.keys(S.seenM5).length>=3) award('m5-map',50,'You met the M5\'s three brains.'); }
+  markZones2();
+}
+function markZones2(){ const seen=mapChip==='m5'?(S.seenM5||{}):{}; $$('.z2').forEach(g=>g.classList.toggle('seen',!!seen[g.dataset.z])); }
+$$('#mapSeg button').forEach(b=>b.addEventListener('click',()=>setMapChip(b.dataset.chip)));
+$$('.z2').forEach(g=>{g.addEventListener('click',()=>pickZone2(g.dataset.z)); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickZone2(g.dataset.z);}});});
+
+const SP={W:1200,rN:40,rG:60,eN:1,eG:3};
+function split(){
+  const f=+$('#split').value/100, tN=f*SP.W/SP.rN, tG=(1-f)*SP.W/SP.rG, T=Math.max(tN,tG), E=f*SP.W*SP.eN+(1-f)*SP.W*SP.eG;
+  const r=x=>+x.toFixed(1);
+  $('#splitO').textContent=Math.round(f*100)+' percent';
+  $('#barN').style.width=(tN/30*100)+'%'; $('#barG').style.width=(tG/30*100)+'%'; $('#barE').style.width=(E/3600*100)+'%';
+  $('#tN').textContent=r(tN)+' s'; $('#tG').textContent=r(tG)+' s'; $('#tE').textContent=Math.round(E);
+  $('#splitTotal').textContent='Job done in '+r(T)+' seconds';
+  const note=$('#splitNote');
+  if(T<=12.0001){ note.textContent='Fastest possible: both sides finish at the same moment.'; award('split-fast',50,'Fastest split found.'); }
+  else if(T<=20.0001&&f>=0.65){ note.textContent='Done in time, using as little battery as possible.'; award('split-battery',50,'Battery saver mission complete.'); }
+  else if(T<=20.0001) note.textContent='Done in 20 seconds, but you could save more battery.';
+  else note.textContent=tN>tG?'The Neural Engine is the slow side. Give some work to the GPU.':'The GPU side is the slow side. Give some work back to the Neural Engine.';
+}
+$('#split').addEventListener('input',split);
+
+/* ---------- LEVEL 6: boss ---------- */
+const TASKS=[
+ {t:'Find every photo of your dog when you type "dog" in Photos',a:'npu',why:'Recognizing what is in a picture is AI math, so the Neural Engine handles it.'},
+ {t:'Draw the racetrack, cars, and shadows in a 3D game, 60 times every second',a:'gpu',why:'Millions of pixels colored at once: the GPU\'s favorite job.'},
+ {t:'Open Settings and turn on Bluetooth',a:'cpu',why:'A short list of steps and decisions. The CPU does it in a blink.'},
+ {t:'Copy the words from a photo of a street sign with Live Text',a:'npu',why:'Finding and reading letters in a picture uses AI models.'},
+ {t:'Run the rules of a game you built on code.org ("if the player touches a coin, add 1 point")',a:'cpu',why:'"If this, then that" decisions are CPU work.'},
+ {t:'Add a glowing filter to every pixel of a video',a:'gpu',why:'The same simple change to millions of pixels at once is GPU work.'},
+ {t:'Keep your face centered during a FaceTime call with Center Stage',a:'npu',why:'Center Stage uses AI to find you in the camera image many times a second.'},
+ {t:'Add up the scores in a small spreadsheet',a:'cpu',why:'A small job with a few steps. No need to wake up the big crew.'},
+ {t:'On your MacBook Air, make a picture from a sentence in an app like Draw Things',a:'gpu',why:'Apple names image making apps like Draw Things as big AI jobs that run on the M5 GPU and its Neural Accelerators.'},
+ {t:'On your MacBook Air, run a chatbot on the laptop itself with an app like LM Studio',a:'gpu',why:'Apple says chatbot apps like LM Studio run faster on the M5 because of the Neural Accelerators in its GPU.'},
+ {t:'On your MacBook Air, make a picture in Image Playground, the Apple Intelligence image maker',a:'npu',why:'Apple says Image Playground gets faster on the M5 because of its faster Neural Engine. Different apps send AI work to different brains.'}
+];
+let boss=[], bossAns={};
+function bossStart(){boss=TASKS.slice().sort(()=>Math.random()-.5); bossAns={}; renderBoss();}
+function renderBoss(){
+  $('#tasks').innerHTML=boss.map((k,i)=>{const a=bossAns[i]; const cls=a?(a===k.a?' right':' wrong'):'';
+    return '<div class="task'+cls+'"><p>'+k.t+'</p><div class="seg">'+['cpu','gpu','npu'].map(c=>'<button data-i="'+i+'" data-c="'+c+'" aria-pressed="'+(a===c)+'"'+(a?' disabled':'')+'>'+NAMES[c]+'</button>').join('')+'</div>'+(a?'<div class="why">'+(a===k.a?'Right. ':'It\'s the '+NAMES[k.a]+'. ')+k.why+'</div>':'')+'</div>';}).join('');
+  $$('#tasks button').forEach(b=>b.addEventListener('click',()=>{bossAns[+b.dataset.i]=b.dataset.c; renderBoss();}));
+  const n=Object.keys(bossAns).length, sc=Object.entries(bossAns).filter(([i,c])=>boss[i].a===c).length;
+  const NT=TASKS.length, NEED=NT-2; $('#bossScore').textContent='Score: '+sc+' of '+n+(n<NT?' answered':'');
+  if(n===NT){ if(sc>=NEED){$('#bossEnd').textContent=sc+' out of '+NT+'. You know your chips.'; award('boss',100,'Boss defeated.');} else $('#bossEnd').textContent=sc+' out of '+NT+'. You need '+NEED+' to beat the boss. Press Play again.'; }
+  else $('#bossEnd').textContent='';
+}
+$('#bossAgain').addEventListener('click',bossStart);
+
+/* ---------- global ---------- */
+function redrawAll(){ ['cpu','gpu','npu'].forEach(drawLane); drawNN(); drawCNN(); drawDiff(); }
+let rT; window.addEventListener('resize',()=>{clearTimeout(rT); rT=setTimeout(redrawAll,120);});
+if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{neuron(); redrawAll();});
+$('#reset').addEventListener('click',()=>{ if(!confirm('Reset all XP and badges?')) return; S={xp:0,done:{},badges:{},level:1}; scanned={}; setMapChip(mapChip); save(); hud(); markZones(); bossStart(); show(1);});
+
+setJob('pixels'); neuron(); ops(); setMapChip('m5'); split(); nnNew(); drawFilt(); loadImg('house'); rnn(); tf(); tfTemp(); dNew(); bossStart(); markZones(); hud();
+show(S.level||1);
+})();
+</script>
+<script src="../quiz.js"></script>
+<script src="../scoreboard.js"></script>
+<script>YIQuiz.mount(document.getElementById('quizbox'),[{"q": "About how many transistors does the A16 chip in the iPad hold?", "o": ["16 thousand", "16 million", "Almost 16 billion", "16 trillion"], "a": 2, "e": "Almost 16 billion tiny switches, organized into different kinds of brains. Each brain is built for a different kind of work."}, {"q": "Which brain is like a chef who reads each step of a recipe and makes decisions?", "o": ["The CPU", "The GPU", "The Neural Engine", "The battery"], "a": 0, "e": "The CPU is great at running apps, following instructions and making decisions, and not great at millions of tiny jobs at the same time. Your iPad’s CPU has 5 cores."}, {"q": "Why does a game need the GPU?", "o": ["Because the CPU cannot show colors", "Because the screen has about 3.9 million pixels that all need new colors many times a second, and one chef could never keep up", "Because the GPU stores the game", "Because games use no battery on the GPU"], "a": 1, "e": "The GPU is a huge crew of simple cooks who all work at the same time. Your iPad’s GPU has 4 cores, each packed with many small calculators."}, {"q": "What kind of math does the Neural Engine do?", "o": ["Only multiply and add", "Only division", "Any math a calculator can do", "Only drawing pixels"], "a": 0, "e": "Multiply and add happens to be the math AI runs on. Like a machine that only makes pizza, it does that one thing faster and cheaper than any chef."}, {"q": "Why did Apple build the first Neural Engine in 2017?", "o": ["To make games look better", "To recognize its owner’s face for Face ID on the iPhone X in a split second", "To make the battery bigger", "To play video"], "a": 1, "e": "Doing that much math on the CPU would be slow, and on the GPU would use a lot of battery. The A11 Bionic’s Neural Engine had 2 cores and did 600 billion operations a second."}, {"q": "How fast is the A16’s Neural Engine?", "o": ["600 billion operations a second", "17 trillion operations a second, about 28 times faster than the first one", "17 million operations a second", "It is the same as the first one"], "a": 1, "e": "It has 16 cores. An operation is one math step, like one multiply or one add."}, {"q": "Which of these is one of the three reasons for doing AI on the iPad itself?", "o": ["Privacy: your photos and voice do not have to be sent to a far away computer", "It makes the screen brighter", "It makes the iPad lighter", "It needs no battery at all"], "a": 0, "e": "The three reasons are speed, battery and privacy."}, {"q": "What does a single neuron do?", "o": ["It stores a photo", "It multiplies each input by a weight, adds the results up, and makes a choice", "It draws a pixel", "It sends a text message"], "a": 1, "e": "In the skate park neuron, if the total is 30 or more it says GO. That is all a neuron does: multiply and add."}, {"q": "What does a negative weight do?", "o": ["It turns the neuron off", "It pushes the answer toward STAY HOME", "It makes the input bigger", "It has no effect"], "a": 1, "e": "A weight can be negative. That is how homework can count against going to the skate park."}, {"q": "How does a neural network learn?", "o": ["A person types in every weight by hand", "It starts with random weights, makes a guess, checks the answer and nudges each weight a tiny bit whenever it is wrong", "It copies another network", "It reads a book of rules"], "a": 1, "e": "Doing this over and over is called training. Nobody sets the weights by hand."}, {"q": "What is the filter in a convolutional network (CNN)?", "o": ["A 3 by 3 square of numbers that scans the picture like a small flashlight", "A piece of glass over the camera", "A list of words", "A square of 9 pixels that never moves"], "a": 0, "e": "At each spot it multiplies each of the 9 pixels by its number and adds them up. Early layers find edges, later layers combine edges into shapes."}, {"q": "What is the weakness of a recurrent network (RNN)?", "o": ["It cannot read words", "Its memory backpack is small, so older words fade as it reads new ones", "It uses too many pixels", "It only works on the GPU"], "a": 1, "e": "Before 2017 many speech and translation systems worked this way."}, {"q": "What did the transformer design, published by Google researchers in 2017, change?", "o": ["Every word can look straight back at every earlier word and decide which ones matter", "Pictures are made from noise", "Networks no longer need training", "The CPU got faster"], "a": 0, "e": "This looking back is called attention. A chatbot like ChatGPT or Claude is a giant transformer."}, {"q": "How does a chatbot write a sentence?", "o": ["It copies sentences from a book", "It guesses the next word, adds it, and guesses again", "It asks the GPU", "It draws letters as pixels"], "a": 1, "e": "The creativity slider, which engineers call temperature, changes how often it picks less likely words."}, {"q": "How does a diffusion model make a picture?", "o": ["It traces a photo", "It starts with pure random noise and cleans away a little noise at a time until a picture appears", "It asks a person to draw it", "It copies the nearest picture"], "a": 1, "e": "It learned how by practicing on millions of pictures: add noise to a real picture, then try to take it back out."}, {"q": "How does a GAN work?", "o": ["One network reads words one at a time", "Two networks play a game: one makes fake pictures and the other tries to catch the fakes", "It cleans noise step by step", "It scans a picture with a filter"], "a": 1, "e": "Each one improves by trying to beat the other. Before diffusion took over, many AI image makers used GANs."}, {"q": "What is the biggest change inside the M5 compared with the A16?", "o": ["It has fewer cores", "Apple put a small AI math machine, a Neural Accelerator, inside every GPU core", "It has no Neural Engine", "It runs on a different kind of battery"], "a": 1, "e": "Apple introduced the M5 in October 2025. Its Neural Engine still has 16 cores, but now the GPU can do AI math too."}, {"q": "What does a Neural Accelerator actually do?", "o": ["Matrix multiplication and nothing else", "Every kind of math", "It stores photos", "It cools the chip"], "a": 0, "e": "A matrix is a grid of numbers. Apple’s engineers say a chatbot can need hundreds of these grid multiplications to write a single word."}, {"q": "When Apple’s software splits one AI job between the Neural Engine and the GPU’s Neural Accelerators, when is the job finished?", "o": ["When the Neural Engine finishes", "When the GPU finishes", "When the slower side finishes", "After exactly 20 seconds"], "a": 2, "e": "The GPU side gets through big jobs faster and the Neural Engine side uses less battery. The trade between speed and battery is real."}, {"q": "How many CPU cores does the M5 have?", "o": ["5", "10: 4 fast performance cores and 6 battery saving efficiency cores", "16", "4"], "a": 1, "e": "The A16 has 5 CPU cores. Both chips have a 16 core Neural Engine."}],{slug:"apple-chips"});</script>
+</body></html>

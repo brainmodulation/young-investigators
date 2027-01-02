@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Modulation for Young Investigators: The Sound of Music: The Real Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+<style>:root{
+  --surface:#f5efe3; --surface-raised:#fdfaf3; --surface-sunken:#ebe3d2;
+  --ink:#2b2a26; --ink-muted:#5f5b52; --line:#d8cfbb; --line-strong:#8a8272;
+  --spark:#c4613c; --on-spark:#ffffff; --spark-text:#9c4425; --spark-soft:#f4ddcd;
+  --teal:#4f7a5a; --on-teal:#ffffff; --teal-text:#3a6245; --teal-soft:#dde9d8;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#f3e8c3;
+  --danger:#b8463a; --on-danger:#ffffff; --danger-text:#9a3327; --danger-soft:#f6dcd6;
+  --focus-ring:#4f7a5a; --code-bg:#262b36; --code-ink:#eef0f4; --code-comment:#9aa3b2; --code-keyword:#ffb38a; --code-string:#9fe2d8;
+  --shadow-card:0 1px 2px rgba(23,25,31,.06), 0 8px 24px rgba(23,25,31,.08);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --radius-sm:6px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-sans:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+
+  --paper:var(--surface); --bench:var(--surface-raised); --ink-2:var(--ink-muted);
+  --glow:#4f7a5a; --glow-soft:#dde9d8; --heat:#c4613c; --heat-soft:#f4ddcd;
+  --nazi:#5a5a5a; --water:#cfe3ef; --land:#e8e6dc;
+  --ok:var(--teal-text); --warn:#b4760b; --bad:var(--danger-text);
+  --display:var(--font-display); --body:var(--font-sans);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --glow:#7fb08b; --glow-soft:#223527; --heat:#e08a62; --heat-soft:#4a2a1c;
+  --nazi:#9a9a9a; --water:#16303f; --land:#2a302c; --warn:#e3a53a;
+}}
+:root[data-theme="dark"]{
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --glow:#7fb08b; --glow-soft:#223527; --heat:#e08a62; --heat-soft:#4a2a1c;
+  --nazi:#9a9a9a; --water:#16303f; --land:#2a302c; --warn:#e3a53a;
+}
+
+
+
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;margin:.2em 0 .6em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.wide{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px}
+
+.lede{font-size:1.25rem;color:var(--ink-2);margin-top:16px;max-width:38ch}
+
+
+
+.tag.film{background:var(--heat-soft);color:var(--heat)}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wide{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink-2);font-size:.85rem;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--line);color:var(--ink);outline:none}
+section{padding:48px 0 8px}
+section .num{font-family:var(--display);font-weight:800;color:var(--glow);font-size:.95rem;letter-spacing:.08em}
+
+
+
+
+
+
+
+
+
+
+
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:12px 0}
+.controls label{font-weight:700;font-size:.95rem}
+input[type=range]{accent-color:var(--glow);width:min(420px,100%)}
+
+
+
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:8px 16px}
+.seg button[aria-pressed="true"].film{background:var(--heat);color:#fff}
+.seg button[aria-pressed="true"].real{background:var(--glow);color:#fff}
+svg text{font-family:var(--body);fill:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bench)}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.card p{font-size:.95rem;margin-bottom:.4em}
+/* movie vs real cards */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.flip{border:1px solid var(--line);border-radius:14px;background:var(--bench);overflow:hidden;display:flex;flex-direction:column}
+.flip .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 0}
+.flip h3{font-size:1.05rem}
+.flip .face{padding:10px 14px 14px;font-size:.95rem;flex:1}
+.flip .face p{margin-bottom:.5em}
+.flip .face p:last-child{margin:0}
+.flip .face.film{border-top:4px solid var(--heat)}
+.flip .face.real{border-top:4px solid var(--glow)}
+.flip .face.film .lab{color:var(--heat)}
+.flip .face.real .lab{color:var(--glow)}
+.flip .lab{font-family:var(--display);font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.flip[data-side="film"] .face.real{display:none}
+.flip[data-side="real"] .face.film{display:none}
+.flip .sw{font-size:.8rem;padding:5px 10px;flex:none}
+.verdict{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-top:8px}
+.verdict.t{color:var(--ok);border-color:var(--ok)}
+.verdict.f{color:var(--bad);border-color:var(--bad)}
+.verdict.m{color:var(--warn);border-color:var(--warn)}
+/* timeline */
+.tl-track{position:relative;height:90px;margin:8px 0 4px}
+.tl-track svg{width:100%;height:100%;overflow:visible}
+.tl-event{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);min-height:120px}
+.tl-event .y{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.tl-event .who{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+.tl-event .who.fam{color:var(--glow)}.tl-event .who.world{color:var(--heat)}
+.tl-event p{margin:6px 0 0;font-size:.98rem}
+.tl-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.88rem;margin-top:14px}
+@media (max-width:640px){.tl-list{grid-template-columns:1fr}}
+.tl-list div{padding:3px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+.tl-list b{font-variant-numeric:tabular-nums;min-width:4ch;font-family:var(--display)}
+.tl-list .d{width:8px;height:8px;border-radius:50%;flex:none;margin-top:9px}
+.tl-list div.now{background:var(--glow-soft);border-radius:6px;padding-left:6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.tablewrap{overflow-x:auto}
+.hl{border-radius:12px;padding:14px 16px;background:var(--heat-soft);border:1px solid color-mix(in srgb,var(--heat) 35%,transparent);margin:0 0 20px}
+.hl p:last-child{margin:0}
+.note{border-radius:12px;padding:14px 16px;background:var(--glow-soft);border:1px solid color-mix(in srgb,var(--glow) 35%,transparent);margin:0 0 20px}
+.note p:last-child{margin:0}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bench)}
+.q p{font-weight:700;margin-bottom:8px}
+.q .opts{display:grid;gap:8px}
+.q button{text-align:left;border-radius:10px;font-family:var(--body);font-weight:400;font-size:.95rem;padding:9px 12px}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bench))}
+.q button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bench))}
+.q .why{font-size:.92rem;color:var(--ink-2);margin:8px 0 0;display:none}
+.q.done .why{display:block}
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;font-size:.95rem}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0;color:var(--ink-2)}
+@media (max-width:520px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:6px}}
+
+footer ol{padding-left:20px}
+footer li{margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--ink-2);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--sw)}
+.legend span.sq::before{border-radius:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+.sr{position:absolute;left:-9999px}
+.mapwrap{position:relative}
+.mapwrap svg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#cfe3ef;background:#b2c8d6}.bench svg{border-radius:10px}.bench svg text{paint-order:stroke;stroke:rgba(245,239,227,.85);stroke-width:3px;stroke-linejoin:round}
+.walk{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+</style>
+<style id="site-layer">
+
+.hero{margin:var(--space-5) 0 0}
+.hero img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
+.hero figcaption{margin:var(--space-2) 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
+/* maps are the one diagram: drawn on painted parchment, in both themes */
+.map-parchment{display:block;width:100%;height:auto;border-radius:var(--radius-md);--ink:#2b2a26;--ink-2:#5f5b52;--line:#9a8f78;--land:transparent;--nazi:#5a5a5a;--heat:#c4613c;--glow:#3a6245}
+svg[aria-label^="Simplified map of central Europe"]{background:url(img/map_europe.jpg) center/cover}
+#routeMap{background:url(img/map_route.jpg) center/cover}
+/* ---- site layer: nav, header, panels, buttons ---- */
+body{font-family:var(--font-sans);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:var(--teal-text);text-underline-offset:2px}
+.yi-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;min-height:64px;padding:0 var(--space-5);background:var(--surface-raised);border-bottom:1px solid var(--line);position:relative;z-index:6}
+.yi-nav-brand{font-family:var(--font-display);font-size:19px;line-height:26px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:var(--space-2)}
+.yi-nav-brand::before{content:"";width:12px;height:12px;border-radius:var(--radius-pill);background:var(--spark)}
+.yi-nav-end{display:flex;align-items:center;gap:var(--space-3)}
+.yi-nav-links{display:flex;gap:var(--space-2);margin:0;padding:0;list-style:none;align-items:center}
+.yi-nav-links a{font-family:var(--font-display);display:inline-block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);color:var(--ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em;border:0}
+.yi-nav-links a:hover{background:var(--surface-sunken)}
+.yi-nav-links a[aria-current="page"]{background:var(--spark);color:var(--on-spark)}
+.yi-theme{font-family:var(--font-display);display:inline-flex;align-items:center;gap:var(--space-2);min-height:36px;padding:0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--line-strong);background:transparent;color:var(--ink);font-size:14px;line-height:20px;font-weight:700;cursor:pointer}
+.yi-theme:hover{background:var(--surface-sunken);filter:none}
+.yi-theme-dot{width:12px;height:12px;border-radius:var(--radius-pill);background:var(--ink);box-shadow:inset 4px -3px 0 0 var(--surface-raised)}
+[data-theme="dark"] .yi-theme-dot{box-shadow:none;background:var(--lime)}
+.yi-nav a:focus-visible,.yi-theme:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.yi-more{margin:var(--space-4) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-raised);padding:0}
+.yi-more>summary{font-family:var(--font-display);font-weight:700;font-size:17px;line-height:24px;padding:var(--space-3) var(--space-4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--space-3);color:var(--ink);border-radius:var(--radius-md)}
+.yi-more>summary::-webkit-details-marker{display:none}
+.yi-more>summary::before{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .12s ease;margin-left:2px;background:none;border-radius:0;color:inherit}
+.yi-more[open]>summary::before{transform:rotate(45deg);content:""}
+.yi-more>summary:hover{background:var(--surface-sunken)}
+.yi-more-kicker{font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-text);margin-right:var(--space-1)}
+.yi-more .body,.yi-more-body{padding:0 var(--space-4) var(--space-4);border-top:1px solid var(--line);margin:0;font-size:17px}
+.yi-more .body>:first-child,.yi-more-body>:first-child{margin-top:var(--space-3)}
+.yi-bench{background:var(--surface-sunken);border:0;border-radius:var(--radius-lg);padding:var(--space-5);margin:var(--space-6) 0}
+.yi-bench>h3{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.yi-bench.look>h3::before{content:"Look"}
+.yi-bench>h3::before{content:"Try it";font-size:13px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--spark);color:var(--on-spark)}
+.yi-bench .cap{margin:var(--space-3) 0 0;color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-bench input[type=range]{accent-color:var(--spark)}
+.yi-btn,button.yi-btn{font-family:var(--font-display);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);border:2px solid transparent;font-size:17px;line-height:20px;font-weight:700;cursor:pointer;text-decoration:none}
+.yi-btn-primary{background:var(--spark);border-color:var(--spark);color:var(--on-spark)}
+.yi-btn-secondary{background:transparent;border-color:var(--teal);color:var(--teal-text)}
+.yi-btn-secondary:hover{background:var(--teal-soft)}
+.yi-btn-quiet{background:transparent;border-color:transparent;color:var(--ink)}
+.yi-btn-quiet:hover{background:var(--surface-sunken)}
+.yi-header-eyebrow{font-family:var(--font-display);color:var(--teal-text);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.yi-sources{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid var(--line)}
+.yi-sources h2{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700}
+.yi-sources ol{margin:0;padding-left:var(--space-5);color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-sources li{margin:0 0 var(--space-2)}
+.yi-inline-code,code{font-family:var(--font-mono)}
+@media (max-width:520px){.yi-nav{padding:0 var(--space-4);min-height:56px}.yi-nav-brand{font-size:17px}.yi-nav-logo{width:32px;height:32px}.yi-nav-links a{padding:var(--space-1) var(--space-3)}}
+
+header{padding:var(--space-7) 0 var(--space-5)}
+.kicker{font-family:var(--font-display);font-weight:700;color:var(--teal-text);text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin-bottom:var(--space-3)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.02em}
+.lede{font-size:21px;line-height:32px;font-weight:500;color:var(--ink);max-width:40ch}
+.howto{display:flex;gap:var(--space-3);align-items:flex-start;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--space-5);font-size:15px;line-height:22px}
+.howto .tag{flex:none}
+.tag{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal-text);padding:3px 10px;border-radius:var(--radius-pill)}
+nav.toc{background:color-mix(in srgb,var(--surface) 90%,transparent)}
+nav.toc a{font-family:var(--font-display);color:var(--ink-muted)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--line-strong);color:var(--ink)}
+section .num{color:var(--spark-text)}
+button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:20px;border-radius:var(--radius-md);border:2px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);padding:var(--space-2) var(--space-4);cursor:pointer;min-height:40px}
+button.primary{background:var(--spark);border-color:var(--spark);color:var(--on-spark)}
+button:hover{background:var(--surface-sunken)}
+button.primary:hover{background:var(--spark);filter:brightness(1.06)}
+#openAll{border-color:var(--teal);color:var(--teal-text);background:transparent;margin:var(--space-2) 0 0 0 !important;display:inline-block}
+#openAll:hover{background:var(--teal-soft)}
+#themeBtn{display:none}
+.yi-more .body{font-size:17px;line-height:28px}
+.bench.yi-bench{margin:var(--space-5) 0 var(--space-6)}
+.bench.yi-bench h3{margin-bottom:var(--space-3)}
+canvas{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md)}
+.card{background:var(--surface-raised);border-radius:var(--radius-md)}
+.card .when{color:var(--teal-text)}
+.hl{background:var(--spark-soft);border:0;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5)}
+.note{background:var(--teal-soft);border:0;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5)}
+.q{background:var(--surface-raised);border-radius:var(--radius-md)}
+.q button{font-family:var(--font-sans);font-weight:400;border-color:var(--line-strong);border-radius:var(--radius-md);background:var(--surface-raised)}
+.q button.right{border-color:var(--teal);background:var(--teal-soft)}
+.q button.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.pill.ok{color:var(--teal-text)}.pill.bad{color:var(--danger-text)}
+th{font-family:var(--font-display);color:var(--ink-muted)}
+.tip{background:var(--ink);color:var(--surface)}
+footer{padding:var(--space-7) 0 var(--space-8);color:var(--ink-muted);font-size:14px;line-height:20px}
+footer .wrap{border-top:1px solid var(--line);padding-top:var(--space-5)}
+footer h2{font-family:var(--font-display);font-size:19px;line-height:26px;margin:0 0 var(--space-3);color:var(--ink)}
+footer ol{padding-left:var(--space-5)}
+footer li{margin:0 0 var(--space-2)}
+.hl{background:var(--spark-soft)}
+</style>
+</head>
+<body>
+<a id="top"></a>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="#top">Brain Modulation for Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
+
+
+<header>
+  <div class="wrap">
+    <div class="kicker">An explainer for Wilder and Annette</div>
+    <h1>The Sound of Music: The Real Story</h1>
+    <p class="lede">Where the movie takes place, what was happening in Austria in 1938, and which parts of the von Trapp family's story really happened.</p>
+    <figure class="hero"><img src="img/hero.jpg" width="1600" height="800" alt="Two kids on an alpine meadow above Salzburg on a summer afternoon, the girl spinning with her arms out and the boy leaning on a wooden fence with an orange cat beside him; below them the river, the cathedral domes and the fortress on its hill, with snow-streaked peaks behind"><figcaption>Salzburg from the hills: the old town on the Salzach, the fortress on its hill, and the Alps behind. A painting, not to scale.</figcaption></figure>
+    <span id="openAll" hidden></span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wide">
+    <a href="#where">1 Where and when</a><a href="#austria">2 Austria before 1938</a><a href="#anschluss">3 The Anschluss</a><a href="#maria">4 The real Maria</a><a href="#captain">5 The real Captain</a><a href="#children">6 The children</a><a href="#singers">7 Becoming singers</a><a href="#cards">8 Movie vs. real life</a><a href="#escape">9 The escape</a><a href="#timeline">10 Timeline</a><a href="#after">11 Afterwards</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
+  </div>
+</nav>
+
+<!-- 1 WHERE AND WHEN -->
+<section id="where"><div class="wrap">
+  <div class="num">1</div><h2>A real family, a real city, a real year</h2>
+  <p>The Sound of Music is a made-up version of a true story. There really was a Maria who wanted to be a nun, a widowed naval captain named Georg von Trapp, a big family of singing children, and a hurried departure from Austria when the Nazis took over. The movie keeps the shape of the story and changes most of the details, the way a painting of a place is not a photograph of it.</p>
+  <p>The city is <b>Salzburg</b>, in the country of <b>Austria</b>, in the middle of Europe. Salzburg sits right on Austria's border with Germany. From the hills where Maria sings the opening song, you can see German mountains. The year in the movie is <b>1938</b>, and the whole second half of the film happens because of one event that year: Germany, run by Adolf Hitler and the Nazi Party, took over Austria.</p>
+
+  <div class="bench yi-bench look">
+    <h3>Where Salzburg is</h3>
+    <svg class="map-parchment" viewBox="0 0 700 300" role="img" aria-label="Simplified map of central Europe showing Austria, Germany, Switzerland, Italy and Salzburg on the German border">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-2)"/></marker></defs>
+      <!-- schematic country blocks -->
+      <image href="img/som_europe.png" x="0" y="0" width="700" height="300"/>
+      <text x="250" y="70" font-size="18" font-weight="700" fill="var(--ink-2)">GERMANY</text>
+      
+      <text x="500" y="158" font-size="18" font-weight="700" fill="var(--glow)">AUSTRIA</text>
+      
+      <text x="90" y="190" font-size="15" font-weight="700" fill="var(--ink-2)">SWITZERLAND</text>
+      
+      <text x="380" y="260" font-size="18" font-weight="700" fill="var(--heat)">ITALY</text>
+      <text x="530" y="60" font-size="14" font-weight="700" fill="var(--ink-2)">CZECHOSLOVAKIA</text>
+      <text x="628" y="230" font-size="13" font-weight="700" fill="var(--ink-2)">HUNGARY</text>
+      <!-- cities -->
+      <circle cx="422" cy="128" r="7" fill="var(--glow)" stroke="#fff" stroke-width="2"/>
+      <text x="433" y="124" font-size="15" font-weight="700">Salzburg</text>
+      <circle cx="330" cy="100" r="4" fill="var(--ink-2)"/><text x="338" y="96" font-size="13" fill="var(--ink-2)">Munich</text>
+      <circle cx="590" cy="140" r="4" fill="var(--ink-2)"/><text x="552" y="130" font-size="13" fill="var(--ink-2)">Vienna</text>
+      <circle cx="300" cy="185" r="4" fill="var(--ink-2)"/><text x="262" y="205" font-size="13" fill="var(--ink-2)">Innsbruck</text>
+      <circle cx="395" cy="172" r="4" fill="var(--nazi)"/><text x="416" y="182" font-size="12" fill="var(--ink-2)">Berchtesgaden (Germany)</text>
+      <circle cx="140" cy="175" r="4" fill="var(--ink-2)"/><text x="148" y="172" font-size="13" fill="var(--ink-2)">Zurich</text>
+      <text x="20" y="285" font-size="12" fill="var(--ink-2)">Simplified sketch, not to scale. Borders as they were in early 1938.</text>
+    </svg>
+    <p class="cap">Salzburg is a small city of churches, a castle on a hill, and the river Salzach, famous as the birthplace of Mozart. The German border is a few kilometers from the center of town. Switzerland is well over 200 kilometers away to the west, which will matter later.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>three layers of story</summary><div class="body">
+    <p>The movie you watched is the third telling of the story. First came Maria von Trapp's own book, <i>The Story of the Trapp Family Singers</i>, published in 1949 to help the family earn money after Georg died. Second came two West German films, <i>Die Trapp-Familie</i> (1956) and a sequel (1958), which were huge hits in Germany. Third came the Broadway musical by Richard Rodgers (music) and Oscar Hammerstein (words), which opened in 1959 with Mary Martin as Maria, and then the 1965 Hollywood film directed by Robert Wise with Julie Andrews and Christopher Plummer.</p>
+    <p>Each retelling simplified the one before it, so by the time the story reached the screen, ten children had become seven, eleven years had become a few months, a priest had become a cheerful talent agent, and a train ride had become a hike over the Alps.</p>
+  </div></details>
+</div></section>
+
+<!-- 2 AUSTRIA BEFORE 1938 -->
+<section id="austria"><div class="wrap">
+  <div class="num">2</div><h2>Austria before the movie begins</h2>
+  <p>When Captain von Trapp was young, Austria was the heart of a huge empire called <b>Austria-Hungary</b>, with an emperor, a navy, a seacoast, and fifty million people speaking a dozen languages. That empire fought on the losing side of <b>World War I</b> (1914 to 1918). When the war ended, the empire was broken up into new countries, and Austria shrank to a small, landlocked, German-speaking republic of about six million people. People in Vienna joked that Austria was now a head without a body.</p>
+  <p>The 1920s and 1930s were hard. Money lost its value, then the worldwide <b>Great Depression</b> closed banks and businesses. Many Austrians felt their small country could not survive on its own. Some of them looked north to Germany, where a new leader named <b>Adolf Hitler</b> had taken power in 1933. Hitler had been born in Austria himself, and he wanted to join Austria to Germany in one big German nation.</p>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>what the Nazis were</summary><div class="body">
+    <p>The Nazi Party (short for National Socialist German Workers' Party) ran Germany as a <b>dictatorship</b>: one party, one leader, no free elections, no free newspapers, and secret police who arrested people for disagreeing. The Nazis believed that Germans were a superior people and that Jews, along with other groups they disliked, were enemies to be pushed out of German life. From 1933 on they passed laws taking away Jewish people's jobs, businesses, and rights. They built up a large army and planned to conquer neighboring lands. Taking Austria in 1938 was the first step.</p>
+    <p>The peace treaty after World War I had specifically forbidden Austria from joining Germany, and Austria's own government in the 1930s tried hard to stay independent. But Austria also had its own Nazi party, which was growing, and Hitler kept up the pressure.</p>
+  </div></details>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>a captain in a country with no navy</summary><div class="body">
+    <p>Georg von Trapp was a hero of the Austro-Hungarian Navy, which was based on the Adriatic Sea in what is now Croatia. After 1918 the coast belonged to Italy and the new country of Yugoslavia. Austria had no sea and therefore no navy, which is why a decorated submarine captain in his forties was living inland in Salzburg with nothing to command. The movie never explains this, but it is why the Captain in the film is so attached to the old Austria and so hostile to the new Germany: the country he had fought for had already disappeared once.</p>
+    <p>One more detail: in 1919 the Austrian republic abolished titles of nobility, so inside Austria the family was legally just "Trapp." The "von" survived in everyday use and in the family's name abroad.</p>
+  </div></details>
+</div></section>
+
+<!-- 3 ANSCHLUSS -->
+<section id="anschluss"><div class="wrap">
+  <div class="num">3</div><h2>March 1938: the Anschluss</h2>
+  <p>In February 1938 Hitler summoned Austria's chancellor, Kurt Schuschnigg, to his mountain house at Berchtesgaden, just across the border from Salzburg, and demanded that Austria let Nazis into its government. Schuschnigg tried to fight back by announcing a vote so that Austrians could decide for themselves whether to stay independent. Hitler would not allow it. On <b>March 12, 1938</b>, the German army marched into Austria. Nobody fired a shot. Large crowds cheered in the streets, and within a day Austria was declared part of Germany. The German word for this joining is <b>Anschluss</b>.</p>
+  <p>In April the Nazis held their own vote, which they said showed that 99.7 percent of people approved. The ballot was not secret and people who voted no could be punished, so the number tells you very little. What is true is that many Austrians welcomed the takeover and many others were frightened, and the ones who were frightened had good reason to be. Within weeks Jewish Austrians were being attacked in the streets, fired from their jobs, and forced to scrub sidewalks while crowds watched. Austrians who opposed the Nazis were arrested.</p>
+  <p>This is the world the second half of the movie is set in. The swastika flags, the uniformed men at the festival, the telegram ordering the Captain to report for duty in the German navy, and the family's fear of staying: all of that reflects what Austria was like in the spring and summer of 1938.</p>
+
+  <div class="hl">
+    <p><b>Why the family left.</b> After the Anschluss the von Trapps were offered three things by the new rulers: a bigger singing career with Nazi backing, a job in a Vienna hospital for the oldest son Rupert, who had just finished medical school, and a command in the German navy for Georg. They were also asked to sing at a celebration of Hitler's birthday. The family refused all of it, and refused to fly the Nazi flag from their house. Refusing powerful people in a dictatorship is dangerous. So they decided to leave.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>what happened to Austria after the family left</summary><div class="body">
+    <p>Austria disappeared from the map for seven years. In November 1938 came the <b>Kristallnacht</b> pogrom, a night of organized attacks on Jewish homes, shops and synagogues across Germany and Austria; it was especially violent in Vienna. In September 1939 Germany invaded Poland and <b>World War II</b> began. Austrians fought in the German army, and Austrian Nazis held senior positions in the regime. During the war the Nazis murdered about six million Jewish people across Europe in what is now called the <b>Holocaust</b>, among them roughly 65,000 Austrian Jews. The hospital job offered to Rupert was open because Jewish doctors had been thrown out.</p>
+    <p>Germany lost the war in May 1945. Austria was occupied by American, British, French and Soviet troops for ten years and became fully independent again in 1955. For decades afterward many Austrians preferred to describe their country as Hitler's first victim rather than as a willing participant. That is one reason The Sound of Music was never popular in Austria: the film shows cheering Nazis in Salzburg, which was true, and which few people wanted to be reminded of.</p>
+  </div></details>
+</div></section>
+
+<!-- 4 MARIA -->
+<section id="maria"><div class="wrap">
+  <div class="num">4</div><h2>The real Maria</h2>
+  <p>Maria Augusta Kutschera was born in <b>1905</b> on a train heading into Vienna. She lost both parents as a small child and grew up with relatives. She trained as a teacher in Vienna, and after a religious experience as a student she arrived at <b>Nonnberg Abbey</b> in Salzburg in 1924, intending to become a nun. The abbey in the movie is the real one; it has stood on that hill since the year 714.</p>
+  <p>The nuns did find her a handful, and in <b>1926</b> they sent her out of the abbey for a while, but not as governess to seven children. Captain von Trapp had asked for a teacher for one daughter, also named Maria, who was recovering from scarlet fever and too weak to walk to school. Maria the tutor was supposed to stay ten months and then return to the abbey.</p>
+  <p>Instead she married the Captain on <b>November 26, 1927</b>, in the abbey church. That is eleven years before the Nazis arrived, not a few weeks. Maria was 22 and Georg was 47. She later said plainly that she was not in love with him on her wedding day; she loved the children, and the nuns told her that marrying him was God's will, so she did. She said she grew to love him afterward.</p>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>how Maria felt about Julie Andrews</summary><div class="body">
+    <p>Maria lived until 1987, long enough to see herself played on stage and screen, and she had opinions. She thought the overall story was told fairly, but she felt that Mary Martin on Broadway and Julie Andrews in the film were both too sweet and gentle for the part. By her own account the real Maria had a hot temper. She would erupt in anger, throw things, slam doors, and then be sorry a few minutes later. Her stepchildren agreed. If you watch the film again, notice that the movie Maria never once loses her temper.</p>
+    <p>Maria appears in the film for about two seconds. During "I Have Confidence," as Julie Andrews crosses a square in Salzburg, the real Maria von Trapp walks past in the background wearing a headscarf.</p>
+  </div></details>
+</div></section>
+
+<!-- 5 CAPTAIN -->
+<section id="captain"><div class="wrap">
+  <div class="num">5</div><h2>The real Captain</h2>
+  <p>Georg von Trapp was born in <b>1880</b> in the port city of Zadar, which was then part of Austria-Hungary and is now in Croatia. He joined the navy, and in World War I he commanded submarines. He sank a French armored cruiser and about a dozen other ships, and Austria decorated him with its highest military honor, which came with the title of knight. That is where the "von" and the word "Captain" come from. He was a real war hero in a country that soon had no sea.</p>
+  <p>In 1912 he had married <b>Agathe Whitehead</b>, granddaughter of the English engineer who invented the torpedo. They had seven children. In 1922 Agathe died of scarlet fever, the same illness that later brought Maria into the house. Georg sold his home on the coast and moved the family to a villa in Aigen, a neighborhood on the edge of Salzburg.</p>
+  <p>This is where the movie gets him most wrong. The film's Captain is a cold man who runs his house with a bosun's whistle and forbids music. The real Georg was, by every family account, a warm and gentle father who played the violin and accordion, sang with his children, and loved music. The children were upset for the rest of their lives about how their father was shown, and Maria did not like it either. The screenwriters made him cold so that Maria could be the one who brought music back into the house.</p>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>why the Captain had an Italian passport</summary><div class="body">
+    <p>This detail explains the real escape. Georg was born in Zadar. After World War I, Zadar (Zara in Italian) was handed to Italy. Under the treaty, people born there could become Italian citizens, and Georg did, which made his wife and children Italian citizens as well. In 1938 the family therefore held passports of a country that was friendly with Germany, and could buy train tickets to Italy without anyone's permission. Most Austrians who wanted to flee had no such option.</p>
+    <p>The money is also a true part of the story, in a form the movie leaves out. The family had been wealthy, mostly from Agathe's inheritance. In the early 1930s the family moved the money to a small Austrian bank whose owner they knew, to help it survive the Depression. The bank failed anyway and most of the fortune vanished. Maria dismissed the servants, rented rooms to boarders, and the family began singing for money. The Captain was not too proud to sing; he was broke.</p>
+  </div></details>
+</div></section>
+
+<!-- 6 CHILDREN -->
+<section id="children"><div class="wrap">
+  <div class="num">6</div><h2>Seven children in the movie, ten in real life</h2>
+  <p>The movie gives the children new names, new ages, and in one case a new sex. The oldest real child was not sixteen-year-old Liesl but <b>Rupert</b>, a son born in 1911, who was 27 and a qualified doctor when the family left Austria. The film also drops the three children Maria and Georg had together: Rosmarie (born 1929), Eleonore (1931), and Johannes, who was born in Philadelphia in January 1939, a few months after the family reached America. Maria was pregnant with him during the escape.</p>
+
+  <div class="bench yi-bench look">
+    <h3>Who was who</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>In the movie</th><th>Real child</th><th>Born</th><th>Age in 1938</th><th>Later life</th></tr></thead>
+      <tbody>
+        <tr><td>Liesl, 16</td><td>Agathe</td><td>1913</td><td>25</td><td>Kindergarten teacher in Maryland; wrote her own memoir; died 2010</td></tr>
+        <tr><td>Friedrich, 14</td><td>Rupert</td><td>1911</td><td>27</td><td>Doctor; served in the U.S. Army in World War II</td></tr>
+        <tr><td>Louisa, 13</td><td>Maria Franziska</td><td>1914</td><td>24</td><td>The child Maria was sent to tutor; became a missionary in Papua New Guinea; died 2014 at 99</td></tr>
+        <tr><td>Kurt, 11</td><td>Werner</td><td>1915</td><td>23</td><td>Served in the U.S. Army; later a farmer in Vermont</td></tr>
+        <tr><td>Brigitta, 10</td><td>Hedwig</td><td>1917</td><td>21</td><td>Music teacher</td></tr>
+        <tr><td>Marta, 7</td><td>Johanna</td><td>1919</td><td>19</td><td>Returned to Austria after marrying</td></tr>
+        <tr><td>Gretl, 5</td><td>Martina</td><td>1921</td><td>17</td><td>Died in childbirth in 1951</td></tr>
+        <tr><td>(not in film)</td><td>Rosmarie</td><td>1929</td><td>9</td><td>Maria and Georg's first child</td></tr>
+        <tr><td>(not in film)</td><td>Eleonore</td><td>1931</td><td>7</td><td>Raised seven children in Vermont</td></tr>
+        <tr><td>(not in film)</td><td>Johannes</td><td>1939</td><td>born in the U.S.</td><td>Ran the family's Vermont lodge for decades</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">Matching movie children to real ones is approximate, since the writers mixed them up freely. The ages in 1938 use birth years, so some are off by a few months.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>why the writers made the changes</summary><div class="body">
+    <p>The musical needed a teenage romance, so the oldest child became a girl of sixteen; Rolf the telegram boy was invented for her. Seven children fit on a stage better than ten, and a story in which Maria arrives, falls in love, marries and flees all in one year is tighter than one that takes eleven. Max Detweiler, the funny music promoter, and Baroness Schraeder, the Captain's elegant fiancée, are both inventions. The person who really shaped the family into a choir was <b>Father Franz Wasner</b>, a young priest who came to the house in 1935 to say Mass, heard them sing, and stayed on as their music director for twenty years. He left Austria with them.</p>
+  </div></details>
+</div></section>
+
+<!-- 7 SINGERS -->
+<section id="singers"><div class="wrap">
+  <div class="num">7</div><h2>How a family became a choir</h2>
+  <p>The von Trapps were already singing together, for fun, before Maria arrived; she added more songs and taught them to sing in parts. After the bank failure in the mid-1930s, and with Father Wasner's training, the singing turned serious. In <b>1936</b> they entered a group-singing contest at the <b>Salzburg Festival</b> and won first prize, which is the real event behind the festival scene at the end of the film. The win led to concert tours across Europe, radio broadcasts, and a reputation good enough that an American booking agent offered them a tour of the United States. That contract was in hand when they left Austria.</p>
+  <p>What they sang was not what the movie shows. The real Trapp Family Choir performed church music, old madrigals and Austrian folk songs, often in Latin and German. None of the songs in the film existed before 1959. "Do-Re-Mi," "My Favorite Things," "Edelweiss" and the rest were written in New York by Rodgers and Hammerstein for the Broadway show.</p>
+
+  <div class="note">
+    <p><b>About "Edelweiss."</b> Many people, including an American president, have believed that "Edelweiss" is an old Austrian folk song or even Austria's national anthem. It is neither. Oscar Hammerstein wrote it during the show's tryouts in Boston in 1959, and it was the last song he ever wrote; he died of cancer nine months after the musical opened. The flower itself is real, a small white alpine bloom, and is a traditional symbol in Austria, Switzerland and Bavaria. Austrians who travel abroad are often surprised to be asked to sing a song most of them have never heard.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>the festival scene and the real 1938</summary><div class="body">
+    <p>The film's climax, in which the family sings at the Salzburg Festival with Nazi officers in the audience and then slips away during the applause, never happened. The real festival performance was in 1936, two years before the Anschluss. The hall in the film is the real Felsenreitschule, a theater carved into the cliff below the Salzburg fortress, and it is still the festival's main stage. In 1938 the family did perform in public one last time in Austria, at a church, and then left quietly.</p>
+    <p>After the Anschluss the Salzburg Festival itself was taken over by the Nazis. Jewish musicians, and its most famous conductor Arturo Toscanini, who refused to perform under the regime, were gone by the summer of 1938.</p>
+  </div></details>
+</div></section>
+
+<!-- 8 CARDS -->
+<section id="cards"><div class="wrap">
+  <div class="num">8</div><h2>Movie versus real life</h2>
+  <p>Each card below shows a scene or character from the film. Tap the button on a card to switch it to what actually happened, or use the switch here to flip them all at once.</p>
+  <div class="controls">
+    <span class="seg" role="group" aria-label="Show movie or real life on all cards">
+      <button class="film" id="allFilm" aria-pressed="true">Show the movie</button>
+      <button class="real" id="allReal" aria-pressed="false">Show real life</button>
+    </span>
+  </div>
+</div>
+<div class="wide">
+  <div class="vs" id="cardsBox"></div>
+  <div class="legend"><span style="--sw:var(--ok)">True, or close to it</span><span style="--sw:var(--warn)">Partly true</span><span style="--sw:var(--bad)">Invented</span></div>
+</div>
+<div class="wrap">
+  <details class="more" style="margin-top:22px"><summary>Go further: the places you saw on screen</summary><div class="body">
+    <p>The film was shot in Salzburg in the spring and summer of 1964, and most of the outdoor places are real. The family's house is two different palaces: the front is <b>Schloss Frohnburg</b> and the back terrace by the lake is <b>Schloss Leopoldskron</b>. The real villa in Aigen was too plain for Hollywood. After the family left, it was taken over by Heinrich Himmler, the head of the SS, as his Salzburg residence; today it is a small hotel. "Do-Re-Mi" ends in the <b>Mirabell Gardens</b>, which you can still walk through. The wedding was filmed at the church in <b>Mondsee</b>, a lakeside town east of Salzburg; the real wedding was at Nonnberg Abbey. The abbey gate and courtyard are the real Nonnberg. The graveyard where the family hides was built in a studio in Los Angeles, modeled on St. Peter's cemetery in Salzburg. The gazebo was built for the film and now sits in the gardens of Hellbrunn Palace, where visitors line up to see it. And the meadow in the opening shot, where Maria spins with her arms out, is not in Austria at all: it is a hillside near Marktschellenberg, just across the border in Germany.</p>
+  </div></details>
+</div></section>
+
+<!-- 9 ESCAPE -->
+<section id="escape"><div class="wrap">
+  <div class="num">9</div><h2>The escape: a hike in the movie, a train in real life</h2>
+  <p>The film ends with the family climbing over the mountains toward Switzerland, carrying suitcases and a guitar. Agathe and Maria both said afterward that this scene annoyed them more than anything else in the movie. First, Switzerland is on the far side of Austria, more than 200 kilometers to the west. Second, the mountains directly behind Salzburg lead into <b>Germany</b>, and the nearest famous spot on the other side is Berchtesgaden, where Hitler had his mountain home. Walking over those hills would have delivered the family straight to the Nazis.</p>
+  <p>What they actually did, in the summer of 1938, was pack suitcases, tell their friends they were going to Italy to sing, walk out of their back garden to the railway line, and take a train south across the Italian border using their Italian passports. Family members later said the border was closed to Austrians the very next day. From Italy they traveled to London, and in September 1938 they sailed to New York to begin their American concert tour. They never climbed anything.</p>
+
+  <div class="bench yi-bench mapwrap">
+    <h3>Two routes out of Salzburg</h3>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="Choose route">
+        <button class="film" id="rtFilm" aria-pressed="true">The movie's route</button>
+        <button class="real" id="rtReal" aria-pressed="false">The real route</button>
+      </span>
+    </div>
+    <svg id="routeMap" class="map-parchment" viewBox="0 0 800 300" role="img" aria-label="Schematic map of the North Atlantic, Europe and the eastern United States showing the film's escape route and the family's real route"></svg>
+    <p class="cap" id="routeCap">The film: over the Alps on foot toward Switzerland. On a real map, the hills behind Salzburg point into Germany, and Switzerland is a long way west.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>arriving in America</summary><div class="body">
+    <p>The family arrived in New York in the autumn of 1938 with visitor visas, a booking agent, and very little money, and set off on a bus tour of concerts. Their first American audiences found the program too serious; they learned to add folk songs and to smile more. When their six-month visas ran out they toured Scandinavia, then came back to New York in October 1939, a few weeks after World War II had begun. At the immigration desk Maria was asked how long she planned to stay and answered, "Oh, I am so glad to be here. I never want to leave again!" That was the wrong thing to say on a visitor visa. The whole family was held on Ellis Island for several days before being released.</p>
+    <p>In 1942 they bought a farm in <b>Stowe, Vermont</b>, because the hills reminded them of Austria. The two oldest sons served in the U.S. Army in the war. The family became American citizens in 1948. The Trapp Family Singers kept touring until 1957, and the farm became the Trapp Family Lodge, which the family still runs.</p>
+  </div></details>
+</div></section>
+
+<!-- 10 TIMELINE -->
+<section id="timeline"><div class="wrap">
+  <div class="num">10</div><h2>Sixty years in one slider</h2>
+  <p>Green dots are the family. Orange dots are what was happening in Austria and the world at the same time. Drag the slider or press the arrow keys to move through the years.</p>
+</div>
+<div class="wide">
+  <div class="bench yi-bench">
+    <div class="controls"><label for="yr">Year: <span id="yrVal">1905</span></label><input type="range" id="yr" min="1905" max="1965" value="1905" step="1"></div>
+    <div class="tl-track"><svg id="tlSvg" viewBox="0 0 900 90" preserveAspectRatio="none"></svg></div>
+    <div class="tl-event" id="tlEvent" aria-live="polite"></div>
+    <div class="tl-list" id="tlList"></div>
+  </div>
+</div></section>
+
+<!-- 11 AFTER -->
+<section id="after"><div class="wrap">
+  <div class="num">11</div><h2>What happened to the story afterward</h2>
+  <p>Georg died in 1947 and is buried on the family's land in Vermont. Maria wrote her book in 1949, and in 1956 she sold the film rights to a German producer for 9,000 dollars, in cash, not knowing she was signing away every future version. When the Broadway musical and then the Hollywood film made hundreds of millions of dollars, the family received almost none of it.</p>
+  <p>The film opened on March 2, 1965, and became the most successful film in the world for several years, winning five Academy Awards including Best Picture and Best Director. It saved its studio, 20th Century Fox, from going out of business. In Austria and Germany it flopped and was quickly forgotten; most Austrians have never seen it. In Salzburg, though, the tourists kept arriving, and the city eventually gave in: there are Sound of Music bus tours every day, and a museum about the film has been planned for 2026.</p>
+  <p>Maria von Trapp died in 1987 at the age of 82. Maria Franziska, the girl the tutor was sent for in 1926, lived until 2014. Johannes, the son born in Philadelphia, still lives in Vermont.</p>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>what the family thought of the movie</summary><div class="body">
+    <p>The children were asked about the film for the rest of their lives, and they gave consistent answers. They liked Julie Andrews. They disliked the picture of their father. They objected to being shown singing only light music when they had performed Bach and Palestrina in concert halls. They thought the escape scene was silly. And they recognized that the film, whatever it got wrong, had preserved the heart of the story: a family that decided to give up a comfortable life rather than cooperate with a regime it despised. Johannes put it this way in an interview: the film "simplifies everything," and the reality was less glamorous but more interesting. That is a fair description of almost every movie made from a true story.</p>
+  </div></details>
+</div></section>
+
+<!-- QUIZ -->
+<section id="quiz"><div class="wrap">
+  <div class="num">Quiz</div><h2>Twenty questions</h2>
+  <div id="quizbox"></div>
+</div></section>
+
+<!-- GLOSSARY -->
+<section id="glossary"><div class="wrap">
+  <div class="num">Glossary</div><h2>Words from the explainer</h2>
+  <dl class="gloss">
+    <dt>Anschluss</dt><dd>German for "joining." The takeover of Austria by Germany on March 12, 1938.</dd>
+    <dt>Austria-Hungary</dt><dd>The large empire ruled from Vienna until 1918, which Georg served as a naval officer.</dd>
+    <dt>Nazi</dt><dd>A member of Hitler's party, which ruled Germany as a dictatorship from 1933 to 1945.</dd>
+    <dt>Dictatorship</dt><dd>A government in which one person or party holds all power and people cannot vote them out.</dd>
+    <dt>Plebiscite</dt><dd>A vote by all the people of a country on one question. Schuschnigg planned one; Hitler stopped it and held a rigged one instead.</dd>
+    <dt>Abbey</dt><dd>A community of monks or nuns and the buildings they live in. Nonnberg is a Benedictine abbey of nuns.</dd>
+    <dt>Novice / postulant</dt><dd>Someone training to become a nun who has not yet taken final vows. Maria never took them.</dd>
+    <dt>Governess</dt><dd>A woman hired to teach and look after children in their home. The film calls Maria one; in reality she tutored one child.</dd>
+    <dt>Madrigal</dt><dd>A song for several voices without instruments, popular in the 1500s. A specialty of the real Trapp singers.</dd>
+    <dt>Salzburg Festival</dt><dd>A famous summer festival of music and theater held in Salzburg since 1920.</dd>
+    <dt>Holocaust</dt><dd>The murder of about six million Jewish people by the Nazis and their helpers during World War II.</dd>
+    <dt>Visa</dt><dd>Permission to enter a country for a set time. The family's first visas allowed six months.</dd>
+  </dl>
+</div></section>
+
+<footer><div class="wrap">
+  <h2>Sources</h2>
+  <p><b>Where this comes from.</b> The family details follow Maria von Trapp's own memoir, her stepdaughter Agathe's memoir, and the U.S. National Archives' records of the family's immigration, as summarized in Joan Gearin's article "Movie vs. Reality: The Real Story of the von Trapp Family" (Prologue, 2005). The Austrian history follows standard accounts of the Anschluss. Where the sources disagree on a detail, the explainer says so or leaves it out.</p>
+  <ol>
+    <li>Gearin, J. "Movie vs. Reality: The Real Story of the von Trapp Family." Prologue Magazine, U.S. National Archives, Winter 2005.</li>
+    <li>von Trapp, M. The Story of the Trapp Family Singers. Lippincott, 1949.</li>
+    <li>von Trapp, A. Memories Before and After The Sound of Music. 2003.</li>
+    <li>History.com, "The Real History Behind The Sound of Music."</li>
+    <li>Britannica, "Anschluss" and "Trapp Family."</li>
+    <li>United States Holocaust Memorial Museum, Holocaust Encyclopedia, "Austria."</li>
+    <li>Rick Steves, "The Sound of Music Debunked."</li>
+  </ol>
+</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const css=(v,e)=>getComputedStyle(e||document.documentElement).getPropertyValue(v).trim();
+const el=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+
+/* open all + theme */
+$('#openAll').addEventListener('click',()=>{const ds=[...document.querySelectorAll('details.more')];const allOpen=ds.every(d=>d.open);ds.forEach(d=>d.open=!allOpen);$('#openAll').textContent=allOpen?'Open every Go further panel':'Close every Go further panel';});
+const root=document.documentElement;
+function isDark(){const t=root.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches;}
+const redraws=[];function redrawAll(){redraws.forEach(f=>f());}window.addEventListener('bmyi-theme',redrawAll);
+
+/* 8: movie vs real cards */
+const CARDS=[
+ ['Maria arrives as governess to seven children','Maria is sent from the abbey to be governess to all seven children, who have driven away a dozen governesses before her.','Maria was sent in 1926 to tutor one child, Maria Franziska, who was recovering from scarlet fever. The other children had a governess already. She was meant to stay ten months.','m','Partly true'],
+ ['Maria and the Captain fall in love and marry in 1938','The wedding happens weeks before the Anschluss, and the honeymoon is cut short by the Nazi takeover.','They married on November 26, 1927, at Nonnberg Abbey, eleven years before the Anschluss. Maria said she married him for the children and grew to love him later.','f','Invented timing'],
+ ['The Captain runs his home with a whistle','Georg summons his children with a bosun\'s whistle, dresses them in sailor suits, and bans singing and play after his wife\'s death.','The family described him as gentle and affectionate. He played violin and accordion, sang with the children, and encouraged their music. The children objected to this portrayal for the rest of their lives.','f','Invented'],
+ ['Liesl, sixteen going on seventeen','The oldest child is a girl of sixteen who sneaks out to meet Rolf, the telegram boy.','The oldest child was Rupert, a 27-year-old doctor. Agathe, the oldest girl, was 25. Rolf never existed.','f','Invented'],
+ ['Max Detweiler and the Baroness','Max, a charming music promoter, pushes the family to perform. Baroness Schraeder is the Captain\'s wealthy fiancée.','Both are inventions. The family\'s real musical mentor was Father Franz Wasner, a priest who lived with them and conducted them for twenty years. There was no baroness.','f','Invented'],
+ ['The family wins the Salzburg Festival','The family sings at the festival in 1938 under Nazi guard and wins, then escapes during the awards.','They did win first prize at a Salzburg Festival singing contest, but in 1936, two years earlier. The 1938 festival escape never happened.','m','Partly true'],
+ ['The Captain tears down the Nazi flag','Georg comes home to find a swastika flag on his house and rips it in half.','The family did refuse to fly the flag, which was a risky act in 1938. Whether he tore one down is a Hollywood touch; refusing to hang it at all is what the family recalled.','m','Mostly true'],
+ ['A telegram orders him into the German navy','Georg is ordered to report to the German naval base at Bremerhaven, and this is what forces the family to flee.','Georg really was offered a command in the German navy and turned it down. The family was also asked to sing at Hitler\'s birthday celebration, and Rupert was offered a hospital job. All refused.','t','True'],
+ ['The songs','The children already know Austrian songs, and "Edelweiss" is a beloved old folk tune the whole audience sings along to.','Every song in the film was written in New York in 1959 by Rodgers and Hammerstein. The real family sang sacred music, madrigals and folk songs. "Edelweiss" was Hammerstein\'s last song.','f','Invented'],
+ ['Seven children','Liesl, Friedrich, Louisa, Kurt, Brigitta, Marta and Gretl.','Ten children: seven from Georg\'s first marriage with different names and ages, plus Rosmarie, Eleonore and Johannes, born to Maria. The film also skips the family losing its fortune in a bank failure.','m','Partly true'],
+ ['Hiding in the abbey cemetery','The family hides among the tombs at the abbey while Nazi soldiers search with flashlights; Rolf finds them and blows the whistle.','Never happened. The nuns did not disable any cars, either. The family left openly from their own house.','f','Invented'],
+ ['Climbing every mountain to Switzerland','The family hikes over the Alps to freedom in Switzerland.','They took a train to Italy in summer 1938 on Italian passports, then went to London and sailed to New York in September. The mountains behind Salzburg lead into Germany.','f','Invented']
+];
+const box=$('#cardsBox');
+CARDS.forEach(c=>{const d=document.createElement('div');d.className='flip';d.setAttribute('data-side','film');
+  const v=c[3]==='t'?'t':c[3]==='m'?'m':'f';
+  d.innerHTML='<div class="top"><h3>'+c[0]+'</h3><button class="sw" aria-label="Switch this card">Show real life</button></div>'+
+   '<div class="face film"><span class="lab">In the movie</span><p>'+c[1]+'</p></div>'+
+   '<div class="face real"><span class="lab">What happened</span><p>'+c[2]+'</p><span class="verdict '+v+'">'+c[4]+'</span></div>';
+  d.querySelector('.sw').addEventListener('click',()=>setSide(d,d.getAttribute('data-side')==='film'?'real':'film'));
+  box.appendChild(d);});
+function setSide(d,s){d.setAttribute('data-side',s);d.querySelector('.sw').textContent=s==='film'?'Show real life':'Show the movie';}
+$('#allFilm').addEventListener('click',()=>{document.querySelectorAll('.flip').forEach(d=>setSide(d,'film'));$('#allFilm').setAttribute('aria-pressed','true');$('#allReal').setAttribute('aria-pressed','false');});
+$('#allReal').addEventListener('click',()=>{document.querySelectorAll('.flip').forEach(d=>setSide(d,'real'));$('#allFilm').setAttribute('aria-pressed','false');$('#allReal').setAttribute('aria-pressed','true');});
+
+/* 9: route map. Two views: a zoomed Alps map for the film's route, a North Atlantic map for the real one. */
+(function(){
+  const svg=$('#routeMap');let mode='film';
+  // macro projection (lon -80..20, lat 34..58)
+  const XM=lon=>(lon+80)*8, YM=lat=>(58-lat)*11.5;
+  // zoom projection (lon 7..17.5, lat 46.5..49.2), x scale 76.19 px/deg, y corrected by cos(47 deg)
+  const XZ=lon=>(lon-7)*76.19, YZ=lat=>(49.2-lat)*112;
+  const P=(pts,X,Y)=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  const europe=[[ -5.3,36.1],[-9.1,38.7],[-9.3,42.9],[-2.9,43.3],[-1.2,45.0],[-4.5,48.4],[-1.6,49.6],[1.9,51.0],[4.9,52.4],[8.1,55.5],[10.5,57.6],[20,58.5],[20,34],[-5.3,36.1]];
+  const italy=[[7.5,43.8],[10.3,43.9],[12.5,41.9],[15.6,38.0],[16.5,39.5],[18.5,40.1],[16.0,41.8],[13.5,43.6],[12.3,45.4],[13.7,45.6],[14,46.5],[7.0,45.9]];
+  const britain=[[-5.7,50.1],[1.4,51.2],[1.7,52.7],[-0.2,54.2],[-1.6,55.6],[-3.0,58.6],[-5.0,58.6],[-6.2,56.5],[-4.8,54.8],[-3.2,53.4],[-4.6,52.8],[-5.3,51.7]];
+  const ireland=[[-6.0,52.2],[-6.2,53.9],[-8.3,55.3],[-10.0,54.0],[-10.2,51.8],[-8.5,51.5]];
+  const namer=[[-80,34],[-75.5,35.3],[-76.0,37.0],[-74.0,40.5],[-71.0,41.5],[-70.0,42.0],[-70.8,43.1],[-68.0,44.4],[-66.0,45.0],[-64.0,46.0],[-61.0,46.9],[-60.0,47.5],[-55.5,47.0],[-52.7,47.6],[-55.0,50.5],[-56.0,52.0],[-60,55],[-64,58.5],[-80,58.5]];
+  const places={salz:[13.04,47.80],bolz:[11.35,46.5],brenner:[11.5,47.0],lond:[-0.1,51.5],ny:[-74.0,40.7],zur:[8.54,47.38],berch:[13.0,47.63],munich:[11.58,48.14],vienna:[16.37,48.21],inns:[11.39,47.27],breg:[9.75,47.5]};
+  function txt(x,y,s,o){const e=el('text',Object.assign({x,y,'font-size':12,fill:css('--ink-2',svg)},o||{}),svg);e.textContent=s;return e;}
+  function dot(X,Y,k,label,dx,dy,c,o){const p=places[k];el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:c||css('--ink-2',svg),stroke:'#fff','stroke-width':1.5},svg);txt(X(p[0])+(dx||8),Y(p[1])+(dy||4),label,Object.assign({'font-weight':700,fill:css('--ink',svg)},o||{}));}
+  function drawFilm(){
+    const X=XZ,Y=YZ,land='rgba(240,232,210,0.55)',line=css('--line',svg),ink2=css('--ink-2',svg),film=css('--heat',svg),real=css('--glow',svg),nazi=css('--nazi',svg);
+    el('image',{href:'img/som_film.png',x:0,y:0,width:800,height:300},svg);
+    txt(X(9.4),Y(46.85),'THE ALPS',{'font-weight':700,'font-size':13,fill:ink2,'letter-spacing':'.1em'});
+    // simplified borders
+    const dash={fill:'none',stroke:ink2,'stroke-width':2,'stroke-dasharray':'7 5'};
+    el('path',Object.assign({d:P([[13.8,48.77],[13.5,48.55],[12.76,48.3],[12.95,47.85],[12.92,47.72],[13.0,47.74],[13.1,47.68],[13.08,47.5],[12.85,47.48],[12.75,47.62],[12.17,47.58],[11.0,47.4],[9.7,47.55]],X,Y)},dash),svg);
+    el('path',Object.assign({d:P([[9.55,47.55],[9.6,47.05],[10.4,46.9],[11.5,47.0],[12.3,47.0],[12.7,46.7],[13.7,46.5]],X,Y)},dash),svg);
+    // country labels
+    txt(X(11.6),Y(48.6),'GERMANY',{'font-weight':700,'font-size':16,fill:nazi});
+    txt(X(14.2),Y(47.95),'AUSTRIA',{'font-weight':700,'font-size':16,fill:real});
+    txt(X(7.3),Y(47.9),'SWITZERLAND',{'font-weight':700,'font-size':13,fill:ink2});
+    txt(X(11.8),Y(46.6),'ITALY',{'font-weight':700,'font-size':16,fill:film});
+    txt(X(15.3),Y(49.05),'CZECHOSLOVAKIA',{'font-weight':700,'font-size':12,fill:ink2});
+    // cities
+    dot(X,Y,'munich','Munich',8,4);dot(X,Y,'vienna','Vienna',-50,-8);dot(X,Y,'inns','Innsbruck',8,14);dot(X,Y,'zur','Zurich',8,-6);dot(X,Y,'brenner','Brenner Pass',8,14,ink2,{'font-weight':400});
+    dot(X,Y,'salz','Salzburg',10,-8,real,{'font-size':15});
+    el('circle',{cx:X(13.0),cy:Y(47.63),r:5,fill:nazi,stroke:'#fff','stroke-width':1.5},svg);
+    txt(X(13.1),Y(47.57),'Berchtesgaden, Germany: Hitler\'s house, 20 km',{'font-size':12,fill:css('--ink',svg)});
+    // the film's route west, and the honest arrow south
+    el('defs',{},svg).innerHTML='<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+film+'"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+nazi+'"/></marker>';
+    el('path',{d:`M${X(13.04)} ${Y(47.8)} Q ${X(11.3)} ${Y(47.25)} ${X(9.65)} ${Y(47.2)}`,fill:'none',stroke:film,'stroke-width':3.5,'class':'walk','marker-end':'url(#ma)'},svg);
+    el('path',{d:`M${X(13.04)} ${Y(47.78)} L${X(13.01)} ${Y(47.66)}`,fill:'none',stroke:nazi,'stroke-width':3,'marker-end':'url(#mn)'},svg);
+    txt(X(7.25),Y(48.95),'The film: walk west over the Alps to Switzerland.',{'font-weight':700,'font-size':14,fill:film});
+    txt(X(7.25),Y(48.8),'More than 200 km, with suitcases and a guitar. The hills',{'font-size':12,fill:film});
+    txt(X(7.25),Y(48.67),'behind Salzburg actually lead south, into Germany.',{'font-size':12,fill:film});
+    // scale bar: 100 km = 1.32 deg of longitude at this latitude
+    const sx=X(7.3),sy=288;el('line',{x1:sx,y1:sy,x2:sx+100.6,y2:sy,stroke:css('--ink'),'stroke-width':3},svg);txt(sx,sy-6,'100 km',{'font-size':11,fill:css('--ink')});
+    txt(X(14.9),288,'Simplified borders as in early 1938.',{'font-size':11});
+  }
+  function drawReal(){
+    const X=XM,Y=YM,land='rgba(240,232,210,0.55)',line=css('--line',svg),ink2=css('--ink-2',svg),real=css('--glow',svg);
+    el('image',{href:'img/som_real.png',x:0,y:0,width:800,height:300},svg);
+    txt(X(-72),Y(49.5),'NORTH AMERICA',{'font-weight':700,'font-size':13});
+    txt(X(-40),Y(44),'Atlantic Ocean',{'font-style':'italic','font-size':13});
+    txt(X(-3.5),Y(47.2),'EUROPE',{'font-weight':700,'font-size':13});
+    el('defs',{},svg).innerHTML='<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+real+'"/></marker>';
+    const seg=(a,b,curve)=>{const p=places[a],q=places[b];const mx=(X(p[0])+X(q[0]))/2,my=(Y(p[1])+Y(q[1]))/2-(curve||0);el('path',{d:`M${X(p[0])} ${Y(p[1])} Q ${mx} ${my} ${X(q[0])} ${Y(q[1])}`,fill:'none',stroke:real,'stroke-width':3,'marker-end':'url(#mr)'},svg);};
+    seg('salz','bolz',0);seg('bolz','lond',40);seg('lond','ny',90);
+    dot(X,Y,'salz','Salzburg',-66,-8,real);
+    dot(X,Y,'bolz','Italy, by train, summer 1938',-150,22,real);
+    dot(X,Y,'lond','London',8,-6,real);
+    dot(X,Y,'ny','New York, by ship, September 1938',8,16,real);
+    txt(X(-78),Y(37.2),'The real route: a train to Italy on Italian passports, then London,',{fill:real,'font-weight':700,'font-size':13});
+    txt(X(-78),Y(35.9),'then a ship to New York for a concert tour. No mountains.',{fill:real,'font-weight':700,'font-size':13});
+    txt(X(-78),Y(34.6),'Simplified coastlines. Vermont, where they settled in 1942, is north of New York.',{'font-size':11});
+  }
+  function draw(){svg.innerHTML='';if(mode==='film')drawFilm();else drawReal();}
+  function setMode(m){mode=m;$('#rtFilm').setAttribute('aria-pressed',m==='film');$('#rtReal').setAttribute('aria-pressed',m==='real');
+    $('#routeCap').textContent=m==='film'?'The film: over the Alps on foot toward Switzerland. On a real map, the hills behind Salzburg point into Germany, and Switzerland is a long way west.':'Real life: a train ride south, a stay in Italy and London, and a ship across the Atlantic. The family arrived in New York in the autumn of 1938 with a concert contract and very little else.';draw();}
+  $('#rtFilm').addEventListener('click',()=>setMode('film'));$('#rtReal').addEventListener('click',()=>setMode('real'));
+  draw();redraws.push(draw);
+})();
+
+/* 10: timeline */
+(function(){
+  const EV=[
+   [1905,'fam','Maria Augusta Kutschera is born on a train arriving in Vienna.'],
+   [1912,'fam','Georg von Trapp, a naval officer, marries Agathe Whitehead.'],
+   [1914,'world','World War I begins. Austria-Hungary fights alongside Germany. Georg commands submarines.'],
+   [1918,'world','The war ends. Austria-Hungary breaks apart. Austria becomes a small republic with no coast and no navy.'],
+   [1922,'fam','Agathe dies of scarlet fever, leaving Georg with seven children. He moves the family to Salzburg.'],
+   [1924,'fam','Maria enters Nonnberg Abbey in Salzburg to become a nun.'],
+   [1926,'fam','The abbey sends Maria to the von Trapp house to tutor one sick child for ten months.'],
+   [1927,'fam','Maria and Georg marry on November 26 at Nonnberg Abbey.'],
+   [1929,'world','The Great Depression begins. Rosmarie, Maria and Georg\'s first child, is born the same year.'],
+   [1931,'fam','Eleonore is born.'],
+   [1933,'world','Adolf Hitler becomes chancellor of Germany. The Nazis begin turning Germany into a dictatorship.'],
+   [1935,'fam','The family\'s bank fails and most of their money is lost. Father Franz Wasner arrives and becomes their music director.'],
+   [1936,'fam','The Trapp Family Choir wins first prize at a Salzburg Festival singing contest and begins touring Europe.'],
+   [1938,'world','March 12: German troops enter Austria. The Anschluss makes Austria part of Germany. The family refuses to sing for Hitler\'s birthday and leaves by train for Italy in the summer, then sails to New York in September.'],
+   [1939,'world','January: Johannes is born in Philadelphia. September: Germany invades Poland and World War II begins. October: the family is held briefly at Ellis Island.'],
+   [1942,'fam','The family buys a farm in Stowe, Vermont. Rupert and Werner serve in the U.S. Army.'],
+   [1945,'world','Germany surrenders in May. Austria is occupied by the Allies.'],
+   [1947,'fam','Georg von Trapp dies in Vermont.'],
+   [1949,'fam','Maria publishes The Story of the Trapp Family Singers.'],
+   [1950,'fam','The farm opens to guests as the Trapp Family Lodge.'],
+   [1955,'world','Austria becomes a fully independent country again.'],
+   [1956,'fam','Maria sells the film rights for 9,000 dollars. The German film Die Trapp-Familie is a hit in Europe.'],
+   [1957,'fam','The Trapp Family Singers give their last concert tour.'],
+   [1959,'world','The Sound of Music opens on Broadway with Mary Martin. "Edelweiss" is added during tryouts in Boston.'],
+   [1960,'world','Oscar Hammerstein dies. "Edelweiss" was his last song.'],
+   [1964,'world','Robert Wise films The Sound of Music in Salzburg and Los Angeles.'],
+   [1965,'world','March 2: the film premieres in New York. It wins five Academy Awards including Best Picture.']
+  ];
+  const s=$('#yr'),svg=$('#tlSvg'),ev=$('#tlEvent'),list=$('#tlList');
+  const X=y=>20+(y-1905)*(860/60);
+  EV.forEach(e=>{const d=document.createElement('div');d.innerHTML='<span class="d" style="background:var(--'+(e[1]==='fam'?'glow':'heat')+')"></span><b>'+e[0]+'</b><span>'+e[2]+'</span>';d.dataset.y=e[0];d.addEventListener('click',()=>{s.value=e[0];upd();});d.style.cursor='pointer';list.appendChild(d);});
+  function drawTrack(){
+    svg.innerHTML='';const ink2=css('--ink-2'),line=css('--line');
+    el('line',{x1:20,y1:50,x2:880,y2:50,stroke:line,'stroke-width':2},svg);
+    for(let y=1910;y<=1960;y+=10){el('line',{x1:X(y),y1:44,x2:X(y),y2:56,stroke:ink2},svg);const t=el('text',{x:X(y),y:78,'text-anchor':'middle','font-size':12,fill:ink2},svg);t.textContent=y;}
+    EV.forEach(e=>{el('circle',{cx:X(e[0]),cy:e[1]==='fam'?34:50,r:5,fill:css(e[1]==='fam'?'--glow':'--heat'),opacity:0.85},svg);});
+    const cur=+s.value;el('line',{x1:X(cur),y1:14,x2:X(cur),y2:62,stroke:css('--ink'),'stroke-width':2,id:'tlCur'},svg);
+  }
+  function upd(){
+    const y=+s.value;$('#yrVal').textContent=y;drawTrack();
+    let e=null;for(const x of EV){if(x[0]<=y)e=x;}
+    const exact=EV.filter(x=>x[0]===y);
+    if(exact.length){e=exact[0];}
+    if(e){const stale=e[0]!==y;ev.innerHTML='<span class="y">'+e[0]+'</span><span class="who '+(e[1]==='fam'?'fam':'world')+'">'+(e[1]==='fam'?'The family':'Austria and the world')+'</span><p>'+e[2]+(stale?' <span style="color:var(--ink-2)">(most recent event before '+y+')</span>':'')+'</p>';}
+    [...list.children].forEach(d=>d.classList.toggle('now',+d.dataset.y===(e?e[0]:-1)));
+  }
+  s.addEventListener('input',upd);upd();redraws.push(drawTrack);
+})();
+
+
+})();
+</script>
+<script src="../quiz.js"></script>
+<script src="../scoreboard.js"></script>
+<script>YIQuiz.mount(document.getElementById('quizbox'),[{"q": "Where is Salzburg?", "o": ["In Switzerland, near Zurich", "In Austria, right on the border with Germany", "In Germany, near Munich", "In Italy, near the Alps"], "a": 1, "e": "From the hills where Maria sings the opening song, you can see German mountains. Switzerland is well over 200 kilometers away to the west, which matters for the escape."}, {"q": "Which came first in the telling of the story?", "o": ["The 1965 Hollywood film", "The Broadway musical of 1959", "Maria von Trapp’s own book, published in 1949", "The West German films of 1956 and 1958"], "a": 2, "e": "Maria wrote The Story of the Trapp Family Singers in 1949 to help the family earn money after Georg died. Each retelling simplified the one before it."}, {"q": "What happened to Austria after World War I?", "o": ["It became part of Germany", "It grew into a huge empire", "It shrank from the heart of the Austria-Hungary empire to a small, landlocked republic of about six million people", "It became part of Italy"], "a": 2, "e": "People in Vienna joked that Austria was now a head without a body."}, {"q": "What was the Anschluss?", "o": ["A music festival in Salzburg", "Germany taking over Austria in March 1938", "The treaty that ended World War I", "A vote for Austrian independence"], "a": 1, "e": "German troops entered Austria on March 12, 1938, and Austria was declared part of Germany the next day."}, {"q": "What did Kurt Schuschnigg, Austria’s chancellor, try to do after Hitler summoned him to Berchtesgaden?", "o": ["He announced a vote so Austrians could decide whether to stay independent", "He joined the Nazi Party", "He moved the government to Salzburg", "He declared war on Germany"], "a": 0, "e": "Hitler would not allow the vote. In April the Nazis held their own vote, which they said showed 99.7 percent approval, but the ballot was not secret and people who voted no could be punished."}, {"q": "Which of these did the von Trapps refuse after the Anschluss?", "o": ["A holiday in Italy", "A command in the German navy for Georg, a hospital job for Rupert, and an invitation to sing for Hitler’s birthday", "A concert tour of the United States", "A new house in Vienna"], "a": 1, "e": "They also refused to fly the Nazi flag from their house. Refusing powerful people in a dictatorship is dangerous, so they decided to leave."}, {"q": "Why was Maria sent from the abbey to the von Trapp house in 1926?", "o": ["To be governess to seven children", "To tutor one daughter, also named Maria, who was recovering from scarlet fever", "To cook for the family", "To teach the Captain to sing"], "a": 1, "e": "The nuns did find her a handful. She was supposed to stay ten months and then return to Nonnberg Abbey, which has stood on its hill since the year 714."}, {"q": "When did Maria and the Captain actually marry?", "o": ["1927, eleven years before the Anschluss", "1938, a few weeks before the Anschluss", "1939, after reaching America", "1936, after the Salzburg Festival"], "a": 0, "e": "November 26, 1927, at Nonnberg Abbey. Maria was 22 and Georg was 47. The film squeezes eleven years into one."}, {"q": "What did the real Maria think of Julie Andrews and Mary Martin?", "o": ["That they were exactly like her", "That they were too sweet and gentle, since the real Maria had a hot temper", "That they sang badly", "She never saw the film"], "a": 1, "e": "By her own account she would erupt in anger, throw things, slam doors, and then be sorry a few minutes later. The movie Maria never once loses her temper."}, {"q": "What did Georg von Trapp do in World War I?", "o": ["He was a schoolteacher in Salzburg", "He commanded submarines in the Austro-Hungarian Navy and sank a French armored cruiser", "He was a pilot", "He ran the Salzburg Festival"], "a": 1, "e": "Austria decorated him with its highest military honor, which came with the title of knight. After 1918 Austria had no sea and no navy, so he had nothing to command."}, {"q": "How does the film get the Captain most wrong?", "o": ["It shows him as a cold man who forbids music, when he was a warm father who played violin and accordion and sang with his children", "It shows him as too young", "It shows him as a pilot instead of a sailor", "It gives him the wrong name"], "a": 0, "e": "The screenwriters made him cold so that Maria could be the one who brought music back into the house. The children were upset about it for the rest of their lives."}, {"q": "Why did the family start singing for money in the 1930s?", "o": ["Because the Nazis ordered them to", "Because they had moved their money to a small Austrian bank that failed, and most of the fortune vanished", "Because Maria wanted to be famous", "Because the Salzburg Festival paid well"], "a": 1, "e": "Maria dismissed the servants and rented rooms to boarders. The Captain was not too proud to sing; he was broke."}, {"q": "How many children were in the real family?", "o": ["Seven", "Ten: Georg and Agathe’s seven, plus Rosmarie, Eleonore and Johannes", "Five", "Twelve"], "a": 1, "e": "The oldest real child was Rupert, a son born in 1911 who was a qualified doctor when the family left. Johannes was born in Philadelphia in January 1939."}, {"q": "Which of these people really existed?", "o": ["Rolf the telegram boy", "Max Detweiler", "Father Franz Wasner", "Baroness Schraeder"], "a": 2, "e": "Father Wasner was the priest who trained the family as singers and left Austria with them. Rolf, Max and the Baroness were invented."}, {"q": "What real event is behind the festival scene at the end of the film?", "o": ["A concert for Hitler’s birthday", "The family winning first prize in a group-singing contest at the Salzburg Festival in 1936", "A church concert in Vienna", "Nothing; it was entirely invented"], "a": 1, "e": "The win led to concert tours across Europe, radio broadcasts and an American booking agent’s offer. The real festival performance was in 1936, two years before the Anschluss."}, {"q": "What did the real Trapp Family Choir sing?", "o": ["Do-Re-Mi and My Favorite Things", "Church music, old madrigals and Austrian folk songs, often in Latin and German", "Only songs in English", "Opera arias"], "a": 1, "e": "None of the songs in the film existed before 1959. They were written in New York by Rodgers and Hammerstein for the Broadway show."}, {"q": "Where did the song \"Edelweiss\" come from?", "o": ["An old Austrian folk song", "Austria’s national anthem", "Rodgers and Hammerstein wrote it in 1959", "A Swiss mountain song"], "a": 2, "e": "It was the last song Oscar Hammerstein wrote, added during the show’s tryouts in Boston. Most Austrians have never heard it."}, {"q": "How did the real von Trapp family leave Austria?", "o": ["Over the mountains to Switzerland", "By train to Italy", "By plane to London", "By ship from Vienna"], "a": 1, "e": "They walked out of their garden to the railway line and took a train to Italy on their Italian passports, then went to London and sailed to New York."}, {"q": "Why could the family travel to Italy so easily?", "o": ["They had Italian passports because Georg was born in Zadar", "Italy had no border guards", "The Nazis gave them permission", "They were Italian citizens by marriage"], "a": 0, "e": "Zadar became Italian after World War I, which made Georg and his family Italian citizens. That passport was their way out."}, {"q": "What happened to the money when the story became a musical and a film?", "o": ["The family became very rich", "Maria had sold the film rights in 1956 for 9,000 dollars, so the family received almost none of it", "The family bought the Salzburg Festival", "The studio went out of business"], "a": 1, "e": "The film opened on March 2, 1965, won five Academy Awards including Best Picture, and saved 20th Century Fox. In Austria it flopped."}],{slug:"sound-of-music"});</script>
+</body></html>

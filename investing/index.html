@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brain Modulation for Young Investigators: How your $2,000 grows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+<style>:root{
+  --surface:#f5efe3; --surface-raised:#fdfaf3; --surface-sunken:#ebe3d2;
+  --ink:#2b2a26; --ink-muted:#5f5b52; --line:#d8cfbb; --line-strong:#8a8272;
+  --spark:#c4613c; --on-spark:#ffffff; --spark-text:#9c4425; --spark-soft:#f4ddcd;
+  --teal:#4f7a5a; --on-teal:#ffffff; --teal-text:#3a6245; --teal-soft:#dde9d8;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#f3e8c3;
+  --danger:#b8463a; --on-danger:#ffffff; --danger-text:#9a3327; --danger-soft:#f6dcd6;
+  --focus-ring:#4f7a5a; --code-bg:#262b36; --code-ink:#eef0f4; --code-comment:#9aa3b2; --code-keyword:#ffb38a; --code-string:#9fe2d8;
+  --shadow-card:0 1px 2px rgba(23,25,31,.06), 0 8px 24px rgba(23,25,31,.08);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --radius-sm:6px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-sans:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+
+  --paper:var(--surface); --panel:var(--surface-raised); --muted:var(--ink-muted); --rule:var(--line);
+  --index:#4f7a5a; --apple:#c4613c; --cautious:#c9a43a; --feed1:#5e8ab0; --feed2:#7a5a8a; --guess:#3f6fa8;
+  --band:rgba(255,255,255,.4); --tongue:#B0124A; --eye:#FFFFFF; --pupil:#12241A;
+  --display:var(--font-display); --body:var(--font-sans);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --index:#7fb08b; --apple:#e08a62; --cautious:#e3c56a; --feed1:#8fb3d4; --feed2:#b09ac4; --guess:#8aaee0;
+  --band:rgba(0,0,0,.3); --tongue:#FF8FB5;
+}}
+:root[data-theme="dark"]{
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --index:#7fb08b; --apple:#e08a62; --cautious:#e3c56a; --feed1:#8fb3d4; --feed2:#b09ac4; --guess:#8aaee0;
+  --band:rgba(0,0,0,.3); --tongue:#FF8FB5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+
+
+
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+main { max-width: 43rem; margin: 0 auto; padding: 2.25rem 1.25rem 4rem; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; }
+h1 {
+  font-size: clamp(2.6rem, 11vw, 4.9rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.025em;
+}
+h2 {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  margin-bottom: 1rem;
+}
+h3 { font-size: 1.2rem; font-weight: 700; margin: 1.75rem 0 .35rem; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.25rem; margin-top: 1.25rem; max-width: 34rem; }
+section { margin-top: 4rem; }
+strong { font-weight: 700; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--index); outline-offset: 3px; border-radius: 4px; }
+
+.yi-hero{margin:1.5rem 0 0}.yi-hero img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
+.hero-plot { margin-top: 1.5rem; }
+.hero-plot text { font-family: var(--display); font-weight: 700; font-size: 15px; fill: var(--ink); }
+
+/* worked sums */
+.sum {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: .85rem 1rem;
+  margin: 1rem 0 1.25rem;
+}
+.sum span {
+  display: block;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: .2rem;
+}
+
+/* 500 scales */
+.scales { margin: 1.5rem 0 .5rem; }
+.scales svg { display: block; width: 100%; height: auto; }
+figure { margin: 1.5rem 0; }
+figcaption { color: var(--muted); font-size: 1rem; margin-top: .6rem; }
+
+/* charts */
+.plot svg { display: block; }
+.plot text { font-family: var(--body); font-size: 12.5px; fill: var(--muted); }
+.plot .grid { stroke: var(--rule); stroke-width: 1; }
+.controls { margin-top: .75rem; }
+.controls label, .knob label { display: block; font-weight: 700; margin-bottom: .25rem; }
+input[type="range"] { width: 100%; accent-color: var(--index); height: 2rem; margin: 0; }
+.ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .95rem; }
+button.play {
+  font: inherit;
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  padding: .6rem 1.15rem;
+  margin-top: .85rem;
+  cursor: pointer;
+}
+.age {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin: 1.25rem 0 .25rem;
+}
+.readout { list-style: none; margin: 0; padding: 0; }
+.readout li {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr auto;
+  gap: .65rem;
+  align-items: center;
+  padding: .6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.readout .sw { width: 1.1rem; height: 1.1rem; border-radius: 50%; }
+.readout .nm { line-height: 1.3; }
+.readout .val {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.extra { color: var(--muted); margin: .35rem 0 0; }
+
+/* sliders that change a snake */
+.knob {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: .85rem 1rem .7rem;
+  margin: 1rem 0;
+}
+.knob input[type="range"] { accent-color: var(--guess); }
+.knob output { font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+
+/* table */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 1rem; }
+th, td { text-align: right; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: var(--display); font-weight: 700; }
+details { margin: 1.25rem 0; }
+summary { cursor: pointer; font-weight: 700; padding: .35rem 0; }
+details ul { padding-left: 1.2rem; }
+details li { margin-bottom: .6rem; }
+
+.facts { list-style: none; padding: 0; margin: 1rem 0; }
+.facts li { padding: .9rem 0; border-top: 1px solid var(--rule); }
+.facts li:last-child { border-bottom: 1px solid var(--rule); }
+.facts b { font-family: var(--display); font-size: 1.15rem; display: block; margin-bottom: .15rem; }
+
+.grownups { color: var(--muted); font-size: 1rem; }
+</style>
+<style id="site-layer">
+/* ---- site layer: nav, header, panels, buttons ---- */
+body{font-family:var(--font-sans);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:var(--teal-text);text-underline-offset:2px}
+.yi-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;min-height:64px;padding:0 var(--space-5);background:var(--surface-raised);border-bottom:1px solid var(--line);position:relative;z-index:6}
+.yi-nav-brand{font-family:var(--font-display);font-size:19px;line-height:26px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:var(--space-2)}
+.yi-nav-brand::before{content:"";width:12px;height:12px;border-radius:var(--radius-pill);background:var(--spark)}
+.yi-nav-end{display:flex;align-items:center;gap:var(--space-3)}
+.yi-nav-links{display:flex;gap:var(--space-2);margin:0;padding:0;list-style:none;align-items:center}
+.yi-nav-links a{font-family:var(--font-display);display:inline-block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);color:var(--ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em;border:0}
+.yi-nav-links a:hover{background:var(--surface-sunken)}
+.yi-nav-links a[aria-current="page"]{background:var(--spark);color:var(--on-spark)}
+.yi-theme{font-family:var(--font-display);display:inline-flex;align-items:center;gap:var(--space-2);min-height:36px;padding:0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--line-strong);background:transparent;color:var(--ink);font-size:14px;line-height:20px;font-weight:700;cursor:pointer}
+.yi-theme:hover{background:var(--surface-sunken);filter:none}
+.yi-theme-dot{width:12px;height:12px;border-radius:var(--radius-pill);background:var(--ink);box-shadow:inset 4px -3px 0 0 var(--surface-raised)}
+[data-theme="dark"] .yi-theme-dot{box-shadow:none;background:var(--lime)}
+.yi-nav a:focus-visible,.yi-theme:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.yi-more{margin:var(--space-4) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-raised);padding:0}
+.yi-more>summary{font-family:var(--font-display);font-weight:700;font-size:17px;line-height:24px;padding:var(--space-3) var(--space-4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--space-3);color:var(--ink);border-radius:var(--radius-md)}
+.yi-more>summary::-webkit-details-marker{display:none}
+.yi-more>summary::before{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .12s ease;margin-left:2px;background:none;border-radius:0;color:inherit}
+.yi-more[open]>summary::before{transform:rotate(45deg);content:""}
+.yi-more>summary:hover{background:var(--surface-sunken)}
+.yi-more-kicker{font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-text);margin-right:var(--space-1)}
+.yi-more .body,.yi-more-body{padding:0 var(--space-4) var(--space-4);border-top:1px solid var(--line);margin:0;font-size:17px}
+.yi-more .body>:first-child,.yi-more-body>:first-child{margin-top:var(--space-3)}
+.yi-bench{background:var(--surface-sunken);border:0;border-radius:var(--radius-lg);padding:var(--space-5);margin:var(--space-6) 0}
+.yi-bench>h3{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.yi-bench>h3::before{content:"Try it";font-size:13px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--spark);color:var(--on-spark)}
+.yi-bench .cap{margin:var(--space-3) 0 0;color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-bench input[type=range]{accent-color:var(--spark)}
+.yi-btn,button.yi-btn{font-family:var(--font-display);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);border:2px solid transparent;font-size:17px;line-height:20px;font-weight:700;cursor:pointer;text-decoration:none}
+.yi-btn-primary{background:var(--spark);border-color:var(--spark);color:var(--on-spark)}
+.yi-btn-secondary{background:transparent;border-color:var(--teal);color:var(--teal-text)}
+.yi-btn-secondary:hover{background:var(--teal-soft)}
+.yi-btn-quiet{background:transparent;border-color:transparent;color:var(--ink)}
+.yi-btn-quiet:hover{background:var(--surface-sunken)}
+.yi-header-eyebrow{font-family:var(--font-display);color:var(--teal-text);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.yi-sources{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid var(--line)}
+.yi-sources h2{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700}
+.yi-sources ol{margin:0;padding-left:var(--space-5);color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-sources li{margin:0 0 var(--space-2)}
+.yi-inline-code,code{font-family:var(--font-mono)}
+@media (max-width:520px){.yi-nav{padding:0 var(--space-4);min-height:56px}.yi-nav-brand{font-size:17px}.yi-nav-logo{width:32px;height:32px}.yi-nav-links a{padding:var(--space-1) var(--space-3)}}
+
+body{font-size:17px;line-height:28px}
+main{max-width:720px;padding:var(--space-5) var(--space-5) var(--space-8)}
+header{padding-top:var(--space-5)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(25px,5vw,34px);line-height:1.15}
+.lead{font-size:21px;line-height:32px;font-weight:500}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring);border-radius:var(--radius-sm)}
+.sum{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md)}
+.knob{background:var(--surface-sunken);border:0;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5) var(--space-3)}
+.knob input[type="range"]{accent-color:var(--guess)}
+input[type="range"]{accent-color:var(--index)}
+button.play{font-family:var(--font-display);color:var(--on-spark);background:var(--spark);border-radius:var(--radius-md);padding:var(--space-3) var(--space-5);min-height:44px;font-size:17px;line-height:20px}
+button.play:hover{filter:brightness(1.06)}
+details{margin:var(--space-5) 0}
+details.yi-more>summary{font-size:17px}
+details.yi-more .yi-more-body{padding-top:var(--space-3)}
+details.yi-more ul{padding-left:var(--space-5);margin:0}
+.grownups{font-size:14px;line-height:20px}
+figcaption,.extra,.ends{color:var(--ink-muted);font-size:14px;line-height:20px}
+th{font-family:var(--font-display);color:var(--ink-muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.age{font-family:var(--font-display)}
+
+</style>
+</head>
+<body>
+<a id="top"></a>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="#top">Brain Modulation for Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
+
+<main>
+
+  <header>
+    <h1>Annette, here is how your $2,000 can grow.</h1>
+    <p class="lead">Your money is invested in the stock market. That means it can grow while you are at school or asleep. This page shows how that works and how much you might have when you are 20.</p>
+    <figure class="yi-hero"><img src="img/hero.jpg" width="1600" height="800" alt="Two kids planting a sapling in a sunlit garden, the boy with a watering can and the girl patting the soil, with the same tree at three ages on the slope behind them, an orange cat asleep under the big one, a jar of coins on a bench by a lemonade stand, and a white farmhouse with a red roof in the distance"></figure>
+    <div class="hero-plot" id="hero" aria-hidden="true"></div>
+  </header>
+
+  <section>
+    <h2>Why do people invest?</h2>
+    <p>Money in a drawer stays the same. Put $2,000 in a drawer today and in ten years you will find $2,000. Prices go up a little every year, so in ten years that $2,000 will buy less than it does today.</p>
+    <p>Investing means using your money to buy small pieces of companies. Each piece is called a <strong>share of stock</strong>. If you own a share, you own a tiny slice of that company. When the company sells more and earns more, your slice becomes worth more. Some companies also pay their owners a little cash each year, called a dividend.</p>
+    <p>People invest because they want their money to grow faster than prices do.</p>
+  </section>
+
+  <section>
+    <h2>What is an index fund?</h2>
+    <p>Picking one company is risky. Even great companies have bad years. An index fund buys a little bit of many companies at once.</p>
+    <p>Your fund follows the <strong>S&amp;P 500</strong>, a list of about 500 of the biggest companies in the United States. The list includes companies you know, like Apple, Disney, and McDonald's. You own a tiny slice of all of them. If one company has a terrible year, you still own the other 499.</p>
+    <figure class="scales">
+      <div id="scales"></div>
+      <figcaption>500 scales, one for each company. The terracotta one is Apple. You already own some of it. In the real fund the biggest companies count for more, and Apple is one of the biggest.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The trick is multiplying</h2>
+    <p>Over almost 100 years, the S&amp;P 500 has grown about 10% a year on average. 10% means 10 out of every 100, so $100 that grows 10% becomes $110. A quick way to add 10% to any number is to multiply it by 1.10.</p>
+    <p class="sum">$2,000 × 1.10 = $2,200 <span>Year 1. You gained $200.</span></p>
+    <p class="sum">$2,200 × 1.10 = $2,420 <span>Year 2. You gained $220, because last year's $200 is growing too.</span></p>
+    <p>This is called <strong>compounding</strong>. The money you earn starts earning money too. Multiply by 1.10 ten times in a row and you get this:</p>
+    <p class="sum">$2,000 × 1.10<sup>10</sup> = $5,187 <span>The small 10 means multiply by 1.10 ten times. In year 10 alone you gain $472, more than double the $200 from year 1.</span></p>
+    <p>At 10% a year, money doubles about every 7 years.</p>
+    <details class="yi-more">
+      <summary>See the math for every year</summary>
+      <div class="yi-more-body"><div class="scroll"><table id="years"></table></div>
+    </div></details>
+  </section>
+
+  <section>
+    <h2>Your $2,000 from age 10 to age 20</h2>
+    <p>Here is your money as a snake. It starts as a hatchling worth $2,000 and grows 10% each year.</p>
+    <figure class="chart" id="c1">
+      <div class="plot"></div>
+      <div class="controls">
+        <label for="c1r">Slide to pick an age</label>
+        <input id="c1r" type="range" min="0" max="10" step="1" value="10">
+        <div class="ends"><span>10</span><span>20</span></div>
+        <button type="button" class="play">Grow from age 10</button>
+      </div>
+      <p class="age"></p>
+      <ul class="readout"></ul>
+      <p class="extra"></p>
+    </figure>
+    <p>The real line will be bumpier than this one. 10% is an average, and single years can be very different. In 2022 the S&amp;P 500 fell about 18%, and in 2023 it rose about 26%. Over long stretches it has grown, but nobody can promise the next ten years will match the average.</p>
+  </section>
+
+  <section>
+    <h2>What if half of it went to Apple?</h2>
+    <p>Suppose you took $1,000 out of the fund and bought Apple stock with it. The other $1,000 stays in the fund and grows to about $2,594. Nobody knows what the Apple half will do, so here are two guesses. Both use real numbers.</p>
+
+    <h3>The optimistic guess</h3>
+    <p>Apple repeats its last ten years. From 2016 to 2026, Apple stock grew about 29% a year.</p>
+    <p class="sum">$1,000 × 1.29<sup>10</sup> = $12,761 <span>Add the $2,594 still in the fund and you have $15,355.</span></p>
+
+    <h3>The cautious guess</h3>
+    <p>People whose job is to study companies are called analysts. The analysts who study Apple predict that its profit for each share of stock will grow about 10% a year. Suppose the stock price grows at the same speed.</p>
+    <p class="sum">$1,000 × 1.10<sup>10</sup> = $2,594 <span>Add the $2,594 still in the fund and you have $5,187. That is the same as leaving everything in the fund.</span></p>
+
+    <h3>Your own guess</h3>
+    <p>The blue snake in the chart is yours. Use the first slider under the chart to guess how fast Apple grows, and watch the blue snake change.</p>
+
+    <figure class="chart" id="c2">
+      <div class="plot"></div>
+      <div class="knob">
+        <label for="ar">Your guess for Apple: <output id="arv" for="ar">20%</output> a year</label>
+        <input id="ar" type="range" min="-12" max="35" step="1" value="20">
+        <div class="ends"><span>shrinks 12%</span><span>grows 35%</span></div>
+      </div>
+      <div class="controls">
+        <label for="c2r">Slide to pick an age</label>
+        <input id="c2r" type="range" min="0" max="10" step="1" value="10">
+        <div class="ends"><span>10</span><span>20</span></div>
+        <button type="button" class="play">Grow from age 10</button>
+      </div>
+      <p class="age"></p>
+      <ul class="readout"></ul>
+      <p class="extra" id="arout"></p>
+    </figure>
+
+    <p>The optimistic snake is huge. The cautious snake is the same size as the one that never left the fund, so the chart draws them as one striped snake. With the cautious guess, moving money to Apple gains you nothing, and half your money depends on one company. Splitting only wins if Apple grows faster than 10% a year.</p>
+
+    <p>Apple's worst ten years were 1988 to 1997, when the stock shrank about 11% a year. Set your guess to -11% to see what a stretch like that would do to the blue snake.</p>
+  </section>
+
+  <section>
+    <h2>Why not put everything in Apple?</h2>
+    <ul class="facts">
+      <li><b>The last ten years were unusual.</b>Apple grew about 29% a year. The whole S&amp;P 500 grew about 15% a year over the same stretch, and that was already better than its usual 10%.</li>
+      <li><b>Doing it again would be hard.</b>Apple is worth about $4.8 trillion, which makes it one of the most valuable companies in the world. To repeat the last ten years it would have to become about 13 times bigger.</li>
+      <li><b>One company can fall hard.</b>In 2000, Apple stock lost about 71%. That turned $100 into about $29 in one year. It lost about 57% in 2008. Its worst ten years were 1988 to 1997, when $1,000 of Apple stock shrank to about $312.</li>
+      <li><b>You already own some Apple.</b>It is one of the 500 companies in your fund.</li>
+    </ul>
+    <p>With one stock you can win more and you can lose more. With 500 stocks the ups and downs are smaller, and you don't have to guess which company will win.</p>
+  </section>
+
+  <section>
+    <h2>What if you feed the snake?</h2>
+    <p>You can't control what Apple's stock does. You can control how much you add to your account. Suppose you leave all $2,000 in the index fund and add more money every birthday, starting when you turn 11. Each addition goes into the fund and starts compounding too.</p>
+
+    <h3>Add $100 every birthday</h3>
+    <p class="sum">$6,781 at age 20 <span>You put in $1,000 over ten birthdays. Your total is $1,594 higher than with no additions, so $594 of that is growth.</span></p>
+
+    <h3>Add $200 every birthday</h3>
+    <p class="sum">$8,375 at age 20 <span>You put in $2,000 over ten birthdays. Your total is $3,187 higher than with no additions, so $1,187 of that is growth.</span></p>
+
+    <figure class="chart" id="c3">
+      <div class="plot"></div>
+      <div class="controls">
+        <label for="c3r">Slide to pick an age</label>
+        <input id="c3r" type="range" min="0" max="10" step="1" value="10">
+        <div class="ends"><span>10</span><span>20</span></div>
+        <button type="button" class="play">Grow from age 10</button>
+      </div>
+      <p class="age"></p>
+      <ul class="readout"></ul>
+      <p class="extra"></p>
+    </figure>
+
+    <p>Money you add early grows the most. The $100 you add at age 11 has nine years to grow and becomes $236. The $100 you add at age 20 has had no time to grow and is still $100.</p>
+  </section>
+
+  <section>
+    <h2>Make your own snake</h2>
+    <p>This chart puts both ideas together. Half of your $2,000 is in Apple and half is in the index fund. The first slider sets how fast Apple grows. The second slider sets how much you add every birthday, and those additions go into the index fund.</p>
+    <p>The blue snake is your plan. The green snake is your $2,000 left alone in the index fund. The dollar labels on the left change when your snake outgrows the chart, so check the numbers as you slide.</p>
+    <figure class="chart" id="c4">
+      <div class="plot"></div>
+      <div class="knob">
+        <label for="pa">Apple's growth each year: <output id="pav" for="pa">10%</output></label>
+        <input id="pa" type="range" min="-12" max="35" step="1" value="10">
+        <div class="ends"><span>shrinks 12%</span><span>grows 35%</span></div>
+      </div>
+      <div class="knob">
+        <label for="pc">You add every birthday: <output id="pcv" for="pc">$100</output></label>
+        <input id="pc" type="range" min="0" max="500" step="25" value="100">
+        <div class="ends"><span>$0</span><span>$500</span></div>
+      </div>
+      <div class="controls">
+        <label for="c4r">Slide to pick an age</label>
+        <input id="c4r" type="range" min="0" max="10" step="1" value="10">
+        <div class="ends"><span>10</span><span>20</span></div>
+        <button type="button" class="play">Grow from age 10</button>
+      </div>
+      <p class="age"></p>
+      <ul class="readout"></ul>
+      <p class="extra"></p>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What to remember</h2>
+    <p>A stock is a slice of a company. Growth multiplies, so the longer your money stays invested, the faster it grows. Spreading your money across many companies is safer than betting on one. Adding a little every year makes the snake much bigger.</p>
+    <p>You are 10, so your money has a long time to grow.</p>
+  </section>
+
+  <section id="quiz">
+    <h2>Twenty questions</h2>
+    <div id="quizbox"></div>
+  </section>
+
+  <section class="grownups">
+    <details class="yi-more">
+      <summary>For grown-ups: where these numbers come from</summary>
+      <div class="yi-more-body"><ul>
+        <li>The index fund line uses 10% a year. The S&amp;P 500's total return compounded at about 9.9% a year from 1928 to 2025, per <a href="https://www.fool.com/research/sp-500-annual-returns/" target="_blank" rel="noopener">The Motley Fool's analysis of Robert Shiller's data</a>. The ten years ending September 2026 were stronger, about 15% a year, per <a href="https://chartrow.com/sp500/trailing-returns" target="_blank" rel="noopener">Chartrow</a>.</li>
+        <li>The optimistic Apple case uses 29% a year, Apple's total return with dividends reinvested for the ten years ending September 30, 2026, per <a href="https://totalrealreturns.com/n/AAPL" target="_blank" rel="noopener">Total Real Returns</a>.</li>
+        <li>The cautious Apple case uses 10% a year, the low end of published analyst forecasts for Apple's earnings-per-share growth: 9.7% (<a href="https://www.simplywall.st/stocks/us/tech/nasdaq-aapl/apple/future" target="_blank" rel="noopener">Simply Wall St</a>, updated March 31, 2026), 10.6% (<a href="https://www.chartmill.com/stock/quote/AAPL/analyst-ratings" target="_blank" rel="noopener">ChartMill</a>), 11.5% (<a href="https://seekingalpha.com/symbol/AAPL/growth" target="_blank" rel="noopener">Seeking Alpha</a>), and 12.8% (<a href="https://www.gurufocus.com/term/earning-growth-5y-est/AAPL" target="_blank" rel="noopener">GuruFocus</a>). The page assumes the stock price grows at the same rate as earnings per share, which holds only if the price-to-earnings ratio stays where it is. Analyst forecasts cover three to five years, not ten.</li>
+        <li>Apple's worst ten calendar years (1988 to 1997, about -11% a year) are calculated from the Slickcharts yearly returns linked below. Across the 36 ten-calendar-year stretches from 1981 to 2025, four ended with a loss.</li>
+        <li>Single-year returns come from <a href="https://www.slickcharts.com/sp500/returns" target="_blank" rel="noopener">Slickcharts (S&amp;P 500)</a> and <a href="https://www.slickcharts.com/symbol/AAPL/returns" target="_blank" rel="noopener">Slickcharts (Apple)</a>. Apple's market value is from <a href="https://www.financecharts.com/stocks/AAPL/performance/total-return" target="_blank" rel="noopener">FinanceCharts</a> as of October 1, 2026.</li>
+        <li>The yearly additions assume one deposit on each birthday from age 11 through age 20, invested in the index fund at 10% a year.</li>
+        <li>In the make-your-own chart, half of the $2,000 is in Apple at the rate chosen, half is in the index fund at 10% a year, and birthday additions go into the index fund.</li>
+        <li>Nothing here includes taxes, fees, or inflation. Selling $1,000 of the fund to buy Apple could create a tax bill. These projections are illustrations, not promises, and this page is not financial advice.</li>
+      </ul>
+    </div></details>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var INDEX = 0.10, APPLE_HI = 0.29, APPLE_LO = 0.10;
+  function allIndex(t) { return 2000 * Math.pow(1 + INDEX, t); }
+  function split(rate) {
+    return function (t) { return 1000 * Math.pow(1 + INDEX, t) + 1000 * Math.pow(1 + rate, t); };
+  }
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]); }
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  /* A snake: a thick line stroked with a painted skin, and a painted head that follows the line's end. */
+  var SNAKE_KEYS = ['index', 'apple', 'cautious', 'feed1', 'feed2', 'guess'];
+  function skinKey(color) { var m = /--([a-z0-9]+)/.exec(color); return m && SNAKE_KEYS.indexOf(m[1]) >= 0 ? m[1] : 'index'; }
+  function ensureSkins(svg) {
+    if (svg.querySelector('defs[data-skins]')) return;
+    var defs = el('defs', { 'data-skins': '1' }, svg);
+    SNAKE_KEYS.forEach(function (k) {
+      var pat = el('pattern', { id: 'skin-' + k, patternUnits: 'userSpaceOnUse', width: 24, height: 24 }, defs);
+      var im = el('image', { href: 'img/skin_' + k + '.png', width: 24, height: 24, preserveAspectRatio: 'none' }, pat);
+      im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', 'img/skin_' + k + '.png');
+    });
+  }
+  function makeSnake(parent, color, sw, stripe) {
+    var svg = parent.ownerSVGElement || parent;
+    ensureSkins(svg);
+    var key = skinKey(color);
+    var g = el('g', {}, parent);
+    if (stripe) {
+      var st = el('path', { fill: 'none', style: 'stroke:' + color, 'stroke-width': sw, 'stroke-dasharray': (sw * 1.5).toFixed(1) + ' ' + (sw * 1.5).toFixed(1), 'stroke-dashoffset': (-sw * 1.5).toFixed(1) }, g);
+      return {
+        set: function (pts) {
+          var d = '';
+          for (var i = 0; i < pts.length; i++) d += (i ? 'L' : 'M') + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+          st.setAttribute('d', d);
+        }
+      };
+    }
+    var shadow = el('path', { fill: 'none', style: 'stroke:rgba(40,30,20,.18)', 'stroke-width': sw + 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(1.5 2.5)' }, g);
+    var body = el('path', { fill: 'none', style: 'stroke:url(#skin-' + key + ')', 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    var edge = el('path', { fill: 'none', style: 'stroke:rgba(30,30,30,.35)', 'stroke-width': sw + 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    g.insertBefore(edge, body);
+    var head = el('g', {}, g);
+    var L = sw; // head sprite: 340x200 with the neck at x=100, drawn for L=100
+    var him = el('image', { x: -L, y: -L, width: L * 3.4, height: L * 2, href: 'img/head_' + key + '.png' }, head);
+    him.setAttributeNS('http://www.w3.org/1999/xlink', 'href', 'img/head_' + key + '.png');
+    return {
+      set: function (pts, deg) {
+        var d = '';
+        for (var i = 0; i < pts.length; i++) d += (i ? 'L' : 'M') + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+        shadow.setAttribute('d', d); body.setAttribute('d', d); edge.setAttribute('d', d);
+        var p = pts[pts.length - 1];
+        head.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + deg.toFixed(1) + ')');
+      }
+    };
+  }
+
+  function trace(fn, T, X, Y) {
+    var n = Math.max(1, Math.ceil(T / 0.1)), pts = [];
+    for (var k = 0; k <= n; k++) { var t = T * k / n; pts.push([X(t), Y(fn(t))]); }
+    var deg = Math.atan2(Y(fn(T + 0.05)) - Y(fn(T)), X(T + 0.05) - X(T)) * 180 / Math.PI;
+    return { pts: pts, deg: deg };
+  }
+
+  function animate(dur, onFrame) {
+    var raf = null;
+    function start() {
+      stop();
+      if (reduced) { onFrame(10); return; }
+      var t0 = null;
+      function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        onFrame(10 * p);
+        raf = p < 1 ? requestAnimationFrame(step) : null;
+      }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    return { start: start, stop: stop };
+  }
+
+  /* Hero: one snake, no axes, drawn to an honest scale that starts at zero. */
+  (function () {
+    var box = document.getElementById('hero');
+    var snake, X, Y, lastW = 0, T = 10;
+    function build() {
+      var W = box.clientWidth; if (!W) return;
+      lastW = W;
+      var H = Math.round(Math.max(200, Math.min(300, W * 0.5)));
+      box.innerHTML = '';
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H }, box);
+      var ml = 12, mr = 34, mt = 44, mb = 8;
+      X = function (t) { return ml + (W - ml - mr) * t / 10; };
+      Y = function (v) { return H - mb - (H - mb - mt) * v / 5187; };
+      el('text', { x: X(0) - 2, y: Y(2000) + 30 }, svg).textContent = '$2,000 at age 10';
+      el('text', { x: X(10) + 8, y: Y(5187) - 22, 'text-anchor': 'end' }, svg).textContent = 'about $5,187 at age 20';
+      snake = makeSnake(svg, 'var(--index)', W < 480 ? 10 : 12);
+      draw();
+    }
+    function draw() { var r = trace(allIndex, T, X, Y); snake.set(r.pts, r.deg); }
+    build();
+    var anim = animate(2400, function (t) { T = t; draw(); });
+    if (!reduced) { T = 0; draw(); anim.start(); }
+    window.addEventListener('resize', function () { if (box.clientWidth !== lastW) { anim.stop(); T = 10; build(); } });
+  })();
+
+  /* 500 scales, one terracotta: a painting. */
+  (function () {
+    var box = document.getElementById('scales');
+    var im = document.createElement('img');
+    im.src = 'img/scales.png'; im.width = 1028; im.height = 361; im.style.cssText = 'display:block;width:100%;height:auto;border-radius:12px';
+    im.alt = 'A patch of painted snake skin with 500 green scales and one terracotta scale that stands for Apple';
+    box.appendChild(im);
+  })();
+
+  /* Year-by-year table. */
+  (function () {
+    var t = document.getElementById('years');
+    var html = '<thead><tr><th>Year</th><th>Starts at</th><th>Grows by</th><th>Ends at</th></tr></thead><tbody>';
+    for (var y = 1; y <= 10; y++) {
+      var a = allIndex(y - 1), b = allIndex(y);
+      html += '<tr><td>' + y + ' (age ' + (10 + y) + ')</td><td>' + money(a) + '</td><td>+' + money(b - a) + '</td><td>' + money(b) + '</td></tr>';
+    }
+    t.innerHTML = html + '</tbody>';
+  })();
+
+  /* Chart with a year slider. */
+  function Chart(root, cfg) {
+    var plot = root.querySelector('.plot');
+    var slider = root.querySelector('.controls input[type=range]');
+    var ageOut = root.querySelector('.age');
+    var list = root.querySelector('.readout');
+    var extra = root.querySelector('.extra');
+    var T = 10, snakes = [], vals = [], names = [], X, Y, lastW = 0, curMax = 0;
+    function labelOf(s) { return typeof s.label === 'function' ? s.label() : s.label; }
+    function yMaxNow() {
+      if (!cfg.autoY) return cfg.yMax;
+      var m = 0;
+      cfg.series.forEach(function (s) { m = Math.max(m, s.fn(0), s.fn(10)); });
+      return niceMax(m);
+    }
+
+    cfg.series.forEach(function (s) {
+      var li = document.createElement('li');
+      var sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = s.color;
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = labelOf(s);
+      var v = document.createElement('span'); v.className = 'val';
+      li.appendChild(sw); li.appendChild(nm); li.appendChild(v);
+      list.appendChild(li); vals.push(v); names.push(nm);
+    });
+
+    function build() {
+      var W = plot.clientWidth; if (!W) return;
+      lastW = W;
+      var H = Math.round(Math.max(280, Math.min(cfg.tall ? 520 : 440, W * (cfg.tall ? 1 : 0.7))));
+      plot.innerHTML = '';
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': cfg.aria }, plot);
+      var ml = 58, mr = 32, mt = 32, mb = 42;
+      var yMax = curMax = yMaxNow();
+      var ticks = cfg.autoY ? [0, yMax / 4, yMax / 2, yMax * 3 / 4, yMax] : cfg.ticks;
+      X = function (t) { return ml + (W - ml - mr) * t / 10; };
+      Y = function (v) { return H - mb - (H - mb - mt) * v / yMax; };
+      ticks.forEach(function (v) {
+        el('line', { x1: ml, x2: W - mr + 20, y1: Y(v), y2: Y(v), 'class': 'grid' }, svg);
+        el('text', { x: ml - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = money(v);
+      });
+      for (var a = 0; a <= 10; a += 2) {
+        el('text', { x: X(a), y: H - mb + 18, 'text-anchor': 'middle' }, svg).textContent = String(10 + a);
+      }
+      el('text', { x: X(5), y: H - 4, 'text-anchor': 'middle' }, svg).textContent = 'Your age';
+      var sw = cfg.thin ? (W < 480 ? 6 : 8) : (W < 480 ? 8 : 10);
+      snakes = cfg.series.map(function (s) { return makeSnake(svg, s.color, sw, s.stripe); });
+      draw();
+    }
+
+    function draw() {
+      cfg.series.forEach(function (s, i) {
+        var r = trace(s.fn, T, X, Y);
+        snakes[i].set(r.pts, r.deg);
+        vals[i].textContent = money(s.fn(T));
+        if (typeof s.label === 'function') names[i].textContent = s.label();
+      });
+      var yr = Math.floor(T + 1e-9);
+      ageOut.textContent = 'Age ' + (10 + yr);
+      slider.setAttribute('aria-valuetext', 'Age ' + (10 + yr));
+      if (extra && cfg.extra) extra.textContent = cfg.extra(yr);
+    }
+
+    var anim = animate(3800, function (t) { T = t; slider.value = Math.round(t); draw(); });
+    slider.addEventListener('input', function () { anim.stop(); T = +slider.value; draw(); });
+    root.querySelector('.play').addEventListener('click', anim.start);
+    window.addEventListener('resize', function () { if (plot.clientWidth !== lastW) build(); });
+    build();
+    return { refresh: function () { if (cfg.autoY && yMaxNow() !== curMax) build(); else draw(); } };
+  }
+
+  /* Round a dollar amount up to a tidy axis top with four equal steps. */
+  function niceMax(v) {
+    var steps = [1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000];
+    for (var i = 0; i < steps.length; i++) { if (steps[i] * 4 >= v * 1.04) return steps[i] * 4; }
+    return Math.ceil(v * 1.04 / 20000) * 20000;
+  }
+  function growWords(pct) {
+    return pct > 0 ? 'growing ' + pct + '% a year' : pct < 0 ? 'shrinking ' + (-pct) + '% a year' : 'staying flat';
+  }
+
+  Chart(document.getElementById('c1'), {
+    aria: 'A line shaped like a snake showing $2,000 growing 10 percent a year to about $5,187 at age 20',
+    yMax: 6000,
+    ticks: [0, 2000, 4000, 6000],
+    series: [{ color: 'var(--index)', label: 'Your index fund', fn: allIndex }],
+    extra: function (yr) {
+      if (yr === 0) return 'This is where you start.';
+      return 'It grew by ' + money(allIndex(yr) - allIndex(yr - 1)) + ' during the year you were ' + (9 + yr) + '.';
+    }
+  });
+
+  /* Apple chart: the blue snake follows the guess slider. */
+  (function () {
+    var r = document.getElementById('ar'), o = document.getElementById('arv'), out = document.getElementById('arout');
+    var guess = +r.value;
+    var chart = Chart(document.getElementById('c2'), {
+      aria: 'Snake lines comparing all money in the index fund with three guesses for splitting half into Apple. The blue line follows the guess slider.',
+      autoY: true,
+      series: [
+        { color: 'var(--index)', label: 'All $2,000 stays in the index fund', fn: allIndex },
+        { color: 'var(--cautious)', label: 'Half in Apple, growing 10% a year (what analysts predict)', fn: split(APPLE_LO), stripe: true },
+        { color: 'var(--apple)', label: 'Half in Apple, growing 29% a year (a repeat of the last ten years)', fn: split(APPLE_HI) },
+        { color: 'var(--guess)', label: function () { return 'Half in Apple, ' + growWords(guess) + ' (your guess)'; }, fn: function (t) { return split(guess / 100)(t); } }
+      ]
+    });
+    function update() {
+      guess = +r.value;
+      var end = split(guess / 100)(10), diff = Math.round(end) - Math.round(allIndex(10));
+      o.textContent = guess + '%';
+      var lead = guess > 0 ? 'If Apple grows ' + guess + '% a year' : guess < 0 ? 'If Apple shrinks ' + (-guess) + '% a year' : 'If Apple stays flat';
+      var tail = diff === 0 ? 'the same as leaving everything in the index fund.'
+        : diff > 0 ? 'That is ' + money(diff) + ' more than leaving everything in the index fund.'
+        : 'That is ' + money(-diff) + ' less than leaving everything in the index fund.';
+      out.textContent = lead + ' for ten years, your guess ends at ' + money(end) + (diff === 0 ? ', ' : '. ') + tail;
+      chart.refresh();
+    }
+    r.addEventListener('input', update);
+    update();
+  })();
+
+  function withAdds(c) {
+    return function (t) { return allIndex(t) + c * (Math.pow(1 + INDEX, t) - 1) / INDEX; };
+  }
+  Chart(document.getElementById('c3'), {
+    aria: 'Three snake lines comparing no additions with adding 100 dollars or 200 dollars every birthday',
+    yMax: 9000,
+    ticks: [0, 3000, 6000, 9000],
+    series: [
+      { color: 'var(--index)', label: 'No additions', fn: allIndex },
+      { color: 'var(--feed1)', label: 'Add $100 every birthday', fn: withAdds(100) },
+      { color: 'var(--feed2)', label: 'Add $200 every birthday', fn: withAdds(200) }
+    ],
+    extra: function (yr) {
+      if (yr === 0) return 'No birthday additions yet.';
+      return 'By this age you have added ' + money(100 * yr) + ' at $100 a year, or ' + money(200 * yr) + ' at $200 a year.';
+    }
+  });
+
+  /* Make your own snake: Apple growth and birthday additions both change the blue snake. */
+  (function () {
+    var ra = document.getElementById('pa'), oa = document.getElementById('pav');
+    var rc = document.getElementById('pc'), oc = document.getElementById('pcv');
+    var pct = +ra.value, add = +rc.value;
+    function parts(t) {
+      return {
+        idx: 1000 * Math.pow(1 + INDEX, t),
+        apl: 1000 * Math.pow(1 + pct / 100, t),
+        add: add * (Math.pow(1 + INDEX, t) - 1) / INDEX
+      };
+    }
+    function plan(t) { var q = parts(t); return q.idx + q.apl + q.add; }
+    var chart = Chart(document.getElementById('c4'), {
+      aria: 'Two snake lines. The green line is $2,000 left in the index fund. The blue line is a plan with half in Apple plus birthday additions, set by two sliders.',
+      autoY: true,
+      series: [
+        { color: 'var(--index)', label: 'All $2,000 in the index fund, no additions', fn: allIndex },
+        { color: 'var(--guess)', label: function () { return 'Your plan: half in Apple, ' + growWords(pct) + ', adding ' + money(add) + ' every birthday'; }, fn: plan }
+      ],
+      extra: function (yr) {
+        var q = parts(yr);
+        if (yr === 0) return 'At age 10 you have $1,000 in the index fund and $1,000 in Apple. No birthday additions yet.';
+        return 'At age ' + (10 + yr) + ' your plan has about ' + money(q.idx) + ' from the index half, about ' + money(q.apl) + ' from the Apple half, and about ' + money(q.add) + ' from your birthday additions.';
+      }
+    });
+    function update() {
+      pct = +ra.value; add = +rc.value;
+      oa.textContent = pct + '%';
+      oc.textContent = money(add);
+      chart.refresh();
+    }
+    ra.addEventListener('input', update);
+    rc.addEventListener('input', update);
+    update();
+  })();
+})();
+</script>
+<script src="../quiz.js"></script>
+<script src="../scoreboard.js"></script>
+<script>YIQuiz.mount(document.getElementById('quizbox'),[{"q": "What happens to $2,000 left in a drawer for ten years?", "o": ["It grows to about $5,000", "It is still $2,000, but it buys less because prices go up", "It doubles every seven years", "It slowly disappears"], "a": 1, "e": "Prices go up a little every year, so in ten years that $2,000 will buy less than it does today. People invest because they want their money to grow faster than prices do."}, {"q": "What is a share of stock?", "o": ["A loan to a bank", "A tiny slice of a company", "A coin made of gold", "A savings account"], "a": 1, "e": "If you own a share, you own a tiny slice of that company. When the company sells more and earns more, your slice becomes worth more."}, {"q": "What is a dividend?", "o": ["A fee for owning stock", "A little cash some companies pay their owners each year", "The price of one share", "A kind of bank loan"], "a": 1, "e": "Some companies pay their owners a little cash each year, called a dividend."}, {"q": "What does an index fund do?", "o": ["It picks the single best company", "It buys a little bit of many companies at once", "It keeps your money in a drawer", "It lends money to the government"], "a": 1, "e": "Picking one company is risky, because even great companies have bad years. If one company in the fund has a terrible year, you still own the other 499."}, {"q": "What is the S&P 500?", "o": ["A list of about 500 of the biggest companies in the United States", "500 dollars of Apple stock", "A savings account that pays 5 percent", "A list of the 500 richest people"], "a": 0, "e": "The list includes companies you know, like Apple, Disney and McDonald’s. Your fund follows it, so you own a tiny slice of all of them."}, {"q": "About how much has the S&P 500 grown each year, on average, over almost 100 years?", "o": ["About 2 percent", "About 10 percent", "About 29 percent", "About 50 percent"], "a": 1, "e": "10 percent means 10 out of every 100, so $100 that grows 10 percent becomes $110."}, {"q": "What is the quick way to add 10 percent to any number?", "o": ["Multiply it by 10", "Multiply it by 1.10", "Add 10", "Divide it by 10"], "a": 1, "e": "$2,000 × 1.10 = $2,200 after year 1."}, {"q": "Why is the gain in year 2 ($220) bigger than the gain in year 1 ($200)?", "o": ["Because the company pays more the second year", "Because last year’s $200 is growing too", "Because prices went up", "Because the fund added more companies"], "a": 1, "e": "This is called compounding. The money you earn starts earning money too."}, {"q": "At 10 percent a year, what is $2,000 worth after ten years?", "o": ["$4,000", "$5,187", "$12,761", "$2,200"], "a": 1, "e": "Multiply by 1.10 ten times in a row. In year 10 alone you gain $472, more than double the $200 from year 1."}, {"q": "At 10 percent a year, about how often does money double?", "o": ["Every year", "Every 3 years", "Every 7 years", "Every 20 years"], "a": 2, "e": "At 10 percent a year, money doubles about every 7 years."}, {"q": "What did the S&P 500 do in 2022 and 2023?", "o": ["It grew 10 percent both years", "It fell about 18 percent in 2022 and rose about 26 percent in 2023", "It fell both years", "It stayed flat"], "a": 1, "e": "The real line is bumpier than the smooth snake. 10 percent is an average, and single years can be very different."}, {"q": "In the optimistic guess, how fast did Apple stock grow each year from 2016 to 2026?", "o": ["About 10 percent", "About 15 percent", "About 29 percent", "About 71 percent"], "a": 2, "e": "$1,000 × 1.29 ten times is $12,761. Add the $2,594 still in the fund and you have $15,355."}, {"q": "In the cautious guess, Apple grows at the rate analysts predict for its profit per share. What does that do to the total?", "o": ["It doubles the total", "It gives $5,187, the same as leaving everything in the fund", "It loses half the money", "It gives $15,355"], "a": 1, "e": "Analysts predict about 10 percent a year. With the cautious guess, moving money to Apple gains you nothing, and half your money depends on one company."}, {"q": "When does splitting your money between Apple and the fund win?", "o": ["Always", "Only if Apple grows faster than 10 percent a year", "Only if Apple pays a dividend", "Never"], "a": 1, "e": "The cautious snake is the same size as the one that never left the fund. Splitting only wins if Apple grows faster than 10 percent a year."}, {"q": "What happened to Apple stock in its worst ten years, 1988 to 1997?", "o": ["It grew about 29 percent a year", "It shrank about 11 percent a year, turning $1,000 into about $312", "It stayed the same", "It doubled"], "a": 1, "e": "Set your guess to minus 11 percent to see what a stretch like that would do to the blue snake."}, {"q": "What happened to Apple stock in 2000?", "o": ["It lost about 71 percent, turning $100 into about $29", "It grew about 71 percent", "It paid its first dividend", "It lost about 18 percent"], "a": 0, "e": "It also lost about 57 percent in 2008. With one stock you can win more and you can lose more."}, {"q": "Why would it be hard for Apple to repeat its last ten years?", "o": ["Apple stopped selling iPhones", "Apple is already worth about $4.8 trillion, so it would have to become about 13 times bigger", "Analysts have stopped studying Apple", "The S&P 500 does not include Apple"], "a": 1, "e": "Apple is one of the most valuable companies in the world, and the whole S&P 500 grew about 15 percent a year over the same stretch, already better than its usual 10 percent."}, {"q": "If you add $100 every birthday from age 11, what do you have at age 20?", "o": ["$5,187", "$6,781", "$8,375", "$3,000"], "a": 1, "e": "You put in $1,000 over ten birthdays. Your total is $1,594 higher than with no additions, so $594 of that is growth."}, {"q": "Why does the $100 added at age 11 become $236 while the $100 added at age 20 stays $100?", "o": ["Because the fund pays more to younger people", "Because money added early has nine years to grow and money added at 20 has had no time", "Because prices were lower at age 11", "Because the first $100 went into Apple"], "a": 1, "e": "Money you add early grows the most. Each addition goes into the fund and starts compounding too."}, {"q": "Which of these is something you can control?", "o": ["What Apple’s stock does next year", "How much you add to your account", "Whether the S&P 500 falls", "How fast prices go up"], "a": 1, "e": "You cannot control what Apple’s stock does. You can control how much you add, and adding a little every year makes the snake much bigger."}],{slug:"investing"});</script>
+</body></html>

@@ -362,7 +362,7 @@ body{font-size:17px;line-height:29px}
 <dt>Special Period</dt><dd>Cuba's economic collapse of the 1990s after Soviet aid ended, which the government called the Special Period in Time of Peace.</dd>
 <dt>Tres</dt><dd>A Cuban guitar with three pairs of strings, the lead instrument of son.</dd>
 </dl></div></section>
-<div class="next"><p style="margin:0">Next: another country squeezed between its own rulers and the United States, from a coup in 1953 to a war in 2026.</p><a class="yi-btn yi-btn-primary yi-btn-lg" href="https://claude.ai/artifact/8zUE2sx271EcYghdsQhN4i">Read Why is there a war with Iran?</a></div>
+<div class="next"><p style="margin:0">Next: another country squeezed between its own rulers and the United States, from a coup in 1953 to a war in 2026.</p><a class="yi-btn yi-btn-primary yi-btn-lg" href="../iran/">Read Why is there a war with Iran?</a></div>
 <section class="yi-sources" aria-labelledby="srcs"><h2 class="yi-sources-title" id="srcs">Sources</h2><ol>
 <li id="src-1">Wikipedia, "Cuban Revolution" (Batista's coup, Moncada, Granma, the Sierra Maestra war, Santa Clara, inequality figures for the 1950s, the 1959 executions, Platt Amendment context). <a href="https://en.wikipedia.org/wiki/Cuban_Revolution" rel="noopener">en.wikipedia.org</a></li>
 <li id="src-2">Wikipedia, "History of Cuba" (land reform, nationalizations, embargo dates, Bay of Pigs, Freedom Flights, the Revolutionary Offensive, Africa, UMAP, Black Spring, doctors abroad, Raúl Castro's reforms, the 2014 opening, 2021 to 2023 emigration). <a href="https://en.wikipedia.org/wiki/History_of_Cuba" rel="noopener">en.wikipedia.org</a></li>
@@ -381,6 +381,7 @@ body{font-size:17px;line-height:29px}
 <li id="src-15">Photographs are from Wikimedia Commons; the photographer and license are given under each one. The hero image is a painting made for this page.</li>
 </ol></section>
 </main>
+<script src="../scoreboard.js"></script>
 <script>
 (function(){
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -573,7 +574,7 @@ Q.forEach(function(q,qi){
 var bar=document.createElement('div');bar.className='q30-bar';
 var count=document.createElement('span');count.className='q30-count';
 var btn=document.createElement('button');btn.type='button';btn.className='yi-btn yi-btn-primary yi-btn-lg';btn.textContent='Score';
-var msg=document.createElement('p');msg.className='q30-msg';msg.setAttribute('aria-live','polite');
+var msg=document.createElement('div');msg.className='q30-msg';msg.setAttribute('aria-live','polite');
 bar.appendChild(count);bar.appendChild(btn);host.appendChild(bar);host.appendChild(msg);
 function updateCount(){var n=picks.filter(function(p){return p>=0}).length;count.textContent=n+' of '+Q.length+' answered'}
 updateCount();
@@ -584,7 +585,7 @@ btn.addEventListener('click',function(){
  Q.forEach(function(q,i){var c=cards[i];var ok=picks[i]===q.a;
   if(ok){right++;locked[i]=true;c.el.classList.remove('is-wrong');c.el.classList.add('is-right');c.verdict.textContent='Correct';c.verdict.className='yi-quiz-verdict is-correct';$$('.yi-quiz-option',c.options).forEach(function(x){x.disabled=true;if(x.classList.contains('is-selected')){x.classList.remove('is-selected');x.classList.add('is-correct')}})}
   else{c.el.classList.add('is-wrong');c.verdict.textContent='Not right yet. Choose another answer.';c.verdict.className='yi-quiz-verdict is-wrong';if(firstWrong<0)firstWrong=i}});
- if(right===Q.length){msg.innerHTML='<b>'+Q.length+' out of '+Q.length+'.</b> Every answer is right'+(attempts===1?' on the first try.':' after '+attempts+' rounds.')+' The explanations are now open under each question.';cards.forEach(function(c){c.explain.hidden=false});btn.disabled=true}
+ if(right===Q.length){msg.innerHTML='<b>'+Q.length+' out of '+Q.length+'.</b> Every answer is right'+(attempts===1?' on the first try.':' after '+attempts+' rounds.')+' The explanations are now open under each question.';cards.forEach(function(c){c.explain.hidden=false});btn.disabled=true;if(window.YIScore)window.YIScore.claim('buena-vista',msg)}
  else{msg.innerHTML='<b>'+right+' out of '+Q.length+'</b> on round '+attempts+'. '+(Q.length-right)+(Q.length-right===1?' question is':' questions are')+' marked in red. Change those answers and press Score again.';cards[firstWrong].el.scrollIntoView({behavior:'smooth',block:'center'})}});
 })();
 

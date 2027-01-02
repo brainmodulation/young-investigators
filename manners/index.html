@@ -321,7 +321,7 @@ body{font-size:17px;line-height:29px}
 <dt>RSVP</dt><dd>Répondez s'il vous plaît, French for please reply. On an invitation, it means the host needs a yes or no by the date given.</dd>
 <dt>Service plate</dt><dd>Another name for the charger.</dd>
 </dl></div></section>
-<div class="next"><p style="margin:0">Next: a walk through a city where the apartment buildings were built to look like castles.</p><a class="yi-btn yi-btn-primary yi-btn-lg" href="https://claude.ai/artifact/E21Qn46Rr5zGTpWiJnWfCE">Read How Broadway Got Its Castles</a></div>
+<div class="next"><p style="margin:0">Next: a walk through a city where the apartment buildings were built to look like castles.</p><a class="yi-btn yi-btn-primary yi-btn-lg" href="../broadway/">Read How Broadway Got Its Castles</a></div>
 <section class="yi-sources" aria-labelledby="srcs"><h2 class="yi-sources-title" id="srcs">Sources</h2><ol>
 <li id="src-1">The Emily Post Institute. Table Setting Guides. <a href="https://emilypost.com/advice/table-setting-guides">emilypost.com</a></li>
 <li id="src-2">Norbert Elias. The Civilizing Process (Über den Prozess der Zivilisation), 1939; English edition, Blackwell, 2000. Its account of Erasmus is summarized in: On Civility in Children. Wikipedia. <a href="https://en.wikipedia.org/wiki/On_Civility_in_Children">en.wikipedia.org</a></li>
@@ -348,6 +348,7 @@ body{font-size:17px;line-height:29px}
 <li id="src-23">The Emily Post Institute. Attire Guide: Dress Codes from Casual to White Tie. <a href="https://emilypost.com/advice/attire-guide-dress-codes-from-casual-to-white-tie">emilypost.com</a></li>
 </ol><p style="color:var(--ink-muted);font-size:14px;line-height:20px;margin:12px 0 0">The photograph is from Wikimedia Commons under the license noted in its caption.</p></section>
 </main>
+<script src="../scoreboard.js"></script>
 <script>
 (function(){
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -568,7 +569,7 @@ Q.forEach(function(q,qi){
 var bar=document.createElement('div');bar.className='q30-bar';
 var count=document.createElement('span');count.className='q30-count';
 var btn=document.createElement('button');btn.type='button';btn.className='yi-btn yi-btn-primary yi-btn-lg';btn.textContent='Score';
-var msg=document.createElement('p');msg.className='q30-msg';msg.setAttribute('aria-live','polite');
+var msg=document.createElement('div');msg.className='q30-msg';msg.setAttribute('aria-live','polite');
 bar.appendChild(count);bar.appendChild(btn);host.appendChild(bar);host.appendChild(msg);
 function updateCount(){var n=picks.filter(function(p){return p>=0}).length;count.textContent=n+' of '+Q.length+' answered'}
 updateCount();
@@ -579,7 +580,7 @@ btn.addEventListener('click',function(){
  Q.forEach(function(q,i){var c=cards[i];var ok=picks[i]===q.a;
   if(ok){right++;locked[i]=true;c.el.classList.remove('is-wrong');c.el.classList.add('is-right');c.verdict.textContent='Correct';c.verdict.className='yi-quiz-verdict is-correct';$$('.yi-quiz-option',c.options).forEach(function(x){x.disabled=true;if(x.classList.contains('is-selected')){x.classList.remove('is-selected');x.classList.add('is-correct')}})}
   else{c.el.classList.add('is-wrong');c.verdict.textContent='Not right yet. Choose another answer.';c.verdict.className='yi-quiz-verdict is-wrong';if(firstWrong<0)firstWrong=i}});
- if(right===Q.length){msg.innerHTML='<b>'+Q.length+' out of '+Q.length+'.</b> Every answer is right'+(attempts===1?' on the first try.':' after '+attempts+' rounds.')+' The explanations are now open under each question.';cards.forEach(function(c){c.explain.hidden=false});btn.disabled=true}
+ if(right===Q.length){msg.innerHTML='<b>'+Q.length+' out of '+Q.length+'.</b> Every answer is right'+(attempts===1?' on the first try.':' after '+attempts+' rounds.')+' The explanations are now open under each question.';cards.forEach(function(c){c.explain.hidden=false});btn.disabled=true;if(window.YIScore)window.YIScore.claim('manners',msg)}
  else{msg.innerHTML='<b>'+right+' out of '+Q.length+'</b> on round '+attempts+'. '+(Q.length-right)+(Q.length-right===1?' question is':' questions are')+' marked in red. Change those answers and press Score again.';cards[firstWrong].el.scrollIntoView({behavior:'smooth',block:'center'})}});
 })();
 })();

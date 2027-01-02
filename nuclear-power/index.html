@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Modulation for Young Investigators: Nuclear Power and the Bomb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+<style>:root{
+  --surface:#f5efe3; --surface-raised:#fdfaf3; --surface-sunken:#ebe3d2;
+  --ink:#2b2a26; --ink-muted:#5f5b52; --line:#d8cfbb; --line-strong:#8a8272;
+  --spark:#c4613c; --on-spark:#ffffff; --spark-text:#9c4425; --spark-soft:#f4ddcd;
+  --teal:#4f7a5a; --on-teal:#ffffff; --teal-text:#3a6245; --teal-soft:#dde9d8;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#f3e8c3;
+  --danger:#b8463a; --on-danger:#ffffff; --danger-text:#9a3327; --danger-soft:#f6dcd6;
+  --focus-ring:#4f7a5a; --code-bg:#262b36; --code-ink:#eef0f4; --code-comment:#9aa3b2; --code-keyword:#ffb38a; --code-string:#9fe2d8;
+  --shadow-card:0 1px 2px rgba(23,25,31,.06), 0 8px 24px rgba(23,25,31,.08);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --radius-sm:6px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-sans:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+
+  --paper:var(--surface); --bench:var(--surface-raised); --ink-2:var(--ink-muted);
+  --glow:#4a6f94; --glow-soft:#dbe6ee; --heat:#c4613c; --heat-soft:#f4ddcd;
+  --u235:#c4613c; --u238:#687480; --pu:#4f7a5a; --rod:#3a4654;
+  --ok:var(--teal-text); --warn:#b4760b; --bad:var(--danger-text);
+  --display:var(--font-display); --body:var(--font-sans);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --glow:#8fb3d4; --glow-soft:#22354a; --heat:#e08a62; --heat-soft:#4a2a1c;
+  --u235:#e08a62; --u238:#8a98a8; --pu:#7fb08b; --rod:#c2cdd9; --warn:#e3c56a;
+}}
+:root[data-theme="dark"]{
+  --surface:#1a2030; --surface-raised:#232b3d; --surface-sunken:#131826;
+  --ink:#efe8d8; --ink-muted:#aeb3bf; --line:#36405a; --line-strong:#7a8398;
+  --spark:#e08a62; --on-spark:#2b2a26; --spark-text:#f0a67f; --spark-soft:#4a2a1c;
+  --teal:#7fb08b; --on-teal:#1a2030; --teal-text:#a6d2ae; --teal-soft:#223527;
+  --lime:#e3c56a; --on-lime:#2b2a26; --lime-soft:#3f3617;
+  --danger:#f08a7e; --on-danger:#1a2030; --danger-text:#f5a79d; --danger-soft:#4a221c;
+  --focus-ring:#a6d2ae; --code-bg:#131826;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+
+  --glow:#8fb3d4; --glow-soft:#22354a; --heat:#e08a62; --heat-soft:#4a2a1c;
+  --u235:#e08a62; --u238:#8a98a8; --pu:#7fb08b; --rod:#c2cdd9; --warn:#e3c56a;
+}
+
+
+
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;margin:.2em 0 .6em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.wide{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px}
+.yi-hero{max-width:980px;margin:0 auto 8px;padding:0 20px}.yi-hero img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
+
+
+.lede{font-size:1.25rem;color:var(--ink-2);margin-top:16px;max-width:36ch}
+
+
+
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wide{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink-2);font-size:.85rem;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--line);color:var(--ink);outline:none}
+section{padding:48px 0 8px}
+section .num{font-family:var(--display);font-weight:800;color:var(--glow);font-size:.95rem;letter-spacing:.08em}
+
+
+
+
+
+
+
+
+
+
+
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:12px 0}
+.controls label{font-weight:700;font-size:.95rem}
+input[type=range]{accent-color:var(--glow);width:min(320px,100%)}
+
+
+
+
+.readout{display:flex;flex-wrap:wrap;gap:10px 22px;font-variant-numeric:tabular-nums;font-size:.95rem;margin-top:8px}
+.readout b{font-family:var(--display);font-size:1.1rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.85rem;border:1px solid var(--line)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.pill.off{color:var(--ink-2)}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+svg text{font-family:var(--body);fill:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bench)}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.card p{font-size:.95rem;margin-bottom:.4em}
+.card .when{font-family:var(--display);font-weight:700;color:var(--glow);font-size:.85rem;letter-spacing:.04em}
+.atoms{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:12px 0}
+.atoms i{display:block;aspect-ratio:1;border-radius:50%;background:var(--u238);transition:background .25s}
+.atoms i.f{background:var(--u235);box-shadow:0 0 0 2px color-mix(in srgb,var(--u235) 35%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--ink-2)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--sw)}
+.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--ink-2);margin-top:2px;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--heat);border-radius:5px;transition:width .3s}
+.timeline{list-style:none;padding:0;margin:16px 0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 18px 22px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--glow);border:2px solid var(--paper)}
+.timeline li.w::before{background:var(--heat)}
+.timeline .y{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.tablewrap{overflow-x:auto}
+.hl{border-radius:12px;padding:14px 16px;background:var(--heat-soft);border:1px solid color-mix(in srgb,var(--heat) 35%,transparent);margin:0 0 20px}
+.hl p:last-child{margin:0}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bench)}
+.q p{font-weight:700;margin-bottom:8px}
+.q .opts{display:grid;gap:8px}
+.q button{text-align:left;border-radius:10px;font-family:var(--body);font-weight:400;font-size:.95rem;padding:9px 12px}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bench))}
+.q button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bench))}
+.q .why{font-size:.92rem;color:var(--ink-2);margin:8px 0 0;display:none}
+.q.done .why{display:block}
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;font-size:.95rem}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0;color:var(--ink-2)}
+@media (max-width:520px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:6px}}
+
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.8rem;padding:4px 8px;border-radius:6px;transform:translate(-50%,-130%);white-space:nowrap;display:none}
+.rel{position:relative}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+.sr{position:absolute;left:-9999px}
+</style>
+<style id="site-layer">
+/* ---- site layer: nav, header, panels, buttons ---- */
+body{font-family:var(--font-sans);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:var(--teal-text);text-underline-offset:2px}
+.yi-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;min-height:64px;padding:0 var(--space-5);background:var(--surface-raised);border-bottom:1px solid var(--line);position:relative;z-index:6}
+.yi-nav-brand{font-family:var(--font-display);font-size:19px;line-height:26px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:var(--space-2)}
+.yi-nav-brand::before{content:"";width:12px;height:12px;border-radius:var(--radius-pill);background:var(--spark)}
+.yi-nav-end{display:flex;align-items:center;gap:var(--space-3)}
+.yi-nav-links{display:flex;gap:var(--space-2);margin:0;padding:0;list-style:none;align-items:center}
+.yi-nav-links a{font-family:var(--font-display);display:inline-block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);color:var(--ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em;border:0}
+.yi-nav-links a:hover{background:var(--surface-sunken)}
+.yi-nav-links a[aria-current="page"]{background:var(--spark);color:var(--on-spark)}
+.yi-theme{font-family:var(--font-display);display:inline-flex;align-items:center;gap:var(--space-2);min-height:36px;padding:0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--line-strong);background:transparent;color:var(--ink);font-size:14px;line-height:20px;font-weight:700;cursor:pointer}
+.yi-theme:hover{background:var(--surface-sunken);filter:none}
+.yi-theme-dot{width:12px;height:12px;border-radius:var(--radius-pill);background:var(--ink);box-shadow:inset 4px -3px 0 0 var(--surface-raised)}
+[data-theme="dark"] .yi-theme-dot{box-shadow:none;background:var(--lime)}
+.yi-nav a:focus-visible,.yi-theme:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--focus-ring)}
+.yi-more{margin:var(--space-4) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-raised);padding:0}
+.yi-more>summary{font-family:var(--font-display);font-weight:700;font-size:17px;line-height:24px;padding:var(--space-3) var(--space-4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--space-3);color:var(--ink);border-radius:var(--radius-md)}
+.yi-more>summary::-webkit-details-marker{display:none}
+.yi-more>summary::before{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .12s ease;margin-left:2px;background:none;border-radius:0;color:inherit}
+.yi-more[open]>summary::before{transform:rotate(45deg);content:""}
+.yi-more>summary:hover{background:var(--surface-sunken)}
+.yi-more-kicker{font-family:var(--font-display);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-text);margin-right:var(--space-1)}
+.yi-more .body,.yi-more-body{padding:0 var(--space-4) var(--space-4);border-top:1px solid var(--line);margin:0;font-size:17px}
+.yi-more .body>:first-child,.yi-more-body>:first-child{margin-top:var(--space-3)}
+.yi-bench{background:var(--surface-sunken);border:0;border-radius:var(--radius-lg);padding:var(--space-5);margin:var(--space-6) 0}
+.yi-bench>h3{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.yi-bench.look>h3::before{content:"Look"}
+.yi-bench>h3::before{content:"Try it";font-size:13px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--spark);color:var(--on-spark)}
+.yi-bench .cap{margin:var(--space-3) 0 0;color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-bench input[type=range]{accent-color:var(--spark)}
+.yi-btn,button.yi-btn{font-family:var(--font-display);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);border:2px solid transparent;font-size:17px;line-height:20px;font-weight:700;cursor:pointer;text-decoration:none}
+.yi-btn-primary{background:var(--spark);border-color:var(--spark);color:var(--on-spark)}
+.yi-btn-secondary{background:transparent;border-color:var(--teal);color:var(--teal-text)}
+.yi-btn-secondary:hover{background:var(--teal-soft)}
+.yi-btn-quiet{background:transparent;border-color:transparent;color:var(--ink)}
+.yi-btn-quiet:hover{background:var(--surface-sunken)}
+.yi-header-eyebrow{font-family:var(--font-display);color:var(--teal-text);font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.yi-sources{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid var(--line)}
+.yi-sources h2{font-family:var(--font-display);margin:0 0 var(--space-3);font-size:19px;line-height:26px;font-weight:700}
+.yi-sources ol{margin:0;padding-left:var(--space-5);color:var(--ink-muted);font-size:14px;line-height:20px}
+.yi-sources li{margin:0 0 var(--space-2)}
+.yi-inline-code,code{font-family:var(--font-mono)}
+@media (max-width:520px){.yi-nav{padding:0 var(--space-4);min-height:56px}.yi-nav-brand{font-size:17px}.yi-nav-logo{width:32px;height:32px}.yi-nav-links a{padding:var(--space-1) var(--space-3)}}
+
+header{padding:var(--space-7) 0 var(--space-5)}
+.kicker{font-family:var(--font-display);font-weight:700;color:var(--teal-text);text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin-bottom:var(--space-3)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.02em}
+.lede{font-size:21px;line-height:32px;font-weight:500;color:var(--ink);max-width:40ch}
+.howto{display:flex;gap:var(--space-3);align-items:flex-start;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--space-5);font-size:15px;line-height:22px}
+.howto .tag{flex:none}
+.tag{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal-text);padding:3px 10px;border-radius:var(--radius-pill)}
+nav.toc{background:color-mix(in srgb,var(--surface) 90%,transparent)}
+nav.toc a{font-family:var(--font-display);color:var(--ink-muted)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--line-strong);color:var(--ink)}
+section .num{color:var(--spark-text)}
+button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:20px;border-radius:var(--radius-md);border:2px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);padding:var(--space-2) var(--space-4);cursor:pointer;min-height:40px}
+button.primary{background:var(--spark);border-color:var(--spark);color:var(--on-spark)}
+button:hover{background:var(--surface-sunken)}
+button.primary:hover{background:var(--spark);filter:brightness(1.06)}
+#openAll{border-color:var(--teal);color:var(--teal-text);background:transparent;margin:var(--space-2) 0 0 0 !important;display:inline-block}
+#openAll:hover{background:var(--teal-soft)}
+#themeBtn{display:none}
+.yi-more .body{font-size:17px;line-height:28px}
+
+/* painted scenes: PNG layers stacked in a box, labels in HTML on top */
+.stage{position:relative;width:100%;overflow:hidden;border-radius:12px}
+.stage::before{content:"";display:block;padding-top:31.43%}
+.stage.plant::before{padding-top:42.66%}
+.stage.pu::before{padding-top:16.67%}
+.stage .ly{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform,opacity;transition:opacity .15s}
+.stage .tag{position:absolute;transform:translate(-50%,-50%);text-transform:none;letter-spacing:0;font-family:var(--display);font-size:11px;line-height:1.2;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--paper) 78%,transparent);padding:2px 7px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .15s}
+.stage .tag.heat{color:var(--heat)}.stage .tag.steam{color:var(--glow)}
+.stage .tag.step{background:var(--glow-soft);color:var(--glow)}
+.pair-labels{display:flex;justify-content:space-around;text-align:center;gap:16px;margin-top:4px}
+.key .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 12px;vertical-align:-1px}
+@media (max-width:600px){.stage .tag{font-size:10px;padding:1px 5px}.stage .tag.step{display:none}}
+.bench.yi-bench{margin:var(--space-5) 0 var(--space-6)}
+.bench.yi-bench h3{margin-bottom:var(--space-3)}
+canvas{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md)}
+.card{background:var(--surface-raised);border-radius:var(--radius-md)}
+.card .when{color:var(--teal-text)}
+.hl{background:var(--spark-soft);border:0;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5)}
+.note{background:var(--teal-soft);border:0;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5)}
+.q{background:var(--surface-raised);border-radius:var(--radius-md)}
+.q button{font-family:var(--font-sans);font-weight:400;border-color:var(--line-strong);border-radius:var(--radius-md);background:var(--surface-raised)}
+.q button.right{border-color:var(--teal);background:var(--teal-soft)}
+.q button.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.pill.ok{color:var(--teal-text)}.pill.bad{color:var(--danger-text)}
+th{font-family:var(--font-display);color:var(--ink-muted)}
+.tip{background:var(--ink);color:var(--surface)}
+footer{padding:var(--space-7) 0 var(--space-8);color:var(--ink-muted);font-size:14px;line-height:20px}
+footer .wrap{border-top:1px solid var(--line);padding-top:var(--space-5)}
+footer h2{font-family:var(--font-display);font-size:19px;line-height:26px;margin:0 0 var(--space-3);color:var(--ink)}
+footer ol{padding-left:var(--space-5)}
+footer li{margin:0 0 var(--space-2)}
+
+</style>
+</head>
+<body>
+<a id="top"></a>
+<nav class="yi-nav" aria-label="Site"><a class="yi-nav-brand" href="#top">Brain Modulation for Young Investigators</a><div class="yi-nav-end"><ul class="yi-nav-links"><li><a href="https://www.brainmodulationlab.org/young-investigators">All explainers</a></li></ul></div></nav>
+
+
+<header>
+  <div class="wrap">
+    <div class="kicker">An explainer for Wilder and Annette</div>
+    <h1>Nuclear Power and the Bomb</h1>
+    <p class="lede">How splitting one atom can light a city, and why the same science built the most powerful weapon ever made.</p>
+    <span id="openAll" hidden></span>
+  </div>
+</header>
+
+<figure class="yi-hero"><img src="img/hero.jpg" width="1600" height="800" alt="Two kids and an orange cat sit on a riverbank at dusk, their bikes in the grass, looking across the water at a nuclear power station with two cooling towers and a domed reactor building"></figure>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wide">
+    <a href="#atoms">1 Atoms</a><a href="#fission">2 Fission</a><a href="#chain">3 Chain reaction</a><a href="#plant">4 Power plant</a><a href="#enrich">5 Enrichment</a><a href="#bomb">6 The bomb</a><a href="#history">7 History</a><a href="#fusion">8 Fusion</a><a href="#accidents">9 Accidents</a><a href="#waste">10 Waste</a><a href="#everyday">11 Everyday radiation</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
+  </div>
+</nav>
+
+<!-- 1 ATOMS -->
+<section id="atoms"><div class="wrap">
+  <div class="num">1</div><h2>Everything is made of atoms, and atoms have a core</h2>
+  <p>Every atom has a tiny, heavy center called the <b>nucleus</b>, made of <b>protons</b> and <b>neutrons</b>. Much lighter <b>electrons</b> move around the outside. The number of protons decides what element an atom is. Hydrogen has 1 proton, carbon has 6, and uranium has 92, which makes uranium one of the heaviest atoms found in nature.</p>
+  <p>Atoms of the same element can have different numbers of neutrons. These versions are called <b>isotopes</b>. Uranium dug out of the ground is almost all <b>uranium-238</b> (92 protons + 146 neutrons = 238). Fewer than 1 in 100 atoms are <b>uranium-235</b>, with three fewer neutrons. Uranium-235 splits easily and uranium-238 does not, and that small difference is the reason for everything that follows.</p>
+
+  <div class="bench yi-bench look">
+    <h3>Two uranium atoms, side by side</h3>
+    <figure class="painting" style="margin:0">
+      <img src="img/atoms.png" width="1400" height="400" alt="Two painted uranium nuclei side by side, each a cluster of terracotta protons and grey neutrons" style="width:100%;height:auto;display:block">
+      <div class="pair-labels">
+        <div><b>Uranium-235</b><br><span class="cap">92 protons, 143 neutrons. Splits easily.</span></div>
+        <div><b>Uranium-238</b><br><span class="cap">92 protons, 146 neutrons. Usually just absorbs a neutron.</span></div>
+      </div>
+      <p class="key cap"><i class="sw" style="background:var(--heat)"></i>proton <i class="sw" style="background:var(--u238)"></i>neutron</p>
+    </figure>
+    <p class="cap">Each nucleus is drawn as a cluster. Real nuclei are about 100,000 times smaller than the whole atom. If the nucleus were a marble on the 50 yard line, the electrons would be out in the parking lot.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>why does the number of neutrons change how an atom behaves?</summary><div class="body">
+    <p>Protons all have a positive charge, so they push each other apart. The nucleus holds together because of the <b>strong force</b>, which acts between protons and neutrons at very short range. Neutrons add strong-force glue without adding electric push. Heavy nuclei need many extra neutrons to stay together, and even then they are barely stable. Uranium-235 has an odd number of neutrons, and when one more neutron arrives, the energy released by pairing it up is enough to set the whole nucleus wobbling until it tears in two. Uranium-238 has an even number, the new neutron releases less energy, and the nucleus usually just keeps it.</p>
+    <p>Isotopes that split when a slow neutron hits them are called <b>fissile</b>. The three that matter in practice are uranium-235, uranium-233 and plutonium-239. Only uranium-235 exists in nature in any quantity.</p>
+  </div></details>
+</div></section>
+
+<!-- 2 FISSION -->
+<section id="fission"><div class="wrap">
+  <div class="num">2</div><h2>Fission: one neutron in, two atoms and a burst of energy out</h2>
+  <p>When a slow-moving neutron hits a uranium-235 nucleus, the nucleus catches it, stretches like a water droplet, and snaps into two smaller nuclei. Those two pieces fly apart at tremendous speed. That motion is heat. Two or three fresh neutrons also shoot out, along with a flash of gamma rays.</p>
+  <p>The energy from one fission is tiny on a human scale, but there are a very large number of atoms in a piece of uranium. Splitting all the uranium-235 in a fuel pellet the size of a fingertip releases about as much energy as burning a ton of coal.</p>
+
+  <div class="bench yi-bench">
+    <h3>Watch one fission</h3>
+    <div id="fis" class="stage" role="img" aria-label="Animation of a neutron splitting a uranium-235 nucleus">
+      <img class="ly" id="fisFlash" src="img/fis_flash.png" alt="">
+      <img class="ly" id="fisU" src="img/fis_u.png" alt="">
+      <img class="ly" id="fisBa" src="img/fis_ba.png" alt="">
+      <img class="ly" id="fisKr" src="img/fis_kr.png" alt="">
+      <img class="ly" id="fisN" src="img/fis_n.png" alt="">
+      <img class="ly" id="fisN1" src="img/fis_n.png" alt="">
+      <img class="ly" id="fisN2" src="img/fis_n.png" alt="">
+      <img class="ly" id="fisN3" src="img/fis_n.png" alt="">
+      <span class="tag" id="fisLabU">U-235</span>
+      <span class="tag" id="fisLabN">neutron</span>
+      <span class="tag" id="fisLabBa">Ba-141</span>
+      <span class="tag" id="fisLabKr">Kr-92</span>
+      <span class="tag" id="fisLabE">3 neutrons + 2 fragments + about 200 million electron volts of energy</span>
+    </div>
+    <div class="controls"><button class="primary" id="fisGo">Fire the neutron</button><span class="cap" id="fisMsg">A slow neutron approaches a uranium-235 nucleus.</span></div>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>where does the energy come from?</summary><div class="body">
+    <p>Weigh the uranium nucleus and the neutron before fission, then weigh the two fragments and the neutrons after. The pieces weigh slightly less, about one fifth of one percent less. That missing mass became energy, following Einstein's equation E = mc². Because c (the speed of light) is such a huge number, a tiny bit of mass turns into a lot of energy. One fission releases about 200 million electron volts. Burning one carbon atom in coal releases about 4 electron volts. That is a factor of roughly 50 million, which is why nuclear fuel is so compact.</p>
+    <p>The two fragments are not always the same pair. Common ones are barium and krypton, or strontium and xenon. Most fragments have too many neutrons to be stable, so they keep decaying for days, years or centuries. That leftover radioactivity is what makes spent fuel dangerous, and it is also why a reactor keeps making heat for a while after it is shut down.</p>
+  </div></details>
+</div></section>
+
+<!-- 3 CHAIN REACTION -->
+<section id="chain"><div class="wrap">
+  <div class="num">3</div><h2>The chain reaction and the control rods that hold it steady</h2>
+  <p>Each fission releases two or three neutrons. If at least one of them goes on to split another uranium-235 atom, the reaction keeps itself going. That is a <b>chain reaction</b>. Scientists describe it with a single number, <b>k</b>: the average number of new fissions caused by each fission.</p>
+  <p>If k is less than 1, the reaction fizzles out. If k is exactly 1, it runs steadily, which is what a power plant wants. If k is more than 1, each generation is bigger than the last and the reaction grows. A reactor keeps k at 1 using <b>control rods</b>, made of materials such as boron or cadmium that swallow neutrons without splitting. Push the rods in, k drops. Pull them out, k rises.</p>
+</div>
+<div class="wide">
+  <div class="bench yi-bench rel">
+    <h3>Run your own reactor core</h3>
+    <p class="cap">Purple dots are uranium-235 atoms. Blue sparks are neutrons. The dark bars are control rods coming down from the top. Neutrons that hit a rod are absorbed. Neutrons that fly off the edge are lost. Split atoms are replaced after a moment so the demo keeps running.</p>
+    <canvas id="core" width="900" height="380" aria-label="Interactive chain reaction simulation"></canvas>
+    <div class="controls">
+      <label for="rods">Control rods inserted: <span id="rodsVal">55</span>%</label>
+      <input type="range" id="rods" min="0" max="100" value="55">
+      <button class="primary" id="fire">Fire a neutron</button>
+      <button id="resetCore">Reset</button>
+    </div>
+    <div class="readout">
+      <span>Neutrons flying: <b id="nCount">0</b></span>
+      <span>k over the last 2 seconds: <b id="kVal">–</b></span>
+      <span id="state" class="pill off">Nothing happening</span>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <p>Try it. With the rods about halfway in, fire a neutron and watch whether the population settles. Pull the rods out and the sparks multiply until the screen fills. Push them all the way in and the reaction dies within a second or two.</p>
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>moderators, delayed neutrons, and why a reactor is controllable at all</summary><div class="body">
+    <p>Neutrons leave a fission moving very fast, and fast neutrons mostly bounce off uranium-235 instead of splitting it. A reactor surrounds the fuel with a <b>moderator</b>, usually ordinary water, that slows the neutrons down over a dozen or so collisions. Slow neutrons are hundreds of times more likely to cause fission. Take the water away and most reactor fuel cannot sustain a chain reaction. This is the opposite of a weapon, which uses fast neutrons and no moderator.</p>
+    <p>About 99.3% of fission neutrons appear instantly. The remaining 0.7% come out seconds later, as some fragments decay. These <b>delayed neutrons</b> are the reason control rods work. If a reactor is kept just below k = 1 on prompt neutrons alone, the delayed ones make up the difference, and the whole chain reaction responds on a timescale of seconds instead of microseconds. Operators and automatic systems can keep up with seconds. Nothing mechanical can keep up with microseconds.</p>
+    <p>Water does one more job. When the fuel gets hotter, the water expands and eventually boils, so it slows fewer neutrons, so k falls, so the reactor cools. In a well designed reactor the physics pushes back against any runaway. Chernobyl's reactor was designed so that boiling water pushed k up instead of down. Section 9 explains why that was fatal.</p>
+  </div></details>
+</div></section>
+
+<!-- 4 POWER PLANT -->
+<section id="plant"><div class="wrap">
+  <div class="num">4</div><h2>A nuclear power plant is a steam engine with an unusual fire</h2>
+  <p>Fission heat boils water. Steam spins a turbine. The turbine spins a generator, and the generator pushes electricity onto the grid. Coal and gas plants work the same way after the heat is made. The difference is that a nuclear plant makes its heat from uranium pellets inside long metal tubes, instead of from a mountain of coal.</p>
+  <p>The most common design, the <b>pressurized water reactor</b>, keeps the water that touches the fuel under so much pressure that it cannot boil, even at 315 °C. That hot water flows through a steam generator and boils a second, separate loop of water. Only the second loop reaches the turbine, so the radioactive water never leaves the thick concrete containment building.</p>
+
+  <div class="bench yi-bench look">
+    <h3>Follow the heat</h3>
+    <div class="stage plant" role="img" aria-label="Cutaway painting of a pressurized water reactor plant, drawn like a museum model: a containment dome cut open to show the reactor vessel and steam generator, a turbine hall with turbine and generator, a transformer yard with power lines, and a cooling tower by a river; two kids and a cat look on from the lower left">
+      <img class="ly" src="img/plant_bg.jpg" alt="">
+      <img class="ly" src="img/plant_loops.png" alt="">
+      <span class="tag" style="left:20%;top:5%">containment building (1.2 m concrete)</span>
+      <span class="tag" style="left:17%;top:66%">reactor core</span>
+      <span class="tag" style="left:27%;top:22%">steam generator</span>
+      <span class="tag heat" style="left:22%;top:49%">315 °C</span>
+      <span class="tag steam" style="left:36%;top:40%">steam</span>
+      <span class="tag steam" style="left:37%;top:73%">water back to the steam generator</span>
+      <span class="tag" style="left:50%;top:38%">turbine hall and generator</span>
+      <span class="tag" style="left:55%;top:62%">condenser</span>
+      <span class="tag" style="left:88%;top:84%">cooling water from the river</span>
+      <span class="tag" style="left:86%;top:6%">cooling tower (water vapor)</span>
+      <span class="tag" style="left:71%;top:40%">electricity to the grid</span>
+      <span class="tag step" style="left:30%;top:97%">1 heat</span>
+      <span class="tag step" style="left:45%;top:97%">2 steam</span>
+      <span class="tag step" style="left:60%;top:97%">3 turbine</span>
+      <span class="tag step" style="left:75%;top:97%">4 power</span>
+    </div>
+    <p class="cap">Primary loop (terracotta) touches the fuel and stays inside containment. Secondary loop (blue) makes steam for the turbine. A third stream of cooling water, from a river, the sea or a cooling tower, condenses the steam back to water. The clouds above a cooling tower are water vapor, not smoke.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>In the United States</h3><p>96 reactors at 57 plants in 28 states, as of March 2026. They made about 18% of the country's electricity in 2025, more than any source except natural gas.</p></div>
+    <div class="card"><h3>In the world</h3><p>About 415 reactors in 31 countries, supplying roughly 9% of the world's electricity. France gets about two thirds of its electricity from nuclear plants.</p></div>
+  </div>
+
+  <details class="more" style="margin-top:20px"><summary>Go further: what is inside the core</summary><div class="body">
+    <p>Fuel arrives as ceramic pellets of uranium dioxide, each about the size of a pencil eraser, stacked inside 4 metre tubes of a zirconium alloy. About 250 tubes make one fuel assembly, and a large reactor holds about 190 assemblies, roughly 100 tons of uranium. One third of the assemblies are swapped for fresh ones every 18 to 24 months. The plant is shut down for about a month to do it.</p>
+    <p>A typical large reactor produces about 1,000 megawatts of electricity, enough for roughly 700,000 homes, and runs around the clock. American reactors ran at 91% of their maximum output in 2025, the highest of any electricity source.</p>
+  </div></details>
+</div></section>
+
+<!-- 5 ENRICHMENT -->
+<section id="enrich"><div class="wrap">
+  <div class="num">5</div><h2>Enrichment: raising the share of uranium-235</h2>
+  <p>Natural uranium is only 0.7% uranium-235. A water-cooled reactor cannot keep a chain reaction going with that little, so the fuel is <b>enriched</b> to 3 to 5% uranium-235 first. The rest stays uranium-238.</p>
+  <p>Enrichment is hard because the two isotopes are chemically identical. The only difference is that uranium-238 is about 1% heavier. Plants turn the uranium into a gas and spin it in <b>centrifuges</b> at tens of thousands of turns per minute. The heavier isotope drifts very slightly toward the wall. Each centrifuge changes the mix by a tiny amount, so the gas passes through thousands of centrifuges in a row.</p>
+  <p>The same centrifuges that make 4% reactor fuel can keep going to 90%, which is what a weapon uses. Nothing about the machine changes, only the number of passes.</p>
+
+  <div class="bench yi-bench">
+    <h3>Turn the enrichment dial</h3>
+    <div class="controls">
+      <label for="enr">Uranium-235 share: <b id="enrVal">0.7%</b></label>
+      <input type="range" id="enr" min="0" max="5" value="0" step="1" aria-valuetext="0.7%" style="width:100%">
+    </div>
+    <div class="scale"><span>0.7%</span><span>3%</span><span>5%</span><span>20%</span><span>60%</span><span>90%</span></div>
+    <div class="atoms" id="atomGrid" aria-hidden="true"></div>
+    <div class="legend"><span style="--sw:var(--u235)">uranium-235 (splits)</span><span style="--sw:var(--u238)">uranium-238 (does not)</span><span>200 atoms shown</span></div>
+    <p id="enrText" style="margin-top:12px;font-weight:700"></p>
+    <p class="cap" id="enrSub"></p>
+    <p class="cap" style="margin-top:12px">Share of the total enrichment work already done, measured against weapons-grade from the same amount of mined uranium:</p>
+    <div class="bar"><i id="workBar" style="width:0%"></i></div>
+    <div class="scale"><span>0%</span><span id="workVal"></span><span>100%</span></div>
+  </div>
+
+  <div class="hl">
+    <p><b>Why a power plant cannot explode like a bomb.</b> Reactor fuel is 95% uranium-238, spread through thousands of thin tubes with water between them. Even if every safety system failed, that arrangement can at most get hot enough to melt. A nuclear explosion needs nearly pure fissile material packed together and held together while the chain reaction races through it in less than a millionth of a second. Reactor fuel is the wrong material in the wrong shape, and it pushes itself apart, and slows itself down, as soon as it heats up.</p>
+  </div>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>why the first few percent are the hard part</summary><div class="body">
+    <p>Pulling one kilogram of uranium-235 out of 140 kilograms of natural uranium is slow. Once the gas is already 4% uranium-235, the atoms you want are 6 times more common, and each centrifuge pass gets you further. Starting from the same pile of mined uranium, going from 0.7% to 4% is about two thirds of the total work needed to reach 90%. Reaching 20% is about nine tenths. This is why arms control experts worry when a country enriches to 20% or 60%: the remaining step is short.</p>
+    <p>The uranium-238 left behind is called depleted uranium. It is very dense, slightly radioactive, and used for things like counterweights and armor.</p>
+  </div></details>
+</div></section>
+
+<!-- 6 THE BOMB -->
+<section id="bomb"><div class="wrap">
+  <div class="num">6</div><h2>The link to nuclear weapons</h2>
+  <p>A nuclear weapon and a nuclear reactor use the same reaction. The difference is how fast it is allowed to run. A reactor holds k at 1 with slow neutrons, control rods and water, and releases its energy over years. A weapon pushes k far above 1 with fast neutrons and no moderator, and releases its energy in about a microsecond. Every piece of a reactor is designed to prevent that second situation.</p>
+  <p>Because both use the same materials, the technology of civilian nuclear power overlaps with the technology of weapons in two specific places.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--u235)">Path 1: enriched uranium</h3>
+      <p>The centrifuges that make reactor fuel can keep going until the uranium is about 90% uranium-235. The Hiroshima bomb used uranium enriched this way.</p>
+      <p>What inspectors watch: how many centrifuges a country has, and what enrichment level comes out.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--pu)">Path 2: plutonium from the reactor itself</h3>
+      <p>Uranium-238 does not split, but it does catch neutrons. A uranium-238 atom that catches one becomes uranium-239, which decays within days into <b>plutonium-239</b>. Plutonium-239 splits as readily as uranium-235. Every uranium reactor on Earth makes plutonium as it runs. It sits inside the spent fuel.</p>
+      <p>What inspectors watch: whether spent fuel is being chemically processed to pull the plutonium out.</p>
+    </div>
+  </div>
+
+  <div class="bench yi-bench look">
+    <h3>How a reactor breeds plutonium</h3>
+    <div class="stage pu" role="img" aria-label="Painting of the decay chain from uranium-238 to plutonium-239: four nuclei joined by arrows">
+      <img class="ly" src="img/puchain.png" alt="">
+      <span class="tag" style="left:10%;top:85%"><b>U-238</b> in the fuel</span>
+      <span class="tag" style="left:36.7%;top:85%"><b>U-239</b> half-life 23 min</span>
+      <span class="tag" style="left:63.3%;top:85%"><b>Np-239</b> half-life 2.4 days</span>
+      <span class="tag" style="left:90%;top:85%"><b>Pu-239</b> fissile</span>
+      <span class="tag" style="left:23.3%;top:22%">catches a neutron</span>
+      <span class="tag" style="left:50%;top:22%">beta decay</span>
+      <span class="tag" style="left:76.7%;top:22%">beta decay</span>
+    </div>
+    <p class="cap">A neutron is captured, then two quick decays turn the atom into plutonium. The half-lives are 23 minutes and 2.4 days, so this happens while the fuel is still in the reactor. Plutonium-239 itself has a half-life of 24,100 years. The Nagasaki bomb used plutonium made this way.</p>
+  </div>
+
+  <p>Separating plutonium from spent fuel is called <b>reprocessing</b>. It is chemistry rather than physics, so it is easier than enrichment in one sense, but spent fuel is so radioactive that the work has to be done behind thick shielding with remote tools. A handful of countries do it for civilian reasons, to recycle fuel. The same plants can produce weapons material, which is why reprocessing is watched as closely as enrichment.</p>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>critical mass, and why reactor plutonium is a poor bomb ingredient</summary><div class="body">
+    <p>A neutron released inside a lump of fissile metal either hits another nucleus or escapes through the surface. Make the lump bigger and a larger share of neutrons stay inside, until each fission causes exactly one more and k = 1. That size is the <b>critical mass</b>. Below it, nothing happens. Above it, the chain reaction grows. For a bare sphere of weapons-grade uranium it is about 50 kilograms, a ball about 17 centimetres across; a neutron reflector around it cuts that considerably. For plutonium-239 it is about 10 kilograms. A weapon stores its material in a form that is below critical and rearranges it, extremely fast, into a form that is far above critical. The physics of how that is done is not something this page covers.</p>
+    <p>Plutonium left in a power reactor for the full 18 to 24 month cycle picks up extra neutrons and becomes a mix that includes a lot of plutonium-240. Plutonium-240 splits on its own at random, spraying neutrons, which would start a weapon's chain reaction early and make it fizzle, and it gives off enough heat to damage the device. Weapons programs therefore run special reactors and pull the fuel out after only weeks. That short, unusual fuel cycle is one of the signs inspectors look for.</p>
+    <p>The International Atomic Energy Agency keeps a running inventory of fissile material in the countries that have signed the Non-Proliferation Treaty. Inspectors seal containers, install cameras, and take samples. The accounting is done in grams, so that the disappearance of even a small fraction of one bomb's worth would show up.</p>
+  </div></details>
+</div></section>
+
+<!-- 7 HISTORY -->
+<section id="history"><div class="wrap">
+  <div class="num">7</div><h2>A short history: the bomb came first</h2>
+  <p>It is natural to assume that power plants were invented first and weapons came later. It happened the other way around. Fission was discovered in late 1938, the first reactor was built in 1942 to make plutonium for a weapon, and the first bomb was used in 1945. Electricity from a reactor came a decade later, using what had been learned.</p>
+  <ol class="timeline">
+    <li><span class="y">December 1938 to January 1939</span> In Berlin, Otto Hahn and Fritz Strassmann find barium after bombarding uranium with neutrons. Lise Meitner and Otto Frisch, in exile in Sweden, work out that the uranium nucleus has split in two and name the process fission.</li>
+    <li><span class="y">August 1939</span> Leo Szilard drafts a letter, signed by Albert Einstein, warning President Roosevelt that a uranium chain reaction could make an extremely powerful bomb and that Germany might build one.</li>
+    <li><span class="y">December 2, 1942</span> Enrico Fermi's team starts the first self-sustaining chain reaction in Chicago Pile-1, a stack of graphite and uranium under the football stands at the University of Chicago. It ran at half a watt. Its purpose was to prove that a reactor could make plutonium.</li>
+    <li><span class="y">1942 to 1945</span> The Manhattan Project builds enrichment plants in Oak Ridge, Tennessee and plutonium reactors in Hanford, Washington, and designs the weapons at Los Alamos, New Mexico. About 130,000 people work on it.</li>
+    <li class="w"><span class="y">July 16, 1945</span> The first nuclear explosion, the Trinity test in the New Mexico desert, uses plutonium.</li>
+    <li class="w"><span class="y">August 6 and 9, 1945</span> The United States drops a uranium bomb on Hiroshima and a plutonium bomb on Nagasaki. Well over 100,000 people, most of them civilians, die in the two cities by the end of the year. Japan surrenders on August 15. These remain the only two uses of nuclear weapons in war.</li>
+    <li><span class="y">1953</span> President Eisenhower's Atoms for Peace speech proposes sharing reactor technology for electricity and medicine, in exchange for inspections.</li>
+    <li><span class="y">1954 to 1957</span> The first reactors to send electricity to a grid start up in Obninsk (USSR, 1954), Calder Hall (UK, 1956) and Shippingport, Pennsylvania (1957). The International Atomic Energy Agency is founded in 1957.</li>
+    <li><span class="y">1968 to 1970</span> The Non-Proliferation Treaty is signed and enters into force. Countries without weapons promise not to build them and accept inspections; in return they get help with civilian nuclear power, and the five countries that had weapons promise to work toward disarmament. 191 countries have joined. Nine countries now hold nuclear weapons.</li>
+    <li><span class="y">1979, 1986, 2011</span> Accidents at Three Mile Island, Chernobyl and Fukushima (section 9).</li>
+    <li><span class="y">October 2026</span> Finland licenses Onkalo, the world's first permanent underground repository for spent fuel (section 10).</li>
+  </ol>
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>why the treaty is built around enrichment and reprocessing</summary><div class="body">
+    <p>The treaty's bargain works because building a weapon has a bottleneck. Designing a bomb is difficult but the ideas are decades old. Getting enough fissile material is the hard, slow, expensive, visible part. Centrifuge halls use large amounts of electricity and specialized parts. Reprocessing plants release traceable isotopes of krypton. Weapons programs have been detected through exactly those signatures. So the international system concentrates on counting material and watching the two technologies that produce it, rather than trying to police knowledge.</p>
+  </div></details>
+</div></section>
+
+<!-- 8 FUSION -->
+<section id="fusion"><div class="wrap">
+  <div class="num">8</div><h2>Fusion is the opposite reaction</h2>
+  <p>Fission splits heavy atoms. <b>Fusion</b> joins light ones. The Sun squeezes hydrogen nuclei together until they merge into helium, releasing energy by the same rule, a little mass becoming a lot of energy. That is what has kept the Sun shining for 4.6 billion years.</p>
+  <p>Making fusion happen on Earth is much harder than fission, because two nuclei both have positive charge and repel each other. They only merge when slammed together at the speeds found at 100 million degrees or more. A fusion machine such as a <b>tokamak</b> holds a ring of such plasma in place with magnets, because no material can touch it.</p>
+  <div class="grid2">
+    <div class="card"><h3>What fusion would offer</h3><p>Fuel from seawater and lithium. No chain reaction, so nothing to run away: if anything goes wrong the plasma cools and stops within seconds. No plutonium, no uranium, and far less long-lived waste.</p></div>
+    <div class="card"><h3>Where it stands</h3><p>In December 2022 the National Ignition Facility in California fired lasers at a fuel pellet and got 3.15 megajoules of fusion energy out from 2.05 megajoules of laser light in, the first time a fusion experiment produced more energy than it absorbed. ITER, a tokamak being built in France by 35 countries, aims to make 10 times the heat it consumes. Nobody has yet sent fusion electricity to a grid.</p></div>
+  </div>
+  <details class="more" style="margin-top:20px"><summary>Go further: fusion and the hydrogen bomb</summary><div class="body">
+    <p>Fusion also has a weapons connection. The largest weapons ever built, called thermonuclear or hydrogen bombs, get most of their energy from fusion. A fission explosion supplies the temperature needed to start the fusion. So fusion weapons depend entirely on fission weapons, and a fusion power plant does not produce the fissile material that a weapon needs. Fusion power is in that sense the first nuclear energy technology with no direct path to a bomb.</p>
+  </div></details>
+</div></section>
+
+<!-- 9 ACCIDENTS -->
+<section id="accidents"><div class="wrap">
+  <div class="num">9</div><h2>Three accidents, and what they were and were not</h2>
+  <p>None of these was a nuclear explosion. A reactor cannot produce one, for the reasons in section 5. Each was a failure to remove heat, followed by melting fuel and, in two cases, an ordinary chemical or steam explosion that scattered radioactive material.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="when">March 28, 1979 · Pennsylvania, USA</span><h3>Three Mile Island</h3>
+      <p>A stuck valve let cooling water escape, and confusing instruments led operators to turn off emergency pumps. About half the core melted. The steel vessel and the concrete containment held. The average radiation dose to people nearby was less than a chest X-ray, and no injuries or deaths resulted. No new American reactor was ordered for more than 30 years afterward.</p>
+    </div>
+    <div class="card">
+      <span class="when">April 26, 1986 · Ukraine, then USSR</span><h3>Chernobyl</h3>
+      <p>During a badly planned test, operators drove the reactor into a state where boiling water raised k instead of lowering it (a design flaw of that Soviet type). Power surged to many times normal in seconds. Steam blew the 1,000 ton lid off the reactor, and the graphite core burned for days with no containment building over it. Two workers died in the explosion and 28 more from radiation within months. Radioactive iodine in milk caused thousands of thyroid cancers among children in the region. A 30 kilometre zone remains closed.</p>
+    </div>
+    <div class="card">
+      <span class="when">March 11, 2011 · Japan</span><h3>Fukushima Daiichi</h3>
+      <p>A magnitude 9 earthquake shut the reactors down safely. The 14 metre tsunami that followed flooded the backup generators, so the pumps that remove leftover heat stopped. Three cores melted. Hydrogen gas from the overheated fuel tubes exploded and damaged the buildings. About 150,000 people were evacuated. One worker's later death from lung cancer was officially attributed to radiation. The evacuation itself, especially of elderly and hospital patients, caused many more deaths than the radiation did.</p>
+    </div>
+    <div class="card">
+      <h3>What changed afterward</h3>
+      <p>Better instruments and operator training (after Three Mile Island), the end of reactor designs that speed up when they overheat (after Chernobyl), and watertight backup power plus portable pumps at every plant (after Fukushima). Newer designs are built to shed leftover heat by natural circulation with no pumps and no electricity at all.</p>
+    </div>
+  </div>
+  <details class="more" style="margin-top:20px"><summary>Go further: why a reactor stays hot after it is switched off</summary><div class="body">
+    <p>Pushing the control rods in stops the chain reaction within seconds. It cannot stop the fission fragments already in the fuel from decaying. Right after shutdown that decay heat is about 6% of full power, which for a large reactor is still 200 megawatts of heat. It falls to about 1% within hours and to a fraction of a percent within days. Three Mile Island and Fukushima were both decay-heat accidents: the chain reaction had already stopped, and the fuel melted anyway because nobody could keep water on it. That is why every plant has layers of backup cooling, and why losing all of them at once is the scenario engineers plan hardest against.</p>
+  </div></details>
+</div></section>
+
+<!-- 10 WASTE -->
+<section id="waste"><div class="wrap">
+  <div class="num">10</div><h2>What happens to the used fuel</h2>
+  <p>When fuel comes out of a reactor it is intensely radioactive and still making heat. It goes into a deep pool of water next to the reactor for at least five years. The water cools it and blocks the radiation; you could stand at the edge of the pool safely. After that, the assemblies are sealed into steel canisters inside concrete casks that sit on a pad outdoors, cooled by air alone.</p>
+  <p>The quantities are small. All the spent fuel ever produced by American power reactors, about 90,000 tons, would fit on one football field stacked about 10 yards high. The problem is time rather than space. Most of the radioactivity is gone within a few hundred years, but a few isotopes, plutonium-239 among them, last for tens of thousands of years.</p>
+
+  <div class="bench yi-bench">
+    <h3>Half-lives: how fast the danger fades</h3>
+    <p class="cap">A half-life is the time for half of a radioactive isotope to decay. Slide the clock forward and see how much of each isotope is left. The axis is logarithmic, so each step to the right is 10 times longer.</p>
+    <div class="controls">
+      <label for="hl">Time since removal from the reactor: <b id="hlVal">1 day</b></label>
+      <input type="range" id="hl" min="-250" max="1000" value="-250" step="1" style="width:100%">
+    </div>
+    <div class="scale"><span>1 day</span><span>1 year</span><span>1,000 years</span><span>1 million years</span><span>10 billion years</span></div>
+    <svg id="hlChart" viewBox="0 0 760 325" role="img" aria-label="Bar chart of fraction remaining for several isotopes"></svg>
+  </div>
+
+  <p>The plan every nuclear country has settled on is to bury spent fuel deep in stable rock. Finland got there first. Its Onkalo repository, 430 metres down in bedrock that has not moved in 1.9 billion years, received its operating licence in October 2026 and will hold 6,500 tons of fuel in copper canisters packed in clay. The United States chose Yucca Mountain in Nevada in 1987, then stopped the project in 2010, and its spent fuel still sits at the plants.</p>
+
+  <details class="more yi-more"><summary><span class="yi-more-kicker">Go further</span>recycling, and why spent fuel is a proliferation question too</summary><div class="body">
+    <p>Spent fuel is about 95% uranium, 1% plutonium and 4% fission fragments. France, Russia, Japan and the United Kingdom reprocess some of theirs, pulling out the uranium and plutonium to make new fuel. This shrinks the waste and extracts more energy, but it produces separated plutonium, the material in Path 2 of section 6. The United States stopped civilian reprocessing in 1977 for exactly that reason and has never restarted. Whether to recycle spent fuel is still argued over, and it is an argument about weapons risk as much as about waste.</p>
+  </div></details>
+</div></section>
+
+<!-- 11 EVERYDAY -->
+<section id="everyday"><div class="wrap">
+  <div class="num">11</div><h2>Radiation is already part of your day</h2>
+  <p>Radiation is energy traveling as particles or waves. The kind that comes from nuclei is strong enough to knock electrons off atoms, which is why large doses damage living cells. Small doses reach everyone constantly, from rocks, from space, from the food we eat and from our own bodies. A banana is slightly radioactive because of the potassium in it. So are you.</p>
+  <p>Dose is measured in <b>sieverts</b>. One sievert is a very large dose. The numbers below are in microsieverts (µSv), millionths of a sievert.</p>
+
+  <div class="bench yi-bench look rel">
+    <h3>A dose ladder</h3>
+    <p class="cap">Hover or tap a bar. Logarithmic scale: each gridline is 10 times the last.</p>
+    <svg id="dose" viewBox="0 0 760 470" role="img" aria-label="Logarithmic chart of radiation doses from everyday sources"></svg>
+    <div class="tip" id="doseTip"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>In the hospital</h3><p>Technetium-99m, made in reactors, is injected for about 40 million heart and bone scans a year worldwide. Its half-life of 6 hours means it is almost gone by the next day. PET scans use fluorine-18, half-life 110 minutes, which is why PET centers need a cyclotron nearby. Radioactive iodine treats overactive thyroids and thyroid cancer, and focused beams of radiation treat many other cancers.</p></div>
+    <div class="card"><h3>Around the house</h3><p>Most smoke detectors hold a speck of americium-241, which was itself made from plutonium in a reactor. Its particles ionize the air in a small chamber; smoke interrupts the current and sets off the alarm. Granite countertops, Brazil nuts, and long flights all add a little dose. Radon gas seeping from the ground into basements is the largest natural source for most people.</p></div>
+  </div>
+
+  <details class="more" style="margin-top:20px"><summary>Go further: alpha, beta, gamma and what stops them</summary><div class="body">
+    <p><b>Alpha</b> particles are helium nuclei, heavy and slow. A sheet of paper or the outer layer of skin stops them, but they do serious damage if an alpha emitter is breathed in or swallowed. Plutonium and radon are alpha emitters. <b>Beta</b> particles are fast electrons, stopped by a few millimetres of aluminium or plastic. <b>Gamma</b> rays are high-energy light, the kind that needs lead or thick concrete. <b>Neutrons</b>, free only near a running reactor or an explosion, are stopped best by water or other hydrogen-rich material, which is one more reason reactors are full of water.</p>
+    <p>The blue glow in photographs of spent fuel pools is Cherenkov radiation: electrons from the fuel traveling through water faster than light travels through water. It is the same effect as a sonic boom, but for light.</p>
+  </div></details>
+</div></section>
+
+<!-- QUIZ -->
+<section id="quiz"><div class="wrap">
+  <div class="num">Check</div><h2>Twenty questions</h2>
+  <div id="quizbox"></div>
+</div></section>
+
+<!-- GLOSSARY -->
+<section id="glossary"><div class="wrap">
+  <div class="num">Words</div><h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>Chain reaction</dt><dd>A reaction in which the neutrons from one fission cause the next fission, and so on.</dd>
+    <dt>Control rod</dt><dd>A rod of neutron-absorbing material pushed into the core to slow or stop the chain reaction.</dd>
+    <dt>Critical</dt><dd>The state in which each fission causes exactly one more (k = 1). Subcritical: fewer. Supercritical: more.</dd>
+    <dt>Enrichment</dt><dd>Raising the share of uranium-235 in uranium, usually with centrifuges.</dd>
+    <dt>Fissile</dt><dd>Able to be split by a slow neutron. Uranium-235 and plutonium-239 are fissile.</dd>
+    <dt>Fission</dt><dd>The splitting of a heavy nucleus into two lighter ones, releasing energy and neutrons.</dd>
+    <dt>Fusion</dt><dd>The joining of two light nuclei into a heavier one, releasing energy. Powers the Sun.</dd>
+    <dt>Half-life</dt><dd>The time for half the atoms of a radioactive isotope to decay.</dd>
+    <dt>Isotope</dt><dd>Atoms of one element with different numbers of neutrons.</dd>
+    <dt>Moderator</dt><dd>A material, usually water or graphite, that slows neutrons so they cause fission more easily.</dd>
+    <dt>Plutonium-239</dt><dd>A fissile element made when uranium-238 captures a neutron inside a reactor.</dd>
+    <dt>Reprocessing</dt><dd>Chemically separating plutonium and uranium from spent fuel.</dd>
+    <dt>Sievert</dt><dd>The unit of radiation dose to the body. Everyday doses are measured in millionths (µSv) or thousandths (mSv).</dd>
+    <dt>Spent fuel</dt><dd>Fuel removed from a reactor after use. Highly radioactive, containing uranium, plutonium and fission fragments.</dd>
+  </dl>
+</div></section>
+
+<footer><div class="wrap">
+  <h2>Sources</h2>
+  <p>Figures: U.S. Energy Information Administration (reactor counts and 2025 generation shares), IAEA Power Reactor Information System (world reactor count), Posiva (Onkalo), Lawrence Livermore National Laboratory (NIF ignition), U.S. NRC and EPA (dose values), UNSCEAR and WHO (accident consequences). Enrichment effort fractions computed from the standard separative work formula with 0.25% tails. Dose values are typical figures and vary with equipment and location.</p>
+</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+
+/* open all */
+$('#openAll').addEventListener('click',()=>{const all=[...document.querySelectorAll('details.more')];const open=all.some(d=>!d.open);all.forEach(d=>d.open=open);$('#openAll').textContent=open?'Close every Go further panel':'Open every Go further panel';});
+
+/* 2: fission animation: painted layers moved by transforms */
+(function(){
+  const msg=$('#fisMsg');
+  const L=id=>$('#'+id);
+  const U=L('fisU'),Ba=L('fisBa'),Kr=L('fisKr'),N=L('fisN'),Ns=[L('fisN1'),L('fisN2'),L('fisN3')],Fl=L('fisFlash');
+  const labU=L('fisLabU'),labN=L('fisLabN'),labBa=L('fisLabBa'),labKr=L('fisLabKr'),labE=L('fisLabE');
+  const cx=350,cy=110; // scene coordinates in a 700x220 box; layers are painted centred at (350,110)
+  const mv=(e,x,y,sx,sy,op)=>{e.style.transform='translate('+((x-cx)/7)+'%,'+((y-cy)/2.2)+'%) scale('+(sx||1)+','+(sy||sx||1)+')';e.style.opacity=op==null?1:op;};
+  const lab=(e,x,y,show)=>{e.style.left=(x/7)+'%';e.style.top=(y/2.2)+'%';e.style.opacity=show?1:0;};
+  let raf;
+  function draw(t){
+    const nx=40+Math.min(t,0.35)/0.35*(cx-40-30);
+    if(t<0.35){
+      mv(U,cx,cy,1,1,1);lab(labU,cx,cy+62,true);
+      mv(N,nx,cy,1,1,1);lab(labN,nx,cy-26,true);
+      mv(Ba,cx,cy,0.2,0.2,0);mv(Kr,cx,cy,0.2,0.2,0);Ns.forEach(n=>mv(n,cx,cy,1,1,0));mv(Fl,cx,cy,1,1,0);
+      lab(labBa,cx,cy,false);lab(labKr,cx,cy,false);lab(labE,cx,16,false);labU.textContent='U-235';
+    } else if(t<0.6){
+      const w=(t-0.35)/0.25, s=1+Math.sin(w*Math.PI*4)*0.18*w;
+      mv(U,cx,cy,s,1/s,1);labU.textContent='U-236*';lab(labU,cx,cy+62,true);
+      mv(N,cx,cy,1,1,0);lab(labN,cx,cy,false);
+    } else {
+      const s=(t-0.6)/0.4, d=20+s*200, flash=Math.max(0,1-s*2.2);
+      mv(U,cx,cy,1,1,0);lab(labU,cx,cy,false);
+      mv(Fl,cx,cy,0.6+(1-flash)*1.2,0.6+(1-flash)*1.2,flash);
+      mv(Ba,cx-d*0.7,cy-d*0.25,1,1,1);lab(labBa,cx-d*0.7,cy-d*0.25+44,true);
+      mv(Kr,cx+d*0.7,cy+d*0.25,1,1,1);lab(labKr,cx+d*0.7,cy+d*0.25+40,true);
+      [[0.3,-1],[1,0.15],[-0.2,1]].forEach((v,i)=>mv(Ns[i],cx+v[0]*d*1.3,cy+v[1]*d*0.9,1,1,1));
+      lab(labE,cx,16,true);
+    }
+  }
+  draw(0);
+  $('#fisGo').addEventListener('click',()=>{
+    cancelAnimationFrame(raf);
+    if(reduce){draw(1);msg.textContent='The nucleus split into barium and krypton, releasing three neutrons and a burst of energy.';return;}
+    const t0=performance.now(),dur=3200;
+    msg.textContent='Watch the nucleus stretch, then snap.';
+    (function step(now){const t=Math.min(1,(now-t0)/dur);draw(t);if(t<1)raf=requestAnimationFrame(step);else msg.textContent='Split: barium and krypton fly apart, three neutrons escape, and the lost mass became energy. Fire again to replay.';})(t0);
+  });
+})();
+
+/* 3: chain reaction core */
+(function(){
+  const cv=$('#core'),ctx=cv.getContext('2d');
+  const W=900,H=380,dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const cols=18,rows=7,sx=44,sy=46,ox=(W-(cols-1)*sx)/2,oy=42;
+  const rodsX=[];for(let c=2;c<cols;c+=3)rodsX.push(ox+(c-0.5)*sx);
+  let atoms=[],neutrons=[],frags=[],flashes=[],rodDepth=0.55,events=[];
+  const slider=$('#rods');
+  function reset(){atoms=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)atoms.push({x:ox+c*sx,y:oy+r*sy,alive:true,at:0});neutrons=[];frags=[];flashes=[];events=[];}
+  reset();
+  function fire(){const a=Math.random()*0.6-0.3;neutrons.push({x:8,y:oy+Math.random()*(rows-1)*sy,vx:Math.cos(a)*2.4,vy:Math.sin(a)*2.4});}
+  $('#fire').addEventListener('click',fire);
+  $('#resetCore').addEventListener('click',()=>{reset();});
+  slider.addEventListener('input',()=>{rodDepth=slider.value/100;$('#rodsVal').textContent=slider.value;});
+  const MAX=420;
+  function tick(now){
+    const C={rod:css('--rod'),heat:css('--heat'),u:css('--u235'),glow:css('--glow'),paper:css('--paper')};
+    const rodTop=0,rodBottom=rodDepth*H;
+    // respawn
+    atoms.forEach(a=>{if(!a.alive&&now>a.at)a.alive=true;});
+    const born=[];
+    for(let i=neutrons.length-1;i>=0;i--){
+      const n=neutrons[i];n.x+=n.vx;n.y+=n.vy;
+      if(n.x<0||n.x>W||n.y<0||n.y>H){neutrons.splice(i,1);events.push({t:now,k:'loss'});continue;}
+      let absorbed=false;
+      for(const rx of rodsX){if(Math.abs(n.x-rx)<6&&n.y>rodTop&&n.y<rodBottom){absorbed=true;break;}}
+      if(absorbed){neutrons.splice(i,1);events.push({t:now,k:'loss'});flashes.push({x:n.x,y:n.y,t:now,c:C.rod});continue;}
+      for(const a of atoms){
+        if(!a.alive)continue;
+        const dx=n.x-a.x,dy=n.y-a.y;
+        if(dx*dx+dy*dy<100){
+          if(Math.random()<0.85){
+            a.alive=false;a.at=now+2600+Math.random()*1500;
+            neutrons.splice(i,1);events.push({t:now,k:'loss'});
+            const k=Math.random()<0.5?2:3;events.push({t:now,k:'born',n:k});
+            for(let j=0;j<k;j++){const ang=Math.random()*Math.PI*2;born.push({x:a.x,y:a.y,vx:Math.cos(ang)*2.4,vy:Math.sin(ang)*2.4});}
+            const ang=Math.random()*Math.PI*2;frags.push({x:a.x,y:a.y,ang,t:now});flashes.push({x:a.x,y:a.y,t:now,c:C.heat});
+          }
+          break;
+        }
+      }
+    }
+    neutrons.push(...born);
+    if(neutrons.length>MAX)neutrons.length=MAX;
+    // readouts
+    const cut=now-2000;events=events.filter(e=>e.t>cut);
+    let b=0,l=0;events.forEach(e=>{if(e.k==='born')b+=e.n;else l++;});
+    $('#nCount').textContent=neutrons.length;
+    const st=$('#state');
+    if(l<3){ $('#kVal').textContent='–'; st.className='pill off';st.textContent=neutrons.length?'Just started':'Nothing happening'; }
+    else { const k=b/l;$('#kVal').textContent=k.toFixed(2);
+      if(neutrons.length>=MAX){st.className='pill bad';st.textContent='Runaway (capped for the demo)';}
+      else if(k>1.12){st.className='pill warn';st.textContent='Growing, k above 1';}
+      else if(k<0.88){st.className='pill off';st.textContent='Dying out, k below 1';}
+      else {st.className='pill ok';st.textContent='Steady, k near 1';}
+    }
+    // draw
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);
+    // rods
+    ctx.fillStyle=C.rod;rodsX.forEach(rx=>{ctx.fillRect(rx-5,0,10,rodBottom);});
+    // atoms
+    atoms.forEach(a=>{if(a.alive){ctx.beginPath();ctx.arc(a.x,a.y,8,0,7);ctx.fillStyle=C.u;ctx.fill();}});
+    // frags
+    for(let i=frags.length-1;i>=0;i--){const f=frags[i];const age=(now-f.t)/700;if(age>1){frags.splice(i,1);continue;}const d=age*26;ctx.globalAlpha=1-age;ctx.fillStyle=C.u;ctx.beginPath();ctx.arc(f.x+Math.cos(f.ang)*d,f.y+Math.sin(f.ang)*d,5,0,7);ctx.fill();ctx.beginPath();ctx.arc(f.x-Math.cos(f.ang)*d,f.y-Math.sin(f.ang)*d,4,0,7);ctx.fill();ctx.globalAlpha=1;}
+    for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];const age=(now-f.t)/350;if(age>1){flashes.splice(i,1);continue;}ctx.globalAlpha=(1-age)*0.6;ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,6+age*18,0,7);ctx.fill();ctx.globalAlpha=1;}
+    // neutrons
+    ctx.fillStyle=C.glow;neutrons.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,3,0,7);ctx.fill();});
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  if(!reduce)setTimeout(fire,600);
+})();
+
+/* 5: enrichment */
+(function(){
+  const stops=[0.7,3,5,20,60,90];
+  const texts=[
+    ['Natural uranium: 0.7%','About 1 atom in 140 is uranium-235. This is what comes out of a mine. Only a few heavy-water or graphite reactors can run on it.'],
+    ['Reactor fuel: 3%','Low-enriched uranium. Typical for the first load of a power reactor.'],
+    ['Reactor fuel: 5%','The upper end of normal power reactor fuel. Everything up to 20% is called low-enriched uranium.'],
+    ['Highly enriched: 20%','The line the Non-Proliferation system draws. Above 20% uranium is called highly enriched and is treated as potential weapons material, though a weapon at this level would be impractically large. Some research reactors and naval reactors use it.'],
+    ['Highly enriched: 60%','No civilian use. A country enriching to this level is widely read as building the option to make a weapon.'],
+    ['Weapons-grade: 90%','The material in a uranium weapon. From here, almost all the enrichment work is behind you.']
+  ];
+  const work=[0,60,72,91,98,100];
+  const grid=$('#atomGrid');for(let i=0;i<200;i++)grid.appendChild(document.createElement('i'));
+  const dots=[...grid.children];
+  // fixed shuffle so dots fill in a scattered but stable order
+  let seed=42;const order=dots.map((_,i)=>i).sort(()=>{seed=(seed*9301+49297)%233280;return seed/233280-0.5;});
+  const s=$('#enr');
+  function upd(){const i=+s.value,p=stops[i];const n=Math.max(1,Math.round(p*2));
+    $('#enrVal').textContent=p+'%';s.setAttribute('aria-valuetext',p+'%');
+    dots.forEach(d=>d.classList.remove('f'));for(let j=0;j<n;j++)dots[order[j]].classList.add('f');
+    $('#enrText').textContent=texts[i][0];$('#enrSub').textContent=texts[i][1];
+    $('#workBar').style.width=work[i]+'%';$('#workVal').textContent=work[i]+'% of the way to weapons-grade';}
+  s.addEventListener('input',upd);upd();
+})();
+
+/* 10: half-life chart */
+(function(){
+  const iso=[['Iodine-131',8.02/365.25,'from fission; the milk problem at Chernobyl'],['Strontium-90',28.8,'fission fragment'],['Cesium-137',30.2,'fission fragment; most of the long-term dose near Chernobyl and Fukushima'],['Americium-241',432,'in smoke detectors'],['Plutonium-239',24100,'bred from uranium-238'],['Technetium-99',211000,'fission fragment'],['Uranium-235',7.04e8,'the fissile isotope'],['Uranium-238',4.47e9,'most of natural uranium']];
+  const svg=$('#hlChart'),s=$('#hl');
+  const fmtT=y=>{if(y<1/12)return Math.round(y*365.25)+' days';if(y<1)return Math.round(y*12)+' months';if(y<1e3)return Math.round(y).toLocaleString()+' years';if(y<1e6)return Math.round(y/1e3).toLocaleString()+' thousand years';if(y<1e9)return (y/1e6).toPrecision(2).replace(/\.0$/,'')+' million years';return (y/1e9).toPrecision(2).replace(/\.0$/,'')+' billion years';};
+  const fmtHL=y=>{if(y<1)return (y*365.25).toFixed(0)+' d';if(y<1e3)return y.toFixed(0)+' y';if(y<1e6)return (y/1e3).toFixed(0)+' ky';if(y<1e9)return (y/1e6).toFixed(0)+' My';return (y/1e9).toFixed(1)+' Gy';};
+  function draw(){
+    const T=Math.pow(10,s.value/100);$('#hlVal').textContent=fmtT(T);
+    svg.innerHTML='';const L=130,R=560,top=16,rh=32;
+    [0,25,50,75,100].forEach(p=>{const x=L+(R-L)*p/100;el('line',{x1:x,y1:top,x2:x,y2:top+iso.length*rh,stroke:css('--line')},svg);el('text',{x,y:top+iso.length*rh+18,'text-anchor':'middle','font-size':11,fill:css('--ink-2')},svg).textContent=p+'%';});
+    iso.forEach((it,i)=>{const y=top+i*rh+6;const f=Math.pow(0.5,T/it[1]);const w=(R-L)*f;
+      const lab=el('text',{x:L-10,y:y+15,'text-anchor':'end','font-size':13},svg);lab.textContent=it[0];
+      el('rect',{x:L,y,width:Math.max(w,0),height:20,rx:4,fill:css('--heat'),opacity:0.3+0.7*f},svg);
+      const v=el('text',{x:L+Math.max(w,0)+6,y:y+15,'font-size':12,fill:css('--ink-2')},svg);
+      v.textContent=(f>=0.001?(f*100).toFixed(f>0.1?0:1)+'%':'gone')+'  (half-life '+fmtHL(it[1])+')';
+    });
+    el('text',{x:(L+R)/2,y:top+iso.length*rh+40,'text-anchor':'middle','font-size':12,fill:css('--ink-2')},svg).textContent='fraction remaining';
+  }
+  s.addEventListener('input',draw);draw();
+})();
+
+/* 11: dose ladder */
+(function(){
+  const items=[['Eating one banana',0.1],['A year living next to a nuclear plant',10,'upper limit set by regulators; the typical value is lower'],['Dental X-ray',5],['Flight from Boston to Los Angeles',40,'cosmic rays at altitude'],['Chest X-ray',100],['Mammogram',400],['Head CT scan',2000],['Natural background, one year (US average)',3000,'radon, rocks, cosmic rays, food'],['Abdominal CT scan',10000],['Yearly limit for radiation workers',50000],['Radiation sickness begins',1000000,'about 1 sievert in a short time']].sort((a,b)=>a[1]-b[1]);
+  const svg=$('#dose'),tip=$('#doseTip');
+  const L=300,R=740,top=20,rh=36;
+  const lo=-1.3,hi=6.3;const X=v=>L+(R-L)*(Math.log10(v)-lo)/(hi-lo);
+  [0.1,1,10,100,1000,10000,100000,1000000].forEach(v=>{const x=X(v);el('line',{x1:x,y1:top,x2:x,y2:top+items.length*rh,stroke:css('--line')},svg);const l=el('text',{x,y:top+items.length*rh+18,'text-anchor':'middle','font-size':11,fill:css('--ink-2')},svg);l.textContent=v>=1000000?'1 Sv':v>=1000?(v/1000)+' mSv':v+' µSv';});
+  items.forEach((it,i)=>{const y=top+i*rh+6;const w=X(it[1])-X(0.05);
+    const lab=el('text',{x:L-10,y:y+16,'text-anchor':'end','font-size':13},svg);lab.textContent=it[0];
+    const rect=el('rect',{x:X(0.05),y,width:w,height:22,rx:4,fill:it[1]>=1000000?css('--bad'):css('--glow'),tabindex:0},svg);
+    const show=ev=>{const n=it[1];tip.textContent=it[0]+': '+(n>=1000?(n/1000).toLocaleString()+' mSv':n+' µSv')+(it[2]?' · '+it[2]:'');tip.style.display='block';const b=svg.parentNode.getBoundingClientRect(),rb=rect.getBoundingClientRect();tip.style.left=(rb.right-b.left)+'px';tip.style.top=(rb.top-b.top)+'px';};
+    rect.addEventListener('mouseenter',show);rect.addEventListener('focus',show);rect.addEventListener('mouseleave',()=>tip.style.display='none');rect.addEventListener('blur',()=>tip.style.display='none');
+    rect.addEventListener('click',show);
+  });
+  // tooltip positioning relative to .bench
+  const bench=svg.parentNode;bench.style.position='relative';
+  svg.addEventListener('mousemove',e=>{if(tip.style.display==='block'){const b=bench.getBoundingClientRect();tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';}});
+})();
+
+
+})();
+</script>
+<script src="../quiz.js"></script>
+<script src="../scoreboard.js"></script>
+<script>YIQuiz.mount(document.getElementById('quizbox'),[{"q": "What decides which element an atom is?", "o": ["The number of neutrons", "The number of protons", "The number of electrons", "Its weight"], "a": 1, "e": "Hydrogen has 1 proton, carbon has 6, and uranium has 92, which makes uranium one of the heaviest atoms found in nature."}, {"q": "What is the difference between uranium-235 and uranium-238?", "o": ["They are different elements", "Uranium-235 has three fewer neutrons and splits easily; uranium-238 usually just absorbs a neutron", "Uranium-238 is radioactive and uranium-235 is not", "Uranium-235 is heavier"], "a": 1, "e": "Atoms of the same element with different numbers of neutrons are called isotopes. That small difference is the reason for everything that follows."}, {"q": "How much of natural uranium is uranium-235?", "o": ["About half", "About 20%", "Less than 1%", "About 5%"], "a": 2, "e": "Only 0.7%. That is why reactor fuel is enriched to 3 to 5%, and why weapons need 90%."}, {"q": "What comes out when a slow neutron splits a uranium-235 nucleus?", "o": ["One bigger atom and some light", "Two smaller nuclei flying apart, two or three fresh neutrons and a flash of gamma rays", "Only heat", "Helium"], "a": 1, "e": "The motion of the two fragments is heat. One fission releases about 200 million electron volts; burning one carbon atom in coal releases about 4."}, {"q": "Where does the energy of fission come from?", "o": ["From the neutron’s speed", "From the electrons", "From a tiny bit of missing mass, which became energy following E = mc²", "From the heat of the reactor"], "a": 2, "e": "The pieces after fission weigh about one fifth of one percent less than the uranium nucleus and neutron before it. Because c is such a huge number, a tiny bit of mass turns into a lot of energy."}, {"q": "What does the number k describe?", "o": ["The temperature of the core", "The average number of new fissions caused by each fission", "The number of control rods", "The weight of the fuel"], "a": 1, "e": "If k is less than 1 the reaction fizzles out, if k is exactly 1 it runs steadily, which is what a power plant wants, and if k is more than 1 it grows."}, {"q": "What does a control rod do?", "o": ["Speeds up the neutrons", "Absorbs neutrons so fewer atoms split", "Adds fresh uranium to the core", "Cools the water"], "a": 1, "e": "Rods made of boron or cadmium swallow neutrons. Push them in and k drops below 1."}, {"q": "What does the moderator in a reactor do?", "o": ["It absorbs neutrons", "It slows neutrons down so they cause fission more easily", "It speeds neutrons up", "It makes the steam"], "a": 1, "e": "Usually the moderator is ordinary water. Slow neutrons are hundreds of times more likely to cause fission, and a weapon is the opposite: fast neutrons and no moderator."}, {"q": "Why can operators control a reactor at all?", "o": ["Because all neutrons appear instantly", "Because about 0.7% of fission neutrons come out seconds later, so the chain reaction responds in seconds instead of microseconds", "Because the fuel is cold", "Because the water is under pressure"], "a": 1, "e": "Operators and automatic systems can keep up with seconds. Nothing mechanical can keep up with microseconds."}, {"q": "In a pressurized water reactor, why does the water that touches the fuel not boil at 315 °C?", "o": ["Because it is mixed with oil", "Because it is kept under so much pressure that it cannot boil", "Because the fuel is not hot enough", "Because it is frozen"], "a": 1, "e": "That hot water boils a second, separate loop of water in a steam generator. Only the second loop reaches the turbine, so the radioactive water never leaves the containment building."}, {"q": "What are the clouds above a cooling tower?", "o": ["Smoke from burning uranium", "Water vapor", "Radioactive gas", "Steam from the reactor core"], "a": 1, "e": "A third stream of cooling water, from a river, the sea or a cooling tower, condenses the steam back to water."}, {"q": "How much of the electricity in the United States came from nuclear plants in 2025?", "o": ["About 2%", "About 18%, more than any source except natural gas", "About 50%", "About two thirds"], "a": 1, "e": "There were 96 reactors at 57 plants in 28 states as of March 2026. France gets about two thirds of its electricity from nuclear plants."}, {"q": "Why is enrichment hard?", "o": ["Because uranium is rare", "Because the two isotopes are chemically identical, and uranium-238 is only about 1% heavier", "Because centrifuges are slow to build", "Because uranium-235 is a gas"], "a": 1, "e": "Plants turn the uranium into a gas and spin it in centrifuges at tens of thousands of turns per minute. Each pass changes the mix by a tiny amount, so the gas passes through thousands of centrifuges in a row."}, {"q": "Starting from the same mined uranium, how much of the work needed to reach 90% is done by going from 0.7% to 4%?", "o": ["About one tenth", "About one third", "About two thirds", "Almost none"], "a": 2, "e": "Once the gas is already 4% uranium-235, the atoms you want are 6 times more common. Reaching 20% is about nine tenths of the work, which is why arms control experts worry at 20% or 60%."}, {"q": "Can a nuclear power plant explode like a nuclear bomb?", "o": ["Yes, if the control rods fail", "No. The fuel is far too dilute and the wrong shape, and it slows itself as it heats", "Only the older designs", "Only if the water boils"], "a": 1, "e": "Even a meltdown is a fire and a leak, not a nuclear explosion. Chernobyl was a steam explosion."}, {"q": "Where does the plutonium in spent fuel come from?", "o": ["It was mined with the uranium", "Uranium-238 catches a neutron and decays into it", "It forms when water boils", "It is added by the plant"], "a": 1, "e": "U-238 becomes U-239, then Np-239, then Pu-239 within days. Every uranium reactor makes some."}, {"q": "Which came first?", "o": ["Nuclear power plants", "Nuclear weapons", "Fusion power", "Smoke detectors"], "a": 1, "e": "The first reactor, in 1942, was built to make plutonium for a bomb. Grid electricity came in 1954."}, {"q": "What is fusion?", "o": ["Splitting a heavy nucleus in two", "Joining light nuclei into a heavier one, which is what powers the Sun", "Boiling water with uranium", "Absorbing a neutron"], "a": 1, "e": "In December 2022 the National Ignition Facility got 3.15 megajoules of fusion energy out from 2.05 megajoules of laser light in. Nobody has yet sent fusion electricity to a grid."}, {"q": "What did Three Mile Island, Chernobyl and Fukushima have in common?", "o": ["All three were nuclear explosions", "All three were failures to remove heat, followed by melting fuel", "All three were caused by earthquakes", "All three killed thousands at once"], "a": 1, "e": "A reactor cannot produce a nuclear explosion. At Chernobyl, steam blew the 1,000 ton lid off the reactor; at Fukushima, the tsunami flooded the backup generators, so the pumps that remove leftover heat stopped."}, {"q": "Which gives the largest radiation dose?", "o": ["Eating 100 bananas", "A flight across the country", "An abdominal CT scan", "A dental X-ray"], "a": 2, "e": "About 10 mSv for the CT scan, against 0.04 mSv for the flight, 0.01 mSv for the bananas and 0.005 mSv for the dental X-ray."}],{slug:"nuclear-power"});</script>
+</body></html>

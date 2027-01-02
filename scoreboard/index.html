@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young Investigators scoreboard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+<style>
+:root{--navy:#19324d;--navy-raised:#22405f;--line:#3a5778;--cream:#f5efe3;--cream-muted:#b9c4d2;--gold:#e3c56a;--teal:#7fb08b;--spark:#e08a62}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--cream);font-family:"Zen Maru Gothic",system-ui,sans-serif}
+body{padding:18px 18px 22px}
+h1{margin:0 0 4px;font-size:22px;line-height:28px;font-weight:900;letter-spacing:.01em}
+.sub{margin:0 0 16px;font-size:13px;line-height:18px;color:var(--cream-muted)}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li{display:grid;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:var(--navy-raised);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+li.first{border-color:var(--gold)}
+.rank{grid-row:1/3;font-weight:900;font-size:18px;color:var(--cream-muted);text-align:center}
+li.first .rank{color:var(--gold)}
+.name{font-weight:700;font-size:17px;line-height:22px;overflow-wrap:anywhere}
+.pts{font-weight:900;font-size:20px;line-height:22px;color:var(--gold);text-align:right;white-space:nowrap}
+.pts small{font-size:12px;font-weight:700;color:var(--cream-muted);margin-left:3px}
+.done{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.done span{width:10px;height:10px;border-radius:999px;background:var(--line);display:inline-block}
+.done span.on{background:var(--teal)}
+.empty{margin:0;padding:14px;border:1px dashed var(--line);border-radius:14px;font-size:14px;line-height:20px;color:var(--cream-muted)}
+.foot{margin:14px 0 0;font-size:12px;line-height:17px;color:var(--cream-muted)}
+.live{display:inline-block;width:8px;height:8px;border-radius:999px;background:var(--teal);margin-right:5px;vertical-align:1px}
+</style>
+</head>
+<body>
+<h1>Scoreboard</h1>
+<p class="sub">Finish a quiz with every answer right to earn its points.</p>
+<ol id="board" aria-live="polite"></ol>
+<p class="foot" id="foot"></p>
+<script src="../scoreboard.js"></script>
+<script>
+(function(){
+  var S=window.YIScore,board=document.getElementById('board'),foot=document.getElementById('foot');
+  var ALL=Object.keys(S.titles),TOTAL=ALL.reduce(function(n,s){return n+S.points(s)},0);
+  function render(data){
+    var rows=S.totals(data);board.innerHTML='';
+    if(!rows.length){var e=document.createElement('li');e.className='empty';e.style.display='block';e.textContent='No points yet. Be the first on the board.';board.appendChild(e);}
+    rows.forEach(function(r,i){
+      var li=document.createElement('li');if(i===0)li.className='first';
+      var rank=document.createElement('span');rank.className='rank';rank.textContent=i+1;
+      var name=document.createElement('span');name.className='name';name.textContent=r.name;
+      var pts=document.createElement('span');pts.className='pts';pts.textContent=r.points;
+      var sm=document.createElement('small');sm.textContent='pts';pts.appendChild(sm);
+      var done=document.createElement('span');done.className='done';done.title=r.count+' of '+ALL.length+' explainers';
+      ALL.forEach(function(s){var d=document.createElement('span');if(r.slugs.indexOf(s)>=0){d.className='on';d.title=S.title(s)}else d.title=S.title(s)+' (not yet)';done.appendChild(d)});
+      li.appendChild(rank);li.appendChild(name);li.appendChild(pts);li.appendChild(done);board.appendChild(li);
+    });
+    foot.innerHTML='<span class="live"></span>Live. '+ALL.length+' explainers, '+TOTAL+' points in all. Each is worth 20 points; Buena Vista is worth 30.';
+  }
+  S.subscribe(render);
+})();
+</script>
+</body>
+</html>

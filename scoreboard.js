@@ -18,7 +18,8 @@
     'space-shuttle':'The space shuttle',
     'buena-vista':'Buena Vista Social Club',
     'concorde':'Concorde',
-    'manners':'Why do we have manners?'
+    'manners':'Why do we have manners?',
+    'physics':'Why do physicists get to explain everything?'
   };
   var NAME_KEY='yi-player-name';
 
